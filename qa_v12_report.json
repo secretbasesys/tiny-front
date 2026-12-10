@@ -1,0 +1,927 @@
+[
+ {
+  "check": "360 title",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 title overflow 0",
+  "ok": true,
+  "info": "{'sw': 360, 'iw': 360, 'hOver': False, 'bad': []}"
+ },
+ {
+  "check": "360 cmdr cards 3",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 cmdr saved",
+  "ok": true,
+  "info": "maya"
+ },
+ {
+  "check": "360 cmdr marked",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 title cmdr sub",
+  "ok": true,
+  "info": "포병대장 마야"
+ },
+ {
+  "check": "360 hud portrait drawn",
+  "ok": true,
+  "info": "{'src': 49387, 'nat': 316, 'w': 34, 'h': 34}"
+ },
+ {
+  "check": "360 hud cmdr chips",
+  "ok": true,
+  "info": "마야포탑 사거리 +22% · 포격 +30%적 1 · ⏱ 1:39사수"
+ },
+ {
+  "check": "360 hud does not cover board",
+  "ok": true,
+  "info": "{'tbBottom': 121, 'boardTop': 135, 'tbH': 111}"
+ },
+ {
+  "check": "360 hud overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "360 menu text contrast>=7",
+  "ok": true,
+  "info": "17.96"
+ },
+ {
+  "check": "360 menu disabled contrast>=4.5",
+  "ok": true,
+  "info": "7.45"
+ },
+ {
+  "check": "360 menu button bright vs board",
+  "ok": true,
+  "info": "[[255, 249, 236], [73, 69, 23]]"
+ },
+ {
+  "check": "360 snow board",
+  "ok": true,
+  "info": "board_snow"
+ },
+ {
+  "check": "360 snow ring is deep blue",
+  "ok": true,
+  "info": "[80, 85, 113]"
+ },
+ {
+  "check": "360 snow ring edge contrast>=4",
+  "ok": true,
+  "info": "{'dark': [80, 85, 113], 'felt': [108, 106, 104], 'ratio': 1.35, 'localRatio': 6.78, 'oldRatio': 1.18, 'board': 'board_snow', 'snowTint': []}"
+ },
+ {
+  "check": "360 snow contrast beats old colour",
+  "ok": true,
+  "info": "[1.35, 1.18]"
+ },
+ {
+  "check": "360 snow unit tint cached",
+  "ok": true,
+  "info": "{'keys': ['unit_inf:1:snow', 'unit_banner:1:snow'], 'col': '#1a4fd6', 'meadowCol': '#2f6feb'}"
+ },
+ {
+  "check": "360 snow palette differs",
+  "ok": true,
+  "info": "{'keys': ['unit_inf:1:snow', 'unit_banner:1:snow'], 'col': '#1a4fd6', 'meadowCol': '#2f6feb'}"
+ },
+ {
+  "check": "360 hq toast stays inside",
+  "ok": true,
+  "info": "{'open': True, 't': [112, 66, 248, 105], 'inView': True, 'head': 0, 'rows': 0, 'low': True}"
+ },
+ {
+  "check": "360 hq toast clears header",
+  "ok": true,
+  "info": "{'open': True, 't': [112, 66, 248, 105], 'inView': True, 'head': 0, 'rows': 0, 'low': True}"
+ },
+ {
+  "check": "360 hq toast clears rows",
+  "ok": true,
+  "info": "{'open': True, 't': [112, 66, 248, 105], 'inView': True, 'head': 0, 'rows': 0, 'low': True}"
+ },
+ {
+  "check": "360 endless info",
+  "ok": true,
+  "info": "1라운드 · 삼각 델타거점 9 · 적 거점 2 · 1 대 1"
+ },
+ {
+  "check": "360 endless overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "360 endless running",
+  "ok": true,
+  "info": "['endless', 1]"
+ },
+ {
+  "check": "360 endless board",
+  "ok": true,
+  "info": "9"
+ },
+ {
+  "check": "360 endless hud label",
+  "ok": true,
+  "info": "끝없는 전선 · 1R"
+ },
+ {
+  "check": "360 endless hud chip",
+  "ok": true,
+  "info": "마야포탑 사거리 +22% · 포격 +30%적 2"
+ },
+ {
+  "check": "360 autosave after 6s",
+  "ok": true,
+  "info": "6"
+ },
+ {
+  "check": "360 resume offered",
+  "ok": true,
+  "info": "True"
+ },
+ {
+  "check": "360 resume label",
+  "ok": true,
+  "info": "끝없는 1라운드 · 0:06 · 마야"
+ },
+ {
+  "check": "360 resume same mode/round",
+  "ok": true,
+  "info": "['endless', 1]"
+ },
+ {
+  "check": "360 resume same ownership",
+  "ok": true,
+  "info": "['110000220', '110000220']"
+ },
+ {
+  "check": "360 resume same time",
+  "ok": true,
+  "info": "[6, 6]"
+ },
+ {
+  "check": "360 quit clears run",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 endless screen after quit",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 endless best 1",
+  "ok": true,
+  "info": "1"
+ },
+ {
+  "check": "360 endless next label",
+  "ok": true,
+  "info": "다음 라운드"
+ },
+ {
+  "check": "360 endless round line",
+  "ok": true,
+  "info": "라운드 1 클리어 · 최고 1라운드"
+ },
+ {
+  "check": "360 endless round 2",
+  "ok": true,
+  "info": "[2, True]"
+ },
+ {
+  "check": "360 console 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "390 title",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "390 title overflow 0",
+  "ok": true,
+  "info": "{'sw': 390, 'iw': 390, 'hOver': False, 'bad': []}"
+ },
+ {
+  "check": "390 cmdr cards 3",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "390 cmdr saved",
+  "ok": true,
+  "info": "maya"
+ },
+ {
+  "check": "390 cmdr marked",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "390 title cmdr sub",
+  "ok": true,
+  "info": "포병대장 마야"
+ },
+ {
+  "check": "390 hud portrait drawn",
+  "ok": true,
+  "info": "{'src': 49387, 'nat': 316, 'w': 34, 'h': 34}"
+ },
+ {
+  "check": "390 hud cmdr chips",
+  "ok": true,
+  "info": "마야포탑 사거리 +22% · 포격 +30%적 1 · ⏱ 1:39사수"
+ },
+ {
+  "check": "390 hud does not cover board",
+  "ok": true,
+  "info": "{'tbBottom': 121, 'boardTop': 135, 'tbH': 111}"
+ },
+ {
+  "check": "390 hud overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "390 menu text contrast>=7",
+  "ok": true,
+  "info": "17.96"
+ },
+ {
+  "check": "390 menu disabled contrast>=4.5",
+  "ok": true,
+  "info": "7.45"
+ },
+ {
+  "check": "390 menu button bright vs board",
+  "ok": true,
+  "info": "[[255, 249, 236], [169, 97, 48]]"
+ },
+ {
+  "check": "390 snow board",
+  "ok": true,
+  "info": "board_snow"
+ },
+ {
+  "check": "390 snow ring is deep blue",
+  "ok": true,
+  "info": "[26, 76, 203]"
+ },
+ {
+  "check": "390 snow ring edge contrast>=4",
+  "ok": true,
+  "info": "{'dark': [26, 76, 203], 'felt': [119, 132, 141], 'ratio': 1.86, 'localRatio': 6.64, 'oldRatio': 1.19, 'board': 'board_snow', 'snowTint': []}"
+ },
+ {
+  "check": "390 snow contrast beats old colour",
+  "ok": true,
+  "info": "[1.86, 1.19]"
+ },
+ {
+  "check": "390 snow unit tint cached",
+  "ok": true,
+  "info": "{'keys': ['unit_inf:1:snow', 'unit_banner:1:snow'], 'col': '#1a4fd6', 'meadowCol': '#2f6feb'}"
+ },
+ {
+  "check": "390 snow palette differs",
+  "ok": true,
+  "info": "{'keys': ['unit_inf:1:snow', 'unit_banner:1:snow'], 'col': '#1a4fd6', 'meadowCol': '#2f6feb'}"
+ },
+ {
+  "check": "390 hq toast stays inside",
+  "ok": true,
+  "info": "{'open': True, 't': [127, 66, 263, 105], 'inView': True, 'head': 0, 'rows': 0, 'low': True}"
+ },
+ {
+  "check": "390 hq toast clears header",
+  "ok": true,
+  "info": "{'open': True, 't': [127, 66, 263, 105], 'inView': True, 'head': 0, 'rows': 0, 'low': True}"
+ },
+ {
+  "check": "390 hq toast clears rows",
+  "ok": true,
+  "info": "{'open': True, 't': [127, 66, 263, 105], 'inView': True, 'head': 0, 'rows': 0, 'low': True}"
+ },
+ {
+  "check": "390 endless info",
+  "ok": true,
+  "info": "1라운드 · 삼각 델타거점 11 · 적 거점 2 · 1 대 1"
+ },
+ {
+  "check": "390 endless overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "390 endless running",
+  "ok": true,
+  "info": "['endless', 1]"
+ },
+ {
+  "check": "390 endless board",
+  "ok": true,
+  "info": "11"
+ },
+ {
+  "check": "390 endless hud label",
+  "ok": true,
+  "info": "끝없는 전선 · 1R"
+ },
+ {
+  "check": "390 endless hud chip",
+  "ok": true,
+  "info": "마야포탑 사거리 +22% · 포격 +30%적 2"
+ },
+ {
+  "check": "390 autosave after 6s",
+  "ok": true,
+  "info": "5.9"
+ },
+ {
+  "check": "390 resume offered",
+  "ok": true,
+  "info": "True"
+ },
+ {
+  "check": "390 resume label",
+  "ok": true,
+  "info": "끝없는 1라운드 · 0:05 · 마야"
+ },
+ {
+  "check": "390 resume same mode/round",
+  "ok": true,
+  "info": "['endless', 1]"
+ },
+ {
+  "check": "390 resume same ownership",
+  "ok": true,
+  "info": "['11000000220', '11000000220']"
+ },
+ {
+  "check": "390 resume same time",
+  "ok": true,
+  "info": "[5.9, 5.9]"
+ },
+ {
+  "check": "390 quit clears run",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "390 endless screen after quit",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "390 endless best 1",
+  "ok": true,
+  "info": "1"
+ },
+ {
+  "check": "390 endless next label",
+  "ok": true,
+  "info": "다음 라운드"
+ },
+ {
+  "check": "390 endless round line",
+  "ok": true,
+  "info": "라운드 1 클리어 · 최고 1라운드"
+ },
+ {
+  "check": "390 endless round 2",
+  "ok": true,
+  "info": "[2, True]"
+ },
+ {
+  "check": "390 console 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "1280 title",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 title overflow 0",
+  "ok": true,
+  "info": "{'sw': 1280, 'iw': 1280, 'hOver': False, 'bad': []}"
+ },
+ {
+  "check": "1280 cmdr cards 3",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 cmdr saved",
+  "ok": true,
+  "info": "maya"
+ },
+ {
+  "check": "1280 cmdr marked",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 title cmdr sub",
+  "ok": true,
+  "info": "포병대장 마야"
+ },
+ {
+  "check": "1280 hud portrait drawn",
+  "ok": true,
+  "info": "{'src': 49387, 'nat': 316, 'w': 34, 'h': 34}"
+ },
+ {
+  "check": "1280 hud cmdr chips",
+  "ok": true,
+  "info": "마야포탑 사거리 +22% · 포격 +30%적 1 · ⏱ 1:39사수"
+ },
+ {
+  "check": "1280 hud does not cover board",
+  "ok": true,
+  "info": "{'tbBottom': 71, 'boardTop': 77, 'tbH': 61}"
+ },
+ {
+  "check": "1280 hud overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "1280 menu text contrast>=7",
+  "ok": true,
+  "info": "17.96"
+ },
+ {
+  "check": "1280 menu disabled contrast>=4.5",
+  "ok": true,
+  "info": "7.45"
+ },
+ {
+  "check": "1280 menu button bright vs board",
+  "ok": true,
+  "info": "[[255, 249, 236], [83, 79, 28]]"
+ },
+ {
+  "check": "1280 snow board",
+  "ok": true,
+  "info": "board_snow"
+ },
+ {
+  "check": "1280 snow ring is deep blue",
+  "ok": true,
+  "info": "[26, 79, 214]"
+ },
+ {
+  "check": "1280 snow ring edge contrast>=4",
+  "ok": true,
+  "info": "{'dark': [26, 79, 214], 'felt': [152, 144, 141], 'ratio': 2.14, 'localRatio': 6.23, 'oldRatio': 1.46, 'board': 'board_snow', 'snowTint': []}"
+ },
+ {
+  "check": "1280 snow contrast beats old colour",
+  "ok": true,
+  "info": "[2.14, 1.46]"
+ },
+ {
+  "check": "1280 snow unit tint cached",
+  "ok": true,
+  "info": "{'keys': ['unit_inf:1:snow', 'unit_banner:1:snow'], 'col': '#1a4fd6', 'meadowCol': '#2f6feb'}"
+ },
+ {
+  "check": "1280 snow palette differs",
+  "ok": true,
+  "info": "{'keys': ['unit_inf:1:snow', 'unit_banner:1:snow'], 'col': '#1a4fd6', 'meadowCol': '#2f6feb'}"
+ },
+ {
+  "check": "1280 hq toast stays inside",
+  "ok": true,
+  "info": "{'open': True, 't': [572, 66, 708, 105], 'inView': True, 'head': 0, 'rows': 0, 'low': True}"
+ },
+ {
+  "check": "1280 hq toast clears header",
+  "ok": true,
+  "info": "{'open': True, 't': [572, 66, 708, 105], 'inView': True, 'head': 0, 'rows': 0, 'low': True}"
+ },
+ {
+  "check": "1280 hq toast clears rows",
+  "ok": true,
+  "info": "{'open': True, 't': [572, 66, 708, 105], 'inView': True, 'head': 0, 'rows': 0, 'low': True}"
+ },
+ {
+  "check": "1280 endless info",
+  "ok": true,
+  "info": "1라운드 · 고리 도로거점 9 · 적 거점 2 · 1 대 1"
+ },
+ {
+  "check": "1280 endless overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "1280 endless running",
+  "ok": true,
+  "info": "['endless', 1]"
+ },
+ {
+  "check": "1280 endless board",
+  "ok": true,
+  "info": "9"
+ },
+ {
+  "check": "1280 endless hud label",
+  "ok": true,
+  "info": "끝없는 전선 · 1R"
+ },
+ {
+  "check": "1280 endless hud chip",
+  "ok": true,
+  "info": "마야포탑 사거리 +22% · 포격 +30%적 2"
+ },
+ {
+  "check": "1280 autosave after 6s",
+  "ok": true,
+  "info": "5.9"
+ },
+ {
+  "check": "1280 resume offered",
+  "ok": true,
+  "info": "True"
+ },
+ {
+  "check": "1280 resume label",
+  "ok": true,
+  "info": "끝없는 1라운드 · 0:05 · 마야"
+ },
+ {
+  "check": "1280 resume same mode/round",
+  "ok": true,
+  "info": "['endless', 1]"
+ },
+ {
+  "check": "1280 resume same ownership",
+  "ok": true,
+  "info": "['110000022', '110000022']"
+ },
+ {
+  "check": "1280 resume same time",
+  "ok": true,
+  "info": "[5.9, 5.9]"
+ },
+ {
+  "check": "1280 quit clears run",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 endless screen after quit",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 endless best 1",
+  "ok": true,
+  "info": "1"
+ },
+ {
+  "check": "1280 endless next label",
+  "ok": true,
+  "info": "다음 라운드"
+ },
+ {
+  "check": "1280 endless round line",
+  "ok": true,
+  "info": "라운드 1 클리어 · 최고 1라운드"
+ },
+ {
+  "check": "1280 endless round 2",
+  "ok": true,
+  "info": "[2, True]"
+ },
+ {
+  "check": "1280 console 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "844 title",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "844 title overflow 0",
+  "ok": true,
+  "info": "{'sw': 844, 'iw': 844, 'hOver': False, 'bad': []}"
+ },
+ {
+  "check": "844 cmdr cards 3",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "844 cmdr saved",
+  "ok": true,
+  "info": "maya"
+ },
+ {
+  "check": "844 cmdr marked",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "844 title cmdr sub",
+  "ok": true,
+  "info": "포병대장 마야"
+ },
+ {
+  "check": "844 hud portrait drawn",
+  "ok": true,
+  "info": "{'src': 49387, 'nat': 316, 'w': 28, 'h': 28}"
+ },
+ {
+  "check": "844 hud cmdr chips",
+  "ok": true,
+  "info": "마야포탑 사거리 +22% · 포격 +30%적 1 · ⏱ 1:39사수"
+ },
+ {
+  "check": "844 hud does not cover board",
+  "ok": true,
+  "info": "{'tbBottom': 63, 'boardTop': 73, 'tbH': 57}"
+ },
+ {
+  "check": "844 hud overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "844 menu text contrast>=7",
+  "ok": true,
+  "info": "17.96"
+ },
+ {
+  "check": "844 menu disabled contrast>=4.5",
+  "ok": true,
+  "info": "7.45"
+ },
+ {
+  "check": "844 menu button bright vs board",
+  "ok": true,
+  "info": "[[255, 249, 236], [57, 39, 25]]"
+ },
+ {
+  "check": "844 snow board",
+  "ok": true,
+  "info": "board_snow"
+ },
+ {
+  "check": "844 snow ring is deep blue",
+  "ok": true,
+  "info": "[39, 50, 84]"
+ },
+ {
+  "check": "844 snow ring edge contrast>=4",
+  "ok": true,
+  "info": "{'dark': [39, 50, 84], 'felt': [149, 141, 140], 'ratio': 3.87, 'localRatio': 9.05, 'oldRatio': 1.41, 'board': 'board_snow', 'snowTint': []}"
+ },
+ {
+  "check": "844 snow contrast beats old colour",
+  "ok": true,
+  "info": "[3.87, 1.41]"
+ },
+ {
+  "check": "844 snow unit tint cached",
+  "ok": true,
+  "info": "{'keys': ['unit_inf:1:snow', 'unit_banner:1:snow'], 'col': '#1a4fd6', 'meadowCol': '#2f6feb'}"
+ },
+ {
+  "check": "844 snow palette differs",
+  "ok": true,
+  "info": "{'keys': ['unit_inf:1:snow', 'unit_banner:1:snow'], 'col': '#1a4fd6', 'meadowCol': '#2f6feb'}"
+ },
+ {
+  "check": "844 hq toast stays inside",
+  "ok": true,
+  "info": "{'open': True, 't': [354, 66, 490, 105], 'inView': True, 'head': 0, 'rows': 0, 'low': True}"
+ },
+ {
+  "check": "844 hq toast clears header",
+  "ok": true,
+  "info": "{'open': True, 't': [354, 66, 490, 105], 'inView': True, 'head': 0, 'rows': 0, 'low': True}"
+ },
+ {
+  "check": "844 hq toast clears rows",
+  "ok": true,
+  "info": "{'open': True, 't': [354, 66, 490, 105], 'inView': True, 'head': 0, 'rows': 0, 'low': True}"
+ },
+ {
+  "check": "844 endless info",
+  "ok": true,
+  "info": "1라운드 · 삼각 델타거점 11 · 적 거점 2 · 1 대 1"
+ },
+ {
+  "check": "844 endless overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "844 endless running",
+  "ok": true,
+  "info": "['endless', 1]"
+ },
+ {
+  "check": "844 endless board",
+  "ok": true,
+  "info": "11"
+ },
+ {
+  "check": "844 endless hud label",
+  "ok": true,
+  "info": "끝없는 전선 · 1R"
+ },
+ {
+  "check": "844 endless hud chip",
+  "ok": true,
+  "info": "마야포탑 사거리 +22% · 포격 +30%적 2"
+ },
+ {
+  "check": "844 autosave after 6s",
+  "ok": true,
+  "info": "5.9"
+ },
+ {
+  "check": "844 resume offered",
+  "ok": true,
+  "info": "True"
+ },
+ {
+  "check": "844 resume label",
+  "ok": true,
+  "info": "끝없는 1라운드 · 0:05 · 마야"
+ },
+ {
+  "check": "844 resume same mode/round",
+  "ok": true,
+  "info": "['endless', 1]"
+ },
+ {
+  "check": "844 resume same ownership",
+  "ok": true,
+  "info": "['11000000220', '11000000220']"
+ },
+ {
+  "check": "844 resume same time",
+  "ok": true,
+  "info": "[5.9, 5.9]"
+ },
+ {
+  "check": "844 quit clears run",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "844 endless screen after quit",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "844 endless best 1",
+  "ok": true,
+  "info": "1"
+ },
+ {
+  "check": "844 endless next label",
+  "ok": true,
+  "info": "다음 라운드"
+ },
+ {
+  "check": "844 endless round line",
+  "ok": true,
+  "info": "라운드 1 클리어 · 최고 1라운드"
+ },
+ {
+  "check": "844 endless round 2",
+  "ok": true,
+  "info": "[2, True]"
+ },
+ {
+  "check": "844 console 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "leo horn 8s",
+  "ok": true,
+  "info": "8"
+ },
+ {
+  "check": "leo march faster",
+  "ok": true,
+  "info": "[0.016, 0.0142]"
+ },
+ {
+  "check": "maya turret damage +30%",
+  "ok": true,
+  "info": "[7.8, 6]"
+ },
+ {
+  "check": "maya turret range +22%",
+  "ok": true,
+  "info": "[1, 0]"
+ },
+ {
+  "check": "leo bomb damage 42",
+  "ok": true,
+  "info": "42"
+ },
+ {
+  "check": "maya bomb damage +30%",
+  "ok": true,
+  "info": "[54, 42]"
+ },
+ {
+  "check": "bram upgrade cost 24/44",
+  "ok": true,
+  "info": "[24, 44]"
+ },
+ {
+  "check": "leo upgrade cost 30/55",
+  "ok": true,
+  "info": "[30, 55]"
+ },
+ {
+  "check": "bram build cost 16",
+  "ok": true,
+  "info": "16"
+ },
+ {
+  "check": "bram growth +12%",
+  "ok": true,
+  "info": "[1.322, 1.18]"
+ },
+ {
+  "check": "bram defense keeps more",
+  "ok": true,
+  "info": "[10, 12]"
+ },
+ {
+  "check": "capture outcome same",
+  "ok": true,
+  "info": "[2, 2]"
+ },
+ {
+  "check": "AI sends relief to threatened node",
+  "ok": true,
+  "info": "{'relief': 1, 'sent': 11, 'donorUnits': 10}"
+ },
+ {
+  "check": "AI harasses weak neutral/ruin",
+  "ok": true,
+  "info": "{'groups': 4, 'toWeak': 4, 'targets': ['0:3', '0:3', '0:3', '0:3']}"
+ },
+ {
+  "check": "endless enemy stacks",
+  "ok": true,
+  "info": "[34, 58, 90]"
+ },
+ {
+  "check": "endless mods stack",
+  "ok": true,
+  "info": "[0, 1, 2]"
+ },
+ {
+  "check": "endless levels up",
+  "ok": true,
+  "info": "[1, 3]"
+ },
+ {
+  "check": "endless difficulty ramps",
+  "ok": true,
+  "info": "['easy', 'hard']"
+ },
+ {
+  "check": "7 map templates in rotation",
+  "ok": true,
+  "info": "{'keys': ['lanes', 'fort', 'zig', 'delta', 'cross', 'ring', 'cols'], 'n': 7, 'counts': {'lanes': 68, 'fort': 50, 'zig': 48, 'delta': 62, 'cross': 49, 'ring': 66, 'cols': 56}}"
+ },
+ {
+  "check": "template node counts match",
+  "ok": true,
+  "info": "None"
+ },
+ {
+  "check": "logic console 0",
+  "ok": true,
+  "info": "[]"
+ }
+]

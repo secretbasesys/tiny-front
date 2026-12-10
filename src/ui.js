@@ -4,10 +4,12 @@
   var D = window.TFDATA, A = window.TFAUDIO;
   var ASSETS = window.TF_ASSETS || {};
   var KEY = 'tinyfront_save_v1';
+  var RUNKEY = 'tinyfront_run_v1';
   var S = {
     v: 1, stars: 0, spent: 0, up: { grow: 0, march: 0, start: 0, def: 0, bomb: 0 },
     cleared: {}, best: {}, ach: {}, stats: D.blankStats(),
-    settings: { sfx: true, music: true }, daily: {}, tutorial: 0, seen: {}
+    settings: { sfx: true, music: true }, daily: {}, tutorial: 0, seen: {},
+    cmdr: 'leo', endlessBest: 0, cmdrWins: {}, tplWins: {}
   };
   var UI = { S: S, screen: 'title', cur: null };
   var $ = function (id) { return document.getElementById(id); };
@@ -25,6 +27,9 @@
           S.daily = o.daily || {}; S.tutorial = o.tutorial | 0; S.seen = o.seen || {};
           if (o.stats) for (var s in S.stats) S.stats[s] = o.stats[s] | 0;
           if (o.settings) S.settings = { sfx: o.settings.sfx !== false, music: o.settings.music !== false };
+          S.cmdr = D.cmdrOf(o.cmdr).key;
+          S.endlessBest = o.endlessBest | 0;
+          S.cmdrWins = o.cmdrWins || {}; S.tplWins = o.tplWins || {};
         }
       }
     } catch (e) { }
@@ -37,11 +42,14 @@
     S.stats.clears = 0; S.stats.threeStars = 0;
     for (var id in S.cleared) { S.stats.clears++; if (S.cleared[id] >= 3) S.stats.threeStars++; }
     S.stats.starTotal = S.stars + S.spent;
+    S.stats.endlessBest = S.endlessBest | 0;
+    S.stats.cmdrWins3 = Object.keys(S.cmdrWins || {}).length;
+    S.stats.tplWins5 = Object.keys(S.tplWins || {}).length;
   }
   UI.starBal = function () { return S.stars; };
 
   /* ---------- screens ---------- */
-  var SCREENS = ['title', 'campaign', 'hq', 'codex', 'skirmish', 'daily', 'pause', 'result'];
+  var SCREENS = ['title', 'campaign', 'hq', 'codex', 'skirmish', 'daily', 'cmdr', 'endless', 'pause', 'result'];
   UI.show = function (name) {
     SCREENS.forEach(function (s) {
       var el = $('scr-' + s);
@@ -49,6 +57,7 @@
     });
     $('hud').classList.toggle('hidden', !(name === 'play'));
     UI.screen = name;
+    $('toast').classList.toggle('low', name !== 'play');
     if (name === 'title') { A.setMood('meadow'); A.startMusic(); }
   };
   UI.show('title');
@@ -57,8 +66,27 @@
     var t = $('toast');
     t.textContent = msg;
     t.classList.add('on');
+    var play = UI.screen === 'play';
+    var scr = document.querySelector('.screen.show');
+    t.classList.toggle('low', !play);
+    if (!play && scr) {
+      // not over the battle: drop it under the screen header and give the list room,
+      // so an achievement toast never covers the title or a row
+      var hd = scr.querySelector('.sh');
+      var top = hd ? Math.round(hd.getBoundingClientRect().bottom + 6) : 70;
+      t.style.top = top + 'px'; t.style.bottom = 'auto';
+      var sc = scr.querySelector('.scroll');
+      if (sc) sc.style.paddingTop = '44px';
+    } else {
+      t.style.top = ''; t.style.bottom = '';
+      document.querySelectorAll('.scroll').forEach(function (el) { el.style.paddingTop = ''; });
+    }
     clearTimeout(toast._h);
-    toast._h = setTimeout(function () { t.classList.remove('on'); }, ms || 1900);
+    toast._h = setTimeout(function () {
+      t.classList.remove('on');
+      t.style.top = ''; t.style.bottom = '';
+      document.querySelectorAll('.scroll').forEach(function (el) { el.style.paddingTop = ''; });
+    }, ms || 1900);
   }
   UI.toast = toast;
 
@@ -84,8 +112,11 @@
     $('goCampaign').onclick = function () { A.sfx.click(); renderCampaign(); UI.show('campaign'); };
     $('goSkirmish').onclick = function () { A.sfx.click(); renderSkirmish(); UI.show('skirmish'); };
     $('goDaily').onclick = function () { A.sfx.click(); renderDaily(); UI.show('daily'); };
+    $('goEndless').onclick = function () { A.sfx.click(); renderEndless(); UI.show('endless'); };
     $('goHQ').onclick = function () { A.sfx.click(); renderHQ(); UI.show('hq'); };
+    $('goCmdr').onclick = function () { A.sfx.click(); renderCmdr(); UI.show('cmdr'); };
     $('goCodex').onclick = function () { A.sfx.click(); renderCodex(); UI.show('codex'); };
+    $('goResume').onclick = function () { A.sfx.click(); UI.resumeRun(); };
     document.querySelectorAll('[data-back]').forEach(function (b) {
       b.onclick = function () { A.sfx.click(); UI.show(b.dataset.back); refreshTitle(); };
     });
@@ -115,6 +146,14 @@
     var dm = D.dailyMap();
     var done = S.daily[dm.dateStr];
     $('dailySub').textContent = done ? '오늘 최고 ' + '★'.repeat(done) : '매일 새 전장';
+    $('endlessSub').textContent = S.endlessBest ? '최고 ' + S.endlessBest + '라운드' : '무한 정복';
+    $('cmdrSub').textContent = D.cmdrOf(S.cmdr).name;
+    var rs = loadRun();
+    var rb = $('goResume');
+    if (rb) {
+      rb.classList.toggle('hidden', !rs);
+      if (rs) $('resumeSub').textContent = runLabel(rs);
+    }
   }
   UI.refreshTitle = refreshTitle;
 
@@ -253,7 +292,7 @@
     document.querySelectorAll('#modeChips .chip').forEach(function (c) { c.classList.toggle('on', c.dataset.m === sk.mode); });
     var mp = D.skirmishMap(sk.seed, sk.mode === '3', sk.diff);
     var el = $('skirmInfo');
-    if (el) el.innerHTML = img(mp.board) + '<div><b>' + D.CONTS[mp.cont].name + '</b><span>거점 ' + mp.nodes.length + ' · 내 ' +
+    if (el) el.innerHTML = img(mp.board) + '<div><b>' + D.CONTS[mp.cont].name + ' · ' + mp.tplName + '</b><span>거점 ' + mp.nodes.length + ' · 내 ' +
       mp.nodes.filter(function (n) { return n.owner === 1; }).length + ' · 적 ' +
       mp.nodes.filter(function (n) { return n.owner === 2 || n.owner === 3; }).length + '</span></div>';
     $('skirmHint').textContent = sk.mode === '3'
@@ -265,7 +304,7 @@
     var dm = D.dailyMap();
     $('dailyDate').textContent = dm.dateStr + ' · ' + (dm.threeWay ? '3파전' : '1 대 1') + ' · ' + diffName(dm.diff);
     var boardName = D.CONTS[dm.cont].name;
-    $('dailyMap').innerHTML = img(dm.board) + '<div><b>' + boardName + '</b><span>거점 ' + dm.nodes.length + ' · 적 ' + (dm.threeWay ? 2 : 1) + '세력</span></div>';
+    $('dailyMap').innerHTML = img(dm.board) + '<div><b>' + boardName + ' · ' + dm.tplName + '</b><span>거점 ' + dm.nodes.length + ' · 적 ' + (dm.threeWay ? 2 : 1) + '세력</span></div>';
     var html = '';
     dm.mods.forEach(function (k) {
       var m = D.MODS.filter(function (x) { return x.key === k; })[0];
@@ -278,6 +317,123 @@
   }
   function diffName(d) { return d === 'easy' ? '보통' : d === 'hard' ? '격전' : '어려움'; }
 
+  /* ---------- commanders ---------- */
+  function renderCmdr() {
+    var html = '';
+    D.CMDRS.forEach(function (c) {
+      var on = c.key === S.cmdr;
+      html += '<div class="cmdr-card' + (on ? ' on' : '') + '" data-cmdr="' + c.key + '">' +
+        img(c.img) +
+        '<div class="cmdr-i"><b>' + c.name + '</b><small>' + c.title + '</small>' +
+        '<p>' + c.line + '</p><div class="cmdr-traits">' +
+        c.traits.map(function (t) { return '<span>' + t + '</span>'; }).join('') +
+        '</div></div>' +
+        '<button class="cmdr-pick" data-pick="' + c.key + '">' + (on ? '선택됨' : '선택') + '</button></div>';
+    });
+    $('cmdrList').innerHTML = html;
+    $('cmdrList').querySelectorAll('[data-pick]').forEach(function (b) {
+      b.onclick = function () {
+        S.cmdr = D.cmdrOf(b.dataset.pick).key;
+        save(); recount(); A.sfx.upgrade(); renderCmdr(); refreshTitle();
+        toast(D.cmdrOf(S.cmdr).name + '이(가) 전선에 나섭니다');
+      };
+    });
+  }
+
+  /* ---------- endless ---------- */
+  var endlessSeed = 0;
+  function renderEndless() {
+    $('endlessBest').textContent = S.endlessBest || 0;
+    if (!endlessSeed) endlessSeed = ((Date.now() ^ (Math.random() * 1e6)) | 0) >>> 0;
+    var info = D.endlessMap(1, endlessSeed);
+    var foes = info.nodes.filter(function (n) { return n.owner === 2 || n.owner === 3; }).length;
+    $('endlessInfo').innerHTML = img(info.board) + '<div><b>1라운드 · ' + info.tplName + '</b><span>거점 ' + info.nodes.length +
+      ' · 적 거점 ' + foes + ' · ' + (info.threeWay ? '3파전' : '1 대 1') + '</span></div>';
+    $('startEndless').onclick = function () {
+      A.sfx.click();
+      UI.startEndless(1, endlessSeed || 0);
+    };
+  }
+
+  /* ---------- run save / resume ---------- */
+  function loadRun() {
+    try {
+      var raw = localStorage.getItem(RUNKEY);
+      if (!raw) return null;
+      var r = JSON.parse(raw);
+      if (r && r.v === 1 && r.mode) return r;
+    } catch (e) { }
+    return null;
+  }
+  function clearRun() { try { localStorage.removeItem(RUNKEY); } catch (e) { } }
+  UI.clearRun = clearRun;
+  function runLabel(r) {
+    var name = r.mode === 'campaign' ? (stageName(r.stageId)) :
+      r.mode === 'daily' ? '오늘의 전선' : r.mode === 'endless' ? '끝없는 ' + (r.round || 1) + '라운드' : '자유 대전';
+    return name + ' · ' + fmtTime(r.t) + ' · ' + D.cmdrOf(r.cmdr).name.split(' ').pop();
+  }
+  function stageName(id) {
+    var st = D.STAGES.filter(function (s) { return s.id === id; })[0];
+    return st ? st.name : '전장';
+  }
+  function saveRun() {
+    var g = UI.game;
+    if (!g || !g.running || g.over || UI.screen !== 'play') return;
+    try {
+      var op = (UI.cur && UI.cur.opts) || {};
+      localStorage.setItem(RUNKEY, JSON.stringify({
+        v: 1, mode: g.mode, stageId: g.stage.id, t: Math.round(g.t * 10) / 10, ratio: g.ratio,
+        kills: g.kills, captured: g.captured, lost: g.lost, ts: Date.now(),
+        up: g.up, mods: g.mods, diff: g.diff, cmdr: g.cmdr ? g.cmdr.key : 'leo',
+        seed: g.stage.seed || op.seed, dateStr: g.stage.dateStr || '',
+        threeWay: !!g.stage.threeWay, round: g.round || 0,
+        seed0: op.seed0 || g.stage.baseSeed || 0,
+        nodes: g.nodes.map(function (n) { return { o: n.owner, u: Math.round(n.units * 100) / 100, l: n.level, y: n.type }; }),
+        groups: g.groups.map(function (x) {
+          return { o: x.owner, n: x.n, x: x.x, y: x.y, tx: x.tx, ty: x.ty, t: x.target ? x.target.id : 0 };
+        }),
+        horn: { cd: g.skills.horn.cd, act: g.skills.horn.act }, bomb: { cd: g.skills.bomb.cd },
+        press: g.press
+      }));
+    } catch (e) { }
+  }
+  UI.saveRun = saveRun;
+  UI.hasRun = function () { return !!loadRun(); };
+
+  function rebuildStage(r) {
+    if (r.mode === 'campaign') return D.STAGES.filter(function (s) { return s.id === r.stageId; })[0];
+    if (r.mode === 'daily') return D.dailyMap(r.dateStr);
+    if (r.mode === 'endless') return D.endlessMap(r.round || 1, r.seed0 || 0);
+    return D.skirmishMap(r.seed, !!r.threeWay, r.diff || 'normal');
+  }
+  UI.resumeRun = function () {
+    var r = loadRun();
+    if (!r) { refreshTitle(); return false; }
+    var st = rebuildStage(r);
+    if (!st) { clearRun(); refreshTitle(); return false; }
+    var opts = { mode: r.mode, up: r.up || copyUp(), stats: S.stats, mods: r.mods || [],
+      diff: r.diff || 'normal', cmdr: D.cmdrOf(r.cmdr), seed0: r.seed0 || 0, round: r.round || 1 };
+    UI.launch(st, opts, true);
+    var g = UI.game;
+    g.t = r.t || 0; g.ratio = r.ratio || 0.5;
+    g.kills = r.kills || 0; g.captured = r.captured || 0; g.lost = r.lost || 0;
+    if (r.press) g.press = r.press;
+    (r.nodes || []).forEach(function (s, i) {
+      var n = g.nodes[i];
+      if (!n) return;
+      n.owner = s.o | 0; n.units = s.u || 0; n.level = s.l || 1; n.type = s.y || 0;
+    });
+    g.groups = (r.groups || []).map(function (s) {
+      return { owner: s.o | 0, n: s.n, x: s.x, y: s.y, tx: s.tx, ty: s.ty,
+        target: g.nodes[s.t] || g.nodes[0], horn: false, seed: Math.random() * 9, alive: true };
+    });
+    if (r.horn) g.skills.horn = { cd: r.horn.cd || 0, act: r.horn.act || 0 };
+    if (r.bomb) g.skills.bomb = { cd: r.bomb.cd || 0 };
+    UI.syncRatio(); syncHUD(true);
+    coach('이어서 — ' + runLabel(r), 3000);
+    return true;
+  };
+
   /* ---------- play launch ---------- */
   UI.startCampaign = function (id) {
     var st = D.STAGES.filter(function (s) { return s.id === id; })[0];
@@ -286,32 +442,51 @@
   UI.startFree = function (st, mode) {
     UI.launch(st, { mode: mode, up: copyUp(), stats: S.stats, mods: st.mods || [], diff: st.diff || 'normal' });
   };
+  UI.startEndless = function (round, seed0) {
+    var s0 = seed0 || ((Date.now() ^ (Math.random() * 1e6)) | 0) >>> 0;
+    var st = D.endlessMap(round, s0);
+    UI.launch(st, { mode: 'endless', up: copyUp(), stats: S.stats, mods: st.mods || [],
+      diff: st.diff || 'normal', seed0: s0, round: round });
+  };
   function copyUp() { var o = {}; for (var k in S.up) o[k] = S.up[k]; return o; }
-  UI.launch = function (stage, opts) {
+  UI.launch = function (stage, opts, noCoach) {
+    opts = opts || {};
     UI.cur = { stage: stage, opts: opts };
+    if (!opts.cmdr) opts.cmdr = D.cmdrOf(S.cmdr);
     var g = window.TF.start(stage, opts);
     g.onEvent = onGameEvent;
     UI.game = g;
     A.setMood(stage.cont === 0 ? 'meadow' : stage.cont === 1 ? 'snow' : 'volcano');
     A.startMusic();
+    var cm = g.cmdr || D.cmdrOf(S.cmdr);
     $('hudStage').textContent = stage.name + (stage.free ? '' : ' · ' + D.CONTS[stage.cont].name.slice(0, 2));
+    if (stage.endless) $('hudStage').textContent = '끝없는 전선 · ' + (stage.round || 1) + 'R';
+    $('cmdrImg').src = ASSETS[cm.img] || '';
+    $('cmdrImg').alt = cm.name;
+    $('cmdrFace').title = cm.name + ' — ' + cm.traits.join(' · ');
+    $('cmdrName').textContent = cm.name;
     $('hud').classList.remove('hidden');
     UI.show('play');
     UI.syncRatio();
     syncHUD(true);
+    if (window.TFR && window.TFR.relayout) window.TFR.relayout();
     if (!S.seen) S.seen = {};
-    if (stage.tip && !S.seen[stage.id]) {
+    if (!noCoach && stage.tip && !S.seen[stage.id]) {
       coach(stage.tip, 5400);
       if (!stage.free) { S.seen[stage.id] = 1; save(); }
     }
+    saveT = 0;
   };
   UI.restart = function () {
     if (!UI.cur) return;
     UI.launch(UI.cur.stage, UI.cur.opts);
   };
   UI.quit = function () {
-    UI.show(UI.cur && UI.cur.opts.mode === 'campaign' ? 'campaign' : 'title');
-    if (UI.screen === 'campaign') renderCampaign(); else refreshTitle();
+    clearRun();
+    var mode = UI.cur && UI.cur.opts.mode;
+    if (mode === 'campaign') { renderCampaign(); UI.show('campaign'); }
+    else if (mode === 'endless') { endlessSeed = 0; renderEndless(); UI.show('endless'); }
+    else { refreshTitle(); UI.show('title'); }
     UI.game = null; A.setMood('meadow');
   };
   UI.pause = function (on) {
@@ -323,8 +498,10 @@
   };
   function pauseStat(g) {
     var own = g.nodes.filter(function (n) { return n.owner === 1; }).length;
+    var cm = g.cmdr || D.cmdrOf(S.cmdr);
     return '<span>시간 <b class="num">' + fmtTime(g.t) + '</b></span><span>내 거점 <b class="num">' + own + '</b></span>' +
-      '<span>점령 <b class="num">' + g.captured + '</b></span><span>처치 <b class="num">' + g.kills + '</b></span>';
+      '<span>점령 <b class="num">' + g.captured + '</b></span><span>처치 <b class="num">' + g.kills + '</b></span>' +
+      '<span class="wide">지휘관 <b>' + cm.name + '</b></span>';
   }
 
   /* ---------- HUD ---------- */
@@ -345,25 +522,33 @@
     bar.children[1].style.width = (cnt[3] / tot * 100).toFixed(1) + '%';
     bar.children[2].style.width = (cnt[2] / tot * 100).toFixed(1) + '%';
     bar.children[3].style.width = (cnt[0] / tot * 100).toFixed(1) + '%';
-    // objectives
+    // objectives (compact: at most one row of two chips plus the commander chips)
     var st = g.stage;
     var foe = g.nodes.filter(function (n) { return n.owner === 2 || n.owner === 3; }).length;
-    var o2 = '<span class="ob foe">적 거점 ' + foe + '</span>', o3 = '';
+    var o2 = '', o3 = '';
+    if (g.mode !== 'campaign' && g.mode !== 'endless') {
+      o2 += '<span class="ob">' + (g.mode === 'daily' ? '오늘의 전선' : '자유 대전') + '</span>';
+    }
+    var foeTxt = '적 ' + foe, late = false;
     if (st.star2 && st.star2.type === 'time' && g.mode === 'campaign') {
       var left = Math.max(0, st.star2.v - g.t);
-      var ok = g.t <= st.star2.v;
-      o2 += '<span class="ob' + (ok ? '' : ' bad') + '">⏱ ' + (ok ? fmtTime(left) + ' 안에' : '시간 초과') + '</span>';
+      late = g.t > st.star2.v;
+      foeTxt += ' · ⏱ ' + (late ? '초과' : fmtTime(left));
     }
+    o2 += '<span class="ob foe' + (late ? ' bad' : '') + '">' + foeTxt + '</span>';
+    if (g.press > 1) o2 += '<span class="ob rush">총력전 ×' + g.press.toFixed(1) + '</span>';
     if (st.star3 && g.mode === 'campaign') {
-      if (st.star3.type === 'hold') o3 = '<span class="ob' + (g.lost ? ' bad' : '') + '">' + (g.lost ? '거점 ' + g.lost + '개 잃음' : '거점 사수') + '</span>';
+      if (st.star3.type === 'hold') o3 = '<span class="ob' + (g.lost ? ' bad' : '') + '">' + (g.lost ? '거점 ' + g.lost + '개 잃음' : '사수') + '</span>';
       else {
         var own = g.nodes.filter(function (n) { return n.owner === 1; }).length;
-        o3 = '<span class="ob' + (own >= st.star3.v ? '' : '') + '">거점 ' + own + '/' + st.star3.v + '</span>';
+        o3 = '<span class="ob">거점 ' + own + '/' + st.star3.v + '</span>';
       }
     }
-    if (g.press > 1) o2 = '<span class="ob rush">총력전 ×' + g.press.toFixed(1) + '</span>' + o2;
-    if (g.mode !== 'campaign') o2 = '<span class="ob">' + (g.mode === 'daily' ? '오늘의 전선' : '자유 대전') + '</span>' + o2;
-    $('objChips').innerHTML = o2 + o3;
+    var cm = g.cmdr || D.cmdrOf(S.cmdr);
+    var cchips = '<span class="ob cm nm" title="' + cm.name + ' · ' + cm.title + ' — ' + cm.traits.join(' · ') + '">' +
+      cm.name.split(' ').pop() + '</span>' +
+      '<span class="ob cm" title="' + cm.name + ' — ' + cm.traits.join(' · ') + '">' + cm.chips.join(' · ') + '</span>';
+    $('objChips').innerHTML = cchips + o2 + o3;
     // skills
     var hb = $('skHorn'), bb = $('skBomb');
     hb.classList.toggle('ready', g.skills.horn.cd <= 0);
@@ -375,9 +560,13 @@
     bb.querySelector('.sk-cd').textContent = g.skills.bomb.cd > 0 ? Math.ceil(g.skills.bomb.cd) : '';
   }
   UI.syncHUD = syncHUD;
-  var achT = 0;
+  var achT = 0, saveT = 0;
   UI.tickHUD = function (dt) {
     hudT += dt; if (hudT > 0.12) { hudT = 0; syncHUD(); }
+    if (UI.screen === 'play' && UI.game && UI.game.running && !UI.game.over) {
+      saveT += dt;
+      if (saveT >= 6) { saveT = 0; saveRun(); }
+    }
     achT += dt;
     if (achT > 2.5) {
       achT = 0;
@@ -428,7 +617,10 @@
         break;
       case 'multi': S.stats.multiSends = (S.stats.multiSends || 0) + 1; break;
       case 'clash': A.sfx.clash(); break;
-      case 'capture': A.sfx.capture(); break;
+      case 'capture':
+        A.sfx.capture();
+        saveRun();
+        break;
       case 'lostNode': A.sfx.captured(); toast('거점을 빼앗겼습니다'); break;
       case 'upgrade': A.sfx.upgrade(); S.stats.builds = (S.stats.builds || 0) + 1; break;
       case 'build': A.sfx.build(); S.stats.builds = (S.stats.builds || 0) + 1; break;
@@ -457,6 +649,12 @@
         S.daily[d] = Math.max(S.daily[d] || 0, res.stars);
         S.stats.dailyWins = (S.stats.dailyWins || 0) + 1;
       }
+    } else if (res.mode === 'endless') {
+      var rnd = g.round || 1;
+      var reached = res.win ? rnd : Math.max(0, rnd - 1);
+      S.endlessBest = Math.max(S.endlessBest || 0, reached);
+      S.stats.endlessBest = S.endlessBest;
+      extra = reached + '라운드';
     } else {
       if (res.win) { gained = 1 + (res.time <= 120 ? 1 : 0); S.stats.skirmishWins = (S.stats.skirmishWins || 0) + 1; }
     }
@@ -465,20 +663,33 @@
       if (res.lost === 0) S.stats.noLossWins = (S.stats.noLossWins || 0) + 1;
       if (res.time <= 60) S.stats.fastWins = (S.stats.fastWins || 0) + 1;
       if (g.threeWay) S.stats.threeWayWins = (S.stats.threeWayWins || 0) + 1;
+      if (g.cmdr) { S.cmdrWins[g.cmdr.key] = 1; S.stats.cmdrWins3 = Object.keys(S.cmdrWins).length; }
+      if (g.stage.tpl) { S.tplWins[g.stage.tpl] = 1; S.stats.tplWins5 = Object.keys(S.tplWins).length; }
       S.best[bestKey] = Math.max(S.best[bestKey] || 0, res.stars);
       S.stars += gained;
     }
     recount();
     var newAch = checkAch();
     save();
+    clearRun();
     // result UI
     $('resK').textContent = res.win ? '승리' : '패배';
     $('resK').className = 'res-k ' + (res.win ? 'win' : 'lose');
-    $('resTitle').textContent = res.win
-      ? (res.stars === 3 ? '완벽한 전선입니다' : res.stars === 2 ? '전선을 밀어냈습니다' : '겨우 버텨냈습니다')
-      : '전선이 무너졌습니다';
+    var endl = res.mode === 'endless';
+    $('resTitle').textContent = endl
+      ? (res.win ? '라운드 ' + (g.round || 1) + ' 클리어' : '전선이 무너졌습니다')
+      : (res.win
+        ? (res.stars === 3 ? '완벽한 전선입니다' : res.stars === 2 ? '전선을 밀어냈습니다' : '겨우 버텨냈습니다')
+        : '전선이 무너졌습니다');
     var stars = $('resStars').children;
     for (var i = 0; i < 3; i++) stars[i].className = res.win && i < res.stars ? 'on' : '';
+    $('resStars').classList.toggle('hidden', endl);
+    var rr = $('resRound');
+    rr.classList.toggle('hidden', !endl);
+    if (endl) {
+      rr.innerHTML = '라운드 <b>' + (g.round || 1) + '</b> ' + (res.win ? '클리어' : '패배') +
+        ' · 최고 <b>' + (S.endlessBest || 0) + '</b>라운드';
+    }
     var st = g.stage;
     var obj2 = st.star2 ? (st.star2.type === 'time' ? fmtTime(st.star2.v) + ' 안에 승리' : '') : '';
     var obj3 = st.star3 ? (st.star3.type === 'hold' ? '거점 하나도 잃지 않기' : '거점 ' + st.star3.v + '개 이상 보유') : '';
@@ -491,6 +702,8 @@
       '<div><span>처치</span><b class="num">' + res.kills + '</b></div>' +
       '<div><span>내 거점</span><b class="num">' + res.nodes + '</b></div>' +
       (gained ? '<div class="wide"><span>별</span><b class="num">+' + gained + '</b></div>' : '');
+    $('btnNext').textContent = endl ? (res.win ? '다음 라운드' : '확인') : '다음';
+    $('btnAgain').classList.toggle('hidden', endl && res.win);
     $('resAch').innerHTML = newAch.map(function (a) { return '<div class="ach-toast">업적 — ' + a.name + '</div>'; }).join('');
     UI.show('result');
     if (res.win) { A.sfx.win(); } else { A.sfx.fail(); }
@@ -510,6 +723,10 @@
 
   UI.next = function () {
     if (!UI.cur) { UI.show('title'); return; }
+    if (UI.cur.opts.mode === 'endless' && UI.game && UI.game.over && UI.game.over.win) {
+      UI.startEndless((UI.cur.opts.round || 1) + 1, UI.cur.opts.seed0 || 0);
+      return;
+    }
     if (UI.cur.opts.mode === 'campaign' && UI.game && UI.game.over && UI.game.over.win) {
       var nid = UI.game.over.stageId + 1;
       if (nid <= 12 && stageUnlocked(nid)) { UI.startCampaign(nid); return; }

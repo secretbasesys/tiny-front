@@ -2,7 +2,7 @@
  "stage1": {
   "win": true,
   "stars": 3,
-  "time": 18.38259999999985,
+  "time": 17.999199999999817,
   "kills": 50,
   "captured": 4,
   "lost": 0,
@@ -74,13 +74,13 @@
   "obj3": true
  },
  "stage6": {
-  "win": false,
-  "stars": 0,
-  "time": 25.198999999999533,
-  "kills": 57,
-  "captured": 3,
-  "lost": 5,
-  "nodes": 0,
+  "win": true,
+  "stars": 3,
+  "time": 34.315399999999435,
+  "kills": 170,
+  "captured": 12,
+  "lost": 6,
+  "nodes": 8,
   "mode": "campaign",
   "stageId": 6,
   "stage": {
@@ -101,7 +101,7 @@
      "x": 0.27,
      "y": 0.16,
      "owner": 1,
-     "units": 14,
+     "units": 20,
      "level": 1,
      "type": 0
     },
@@ -133,7 +133,7 @@
      "x": 0.62,
      "y": 0.5,
      "owner": 0,
-     "units": 22,
+     "units": 20,
      "level": 2,
      "type": 3
     },
@@ -141,7 +141,7 @@
      "x": 0.84,
      "y": 0.26,
      "owner": 2,
-     "units": 26,
+     "units": 20,
      "level": 1,
      "type": 0
     },
@@ -149,7 +149,7 @@
      "x": 0.84,
      "y": 0.74,
      "owner": 2,
-     "units": 26,
+     "units": 20,
      "level": 1,
      "type": 0
     }
@@ -174,7 +174,7 @@
    "runes": [],
    "tip": "대장간을 빼앗으면 아군 전체가 강해집니다."
   },
-  "obj2": false,
-  "obj3": false
+  "obj2": true,
+  "obj3": true
  }
 }

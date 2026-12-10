@@ -26,6 +26,7 @@
       armed: false, pointer: null,
       skills: { horn: { cd: 0, act: 0 }, bomb: { cd: 0 } },
       up: opts.up || {}, mods: opts.mods || [], diff: opts.diff || 'normal',
+      cmdr: opts.cmdr || D.cmdrOf('leo'), round: stage.round || 0,
       runes: stage.runes || [], kills: 0, lost: 0, captured: 0,
       shake: 0, battleT: 0, clickT: 0, seed: (stage.seed || stage.id || 1) >>> 0, press: 1, pressStage: 0,
       inspect: null, inspectT: 0,
@@ -104,10 +105,22 @@
   };
 
   /* ---------- building ---------- */
+  function upCostOf(n) {
+    var c = D.UPCOST[n.level] || 999;
+    if (G.cmdr && G.cmdr.mod.upCost) c = Math.ceil(c * G.cmdr.mod.upCost);
+    return c;
+  }
+  function typeCostOf() {
+    var c = D.TYPECOST;
+    if (G.cmdr && G.cmdr.mod.typeCost) c = Math.ceil(c * G.cmdr.mod.typeCost);
+    return c;
+  }
+  E.upCostOf = upCostOf; E.typeCostOf = typeCostOf;
+
   E.upgrade = function (n) {
     if (!G || !G.running || n.owner !== 1) return false;
     if (n.level >= 3) return false;
-    var cost = D.UPCOST[n.level];
+    var cost = upCostOf(n);
     if (n.units < cost) return false;
     n.units -= cost;
     n.level++;
@@ -120,8 +133,8 @@
 
   E.setType = function (n, type) {
     if (!G || !G.running || n.owner !== 1 || n.type === type) return false;
-    if (n.units < D.TYPECOST) return false;
-    n.units -= D.TYPECOST;
+    if (n.units < typeCostOf()) return false;
+    n.units -= typeCostOf();
     n.type = type;
     n.hitT = 0.4;
     E.fx('ring', n.x, n.y, 0.5, { r: 30, col: '#ffe6a3' });
@@ -133,8 +146,9 @@
   E.useHorn = function () {
     if (!G || !G.running || G.skills.horn.cd > 0) return false;
     var cd = 30 * (G.mods.indexOf('rally') >= 0 ? 0.6 : 1);
+    var dur = (G.cmdr && G.cmdr.mod.hornDur) || 6;
     G.skills.horn.cd = cd;
-    G.skills.horn.act = 6;
+    G.skills.horn.act = dur;
     G.nodes.forEach(function (n) {
       if (n.owner === 1) {
         E.fx('ring', n.x, n.y, 0.6, { r: 40, col: '#ffd469' });
@@ -192,14 +206,16 @@
   }
   function atk(g) {
     var m = 1 + forgeCount(g.owner) * 0.15 * (G.mods.indexOf('forge') >= 0 ? 2 : 1);
-    if (g.owner === 1 && G.skills.horn.act > 0) m += 0.25;
+    if (g.owner === 1 && G.skills.horn.act > 0) m += (G.cmdr && G.cmdr.mod.hornAtk) || 0.25;
     return m;
   }
   function growthOf(n) {
     if (n.owner === 0 || n.type === 2) return 0;
     var m = D.GROW[Math.max(1, Math.min(3, n.level))] * typeMult(n) * (G.press || 1);
-    if (n.owner === 1) m *= 1 + (G.up.grow || 0) * D.UPGRADES[0].step;
-    else m *= (G.ai[n.owner] ? G.ai[n.owner].growth : 1);
+    if (n.owner === 1) {
+      m *= 1 + (G.up.grow || 0) * D.UPGRADES[0].step;
+      if (G.cmdr && G.cmdr.mod.grow) m *= 1 + G.cmdr.mod.grow;
+    } else m *= (G.ai[n.owner] ? G.ai[n.owner].growth : 1);
     if (G.mods.indexOf('rush') >= 0) m *= 1.25;
     return m;
   }
@@ -208,7 +224,10 @@
   function defMult(n) {
     var m = 1;
     if (n.owner !== 0) m *= 1 + forgeCount(n.owner) * 0.15 * (G.mods.indexOf('forge') >= 0 ? 2 : 1);
-    if (n.owner === 1) m *= 1 + (G.up.def || 0) * D.UPGRADES[3].step;
+    if (n.owner === 1) {
+      m *= 1 + (G.up.def || 0) * D.UPGRADES[3].step;
+      if (G.cmdr && G.cmdr.mod.def) m *= 1 + G.cmdr.mod.def;
+    }
     if (n.owner !== 1 && G.mods.indexOf('siege') >= 0) m *= 1.3;
     return m;
   }
@@ -367,48 +386,78 @@
       if (t.owner === 3) s += 5;
       if (s > bestS) { bestS = s; best = t; }
     }
-    if (!best) return;
-
-    var need = Math.ceil(best.units * defMult(best) * 1.12) + 3;
-    var donors = own.slice().sort(function (a, b) { return availOf[b.id] - availOf[a.id]; });
-    var launched = 0;
-    for (var i = 0; i < donors.length && launched < need; i++) {
-      var src = donors[i];
-      var send = Math.min(availOf[src.id], need - launched);
-      if (send < 4) continue;
-      src.units -= send;
-      G.groups.push(mkGroup(fac, send, src, best));
-      launched += send;
+    var pushed = false;
+    if (best) {
+      var need = Math.ceil(best.units * defMult(best) * 1.12) + 3;
+      var donors = own.slice().sort(function (a, b) { return availOf[b.id] - availOf[a.id]; });
+      var launched = 0;
+      for (var i = 0; i < donors.length && launched < need; i++) {
+        var src = donors[i];
+        var send = Math.min(availOf[src.id], need - launched);
+        if (send < 4) continue;
+        src.units -= send;
+        G.groups.push(mkGroup(fac, send, src, best));
+        launched += send;
+      }
+      pushed = launched > 0;
     }
 
-    // reinforce a threatened node
-    if (P.tick < 1.2) {
-      var threat = null, worst = 0;
-      G.groups.forEach(function (g) {
-        if (g.owner === fac) return;
-        var t = g.target;
-        if (!t || t.owner !== fac) return;
-        if (g.n > t.units * defMult(t) && g.n - t.units > worst) { worst = g.n - t.units; threat = t; }
+    // support: a garrison answers an incoming army that would break it
+    var threat = null, worst = 0;
+    G.groups.forEach(function (h) {
+      if (!h.alive || h.owner === fac) return;
+      var t2 = h.target;
+      if (!t2 || t2.owner !== fac) return;
+      var incoming = 0;
+      G.groups.forEach(function (k) { if (k.alive && k.owner !== fac && k.target === t2) incoming += k.n; });
+      var over = incoming - t2.units * defMult(t2) * 0.88;
+      if (over > worst) { worst = over; threat = t2; }
+    });
+    if (threat && worst > 3) {
+      var donor = null, dd = 1e9;
+      own.forEach(function (o) {
+        if (o === threat || o.units < 12) return;
+        var d2 = Math.hypot(o.x - threat.x, o.y - threat.y);
+        if (d2 < dd) { dd = d2; donor = o; }
       });
-      if (threat) {
-        var donor = null, dd = 1e9;
-        own.forEach(function (o) {
-          if (o === threat || o.units < 14) return;
-          var d = Math.hypot(o.x - threat.x, o.y - threat.y);
-          if (d < dd) { dd = d; donor = o; }
-        });
-        if (donor) {
-          var s2 = Math.floor(donor.units * 0.5);
+      if (donor) {
+        var s2 = Math.max(5, Math.floor(donor.units * (P.tick < 1.2 ? 0.55 : 0.4)));
+        if (s2 <= donor.units - 4) {
           donor.units -= s2;
           G.groups.push(mkGroup(fac, s2, donor, threat));
+          if (worst > 12) pushed = true;   // a real relief march counts as this tick's move
         }
+      }
+    }
+
+    // harass: pester weakly held / empty / ruin nodes so the front never idles
+    if (!pushed && (P.tick < 1.2 || Math.random() < 0.55)) {
+      var raid = null, raidS = -1e9, raidFrom = null, raidSend = 0;
+      own.forEach(function (src2) {
+        var keep2 = Math.max(8, Math.ceil(src2.units * 0.5));
+        var spare = Math.floor(src2.units - keep2);
+        if (spare < 6) return;
+        targets.forEach(function (t3) {
+          if (t3.owner === fac) return;
+          var need2 = Math.ceil(t3.units * defMult(t3) * 1.05) + 2;
+          if (need2 > spare) return;
+          var d3 = Math.hypot(t3.x - src2.x, (t3.y - src2.y) * (R.lay.ph / R.lay.pw));
+          var sc = 18 - d3 * 26 - need2 * 0.3 + (t3.owner === 0 ? 10 : 0) + (t3.ruin ? 12 : 0) +
+            (t3.units < 8 ? 8 : 0) + (t3.type === 1 || t3.type === 3 ? 5 : 0);
+          if (sc > raidS) { raidS = sc; raid = t3; raidFrom = src2; raidSend = Math.min(spare, need2 + 3); }
+        });
+      });
+      if (raid && raidFrom && raidSend >= 5) {
+        raidFrom.units -= raidSend;
+        G.groups.push(mkGroup(fac, raidSend, raidFrom, raid));
       }
     }
     // upgrade
     if (P.upg) {
+      var vet = G.mods.indexOf('veteran') >= 0 ? 0.5 : 1;
       own.forEach(function (o) {
-        if (o.level < 3 && o.units > D.UPCOST[o.level] + 18 && Math.random() < 0.35) {
-          o.units -= D.UPCOST[o.level];
+        if (o.level < 3 && o.units > D.UPCOST[o.level] * vet + 18 && Math.random() < 0.35) {
+          o.units -= D.UPCOST[o.level] * vet;
           o.level++;
           o.hitT = 0.3;
           E.fx('ring', o.x, o.y, 0.4, { r: 28, col: '#ffd469' });
@@ -461,7 +510,8 @@
         if (n.turretT <= 0) {
           n.turretT = 2.4;
           var from = R.nodePos(n);
-          var best = null, bd = L.turretRange;
+          var reach = L.turretRange * (n.owner === 1 && G.cmdr && G.cmdr.mod.turretRange ? 1 + G.cmdr.mod.turretRange : 1);
+          var best = null, bd = reach;
           G.groups.forEach(function (g) {
             if (g.owner === n.owner) return;
             var p = groupPx(g);
@@ -470,9 +520,10 @@
           });
           if (best) {
             var bp = groupPx(best);
+            var tdmg = 6 * (n.owner === 1 && G.cmdr && G.cmdr.mod.turretDmg ? 1 + G.cmdr.mod.turretDmg : 1);
             G.shots.push({
               x: n.x, y: n.y, tx: best.x, ty: best.y, target: best, owner: n.owner,
-              vx: bp.x - from.x, vy: bp.y - from.y, life: 0.5, dmg: 6
+              vx: bp.x - from.x, vy: bp.y - from.y, life: 0.5, dmg: tdmg
             });
             E.fx('puff', n.x, n.y, 0.3, { r: 10, col: '#d9c9a8' });
           }
@@ -481,7 +532,8 @@
     });
 
     // groups
-    var speedBase = L.speed * (1 + (G.up.march || 0) * D.UPGRADES[1].step);
+    var speedBase = L.speed * (1 + (G.up.march || 0) * D.UPGRADES[1].step) *
+      (G.cmdr && G.cmdr.mod.march ? 1 + G.cmdr.mod.march : 1);
     for (var i = 0; i < G.groups.length; i++) {
       var g = G.groups[i];
       if (!g.alive) continue;
@@ -553,9 +605,10 @@
       var shl = G.shells[q];
       shl.life -= dt;
       if (shl.life <= 0) {
-        var rad = Math.min(L.pw, L.ph) * 0.19;
+        var rad = Math.min(L.pw, L.ph) * 0.19 * (G.cmdr && G.cmdr.mod.bombR ? 1 + G.cmdr.mod.bombR : 1);
         var bombMul = 1 + (G.up.bomb || 0) * D.UPGRADES[4].step;
         if (G.mods.indexOf('blast') >= 0) bombMul *= 1.6;
+        if (G.cmdr && G.cmdr.mod.bomb) bombMul *= 1 + G.cmdr.mod.bomb;
         var dmg = 10 * bombMul;
         var hitAny = false;
         G.groups.forEach(function (gr) {
@@ -610,7 +663,9 @@
       kills: G.kills, captured: G.captured, lost: G.lost,
       sel: G.sel.length, hover: G.hover ? G.hover.id : null,
       menu: G.menu ? G.menu.node.id : null, armed: G.armed,
-      mode: G.mode, stage: G.stage.id
+      mode: G.mode, stage: G.stage.id, round: G.round || 0,
+      cmdr: G.cmdr ? G.cmdr.key : '',
+      press: G.press
     };
   };
   E.raw = function () { return G; };

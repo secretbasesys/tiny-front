@@ -52,7 +52,7 @@
  {
   "check": "360 drag created group",
   "ok": true,
-  "info": "[{'owner': 1, 'n': 25, 'x': 0.28773100000000007, 'y': 0.5, 'tx': 0.64, 'ty': 0.5}]"
+  "info": "[{'owner': 1, 'n': 25, 'x': 0.29171872000000015, 'y': 0.5, 'tx': 0.64, 'ty': 0.5}]"
  },
  {
   "check": "360 captured node3",
@@ -77,7 +77,7 @@
  {
   "check": "360 horn active",
   "ok": true,
-  "info": "{'horn': 29.7499, 'hornAct': 5.749899999999997, 'bomb': 0}"
+  "info": "{'horn': 29.7501, 'hornAct': 7.750099999999997, 'bomb': 0}"
  },
  {
   "check": "360 bomb armed",
@@ -87,7 +87,7 @@
  {
   "check": "360 bomb fired",
   "ok": true,
-  "info": "{'horn': 29.250000000000007, 'hornAct': 5.249999999999991, 'bomb': 39.68340000000002}"
+  "info": "{'horn': 29.250099999999993, 'hornAct': 7.250099999999993, 'bomb': 39.68340000000003}"
  },
  {
   "check": "360 bomb hit no error",
@@ -102,7 +102,7 @@
  {
   "check": "360 multi dispatch groups>=2",
   "ok": true,
-  "info": "[{'owner': 1, 'n': 13, 'x': 0.27725, 'y': 0.5, 'tx': 0.66, 'ty': 0.5}, {'owner': 1, 'n': 5, 'x': 0.4039881524401922, 'y': 0.28938119873712853, 'tx': 0.66, 'ty': 0.5}]"
+  "info": "[{'owner': 1, 'n': 13, 'x': 0.2824119200000001, 'y': 0.5, 'tx': 0.66, 'ty': 0.5}, {'owner': 1, 'n': 5, 'x': 0.41095994663335556, 'y': 0.3024855684231156, 'tx': 0.66, 'ty': 0.5}]"
  },
  {
   "check": "360 result shown",
@@ -152,7 +152,7 @@
  {
   "check": "360 skirmish running",
   "ok": true,
-  "info": "11"
+  "info": "9"
  },
  {
   "check": "360 daily mods",
@@ -167,7 +167,7 @@
  {
   "check": "360 fps>=50",
   "ok": true,
-  "info": "60.0"
+  "info": "[60.0, 60.0, 60.0]"
  },
  {
   "check": "360 canvas transform clean",
@@ -232,7 +232,7 @@
  {
   "check": "390 drag created group",
   "ok": true,
-  "info": "[{'owner': 1, 'n': 25, 'x': 0.28778799999999993, 'y': 0.5, 'tx': 0.64, 'ty': 0.5}]"
+  "info": "[{'owner': 1, 'n': 25, 'x': 0.29175064, 'y': 0.5, 'tx': 0.64, 'ty': 0.5}]"
  },
  {
   "check": "390 captured node3",
@@ -257,7 +257,7 @@
  {
   "check": "390 horn active",
   "ok": true,
-  "info": "{'horn': 29.750099999999996, 'hornAct': 5.750099999999998, 'bomb': 0}"
+  "info": "{'horn': 29.75, 'hornAct': 7.7499999999999964, 'bomb': 0}"
  },
  {
   "check": "390 bomb armed",
@@ -267,7 +267,7 @@
  {
   "check": "390 bomb fired",
   "ok": true,
-  "info": "{'horn': 29.25009999999999, 'hornAct': 5.250099999999992, 'bomb': 39.68340000000003}"
+  "info": "{'horn': 29.25000000000001, 'hornAct': 7.249999999999992, 'bomb': 39.68330000000002}"
  },
  {
   "check": "390 bomb hit no error",
@@ -282,7 +282,7 @@
  {
   "check": "390 multi dispatch groups>=2",
   "ok": true,
-  "info": "[{'owner': 1, 'n': 13, 'x': 0.2772785000000001, 'y': 0.5, 'tx': 0.66, 'ty': 0.5}, {'owner': 1, 'n': 5, 'x': 0.39736538761603374, 'y': 0.2715425618674963, 'tx': 0.66, 'ty': 0.5}]"
+  "info": "[{'owner': 1, 'n': 13, 'x': 0.2824119200000001, 'y': 0.5, 'tx': 0.66, 'ty': 0.5}, {'owner': 1, 'n': 5, 'x': 0.4012794814830373, 'y': 0.2766309269677534, 'tx': 0.66, 'ty': 0.5}]"
  },
  {
   "check": "390 result shown",
@@ -332,7 +332,7 @@
  {
   "check": "390 skirmish running",
   "ok": true,
-  "info": "11"
+  "info": "9"
  },
  {
   "check": "390 daily mods",
@@ -347,7 +347,7 @@
  {
   "check": "390 fps>=50",
   "ok": true,
-  "info": "60.0"
+  "info": "[60.0, 60.0, 60.0]"
  },
  {
   "check": "390 canvas transform clean",
@@ -412,7 +412,7 @@
  {
   "check": "1280 drag created group",
   "ok": true,
-  "info": "[{'owner': 1, 'n': 25, 'x': 0.21618999818676343, 'y': 0.5, 'tx': 0.64, 'ty': 0.5}]"
+  "info": "[{'owner': 1, 'n': 25, 'x': 0.22129892488682543, 'y': 0.5, 'tx': 0.64, 'ty': 0.5}]"
  },
  {
   "check": "1280 captured node3",
@@ -437,7 +437,7 @@
  {
   "check": "1280 horn active",
   "ok": true,
-  "info": "{'horn': 29.733400000000003, 'hornAct': 5.733399999999996, 'bomb': 0}"
+  "info": "{'horn': 29.750100000000007, 'hornAct': 7.750099999999999, 'bomb': 0}"
  },
  {
   "check": "1280 bomb armed",
@@ -447,7 +447,7 @@
  {
   "check": "1280 bomb fired",
   "ok": true,
-  "info": "{'horn': 29.216800000000003, 'hornAct': 5.216799999999989, 'bomb': 39.70000000000002}"
+  "info": "{'horn': 29.233400000000014, 'hornAct': 7.233399999999995, 'bomb': 39.70010000000002}"
  },
  {
   "check": "1280 bomb hit no error",
@@ -462,7 +462,7 @@
  {
   "check": "1280 multi dispatch groups>=2",
   "ok": true,
-  "info": "[{'owner': 1, 'n': 13, 'x': 0.20418999818676317, 'y': 0.5, 'tx': 0.66, 'ty': 0.5}, {'owner': 1, 'n': 5, 'x': 0.35486626835123436, 'y': 0.28543444403977025, 'tx': 0.66, 'ty': 0.5}]"
+  "info": "[{'owner': 1, 'n': 13, 'x': 0.2042736448868255, 'y': 0.5, 'tx': 0.66, 'ty': 0.5}, {'owner': 1, 'n': 5, 'x': 0.35508819574822914, 'y': 0.2872763064013535, 'tx': 0.66, 'ty': 0.5}]"
  },
  {
   "check": "1280 result shown",
@@ -512,7 +512,7 @@
  {
   "check": "1280 skirmish running",
   "ok": true,
-  "info": "9"
+  "info": "7"
  },
  {
   "check": "1280 daily mods",
@@ -527,7 +527,7 @@
  {
   "check": "1280 fps>=50",
   "ok": true,
-  "info": "60.0"
+  "info": "[60.0, 60.0, 60.0]"
  },
  {
   "check": "1280 canvas transform clean",
@@ -592,12 +592,12 @@
  {
   "check": "844 drag created group",
   "ok": true,
-  "info": "[{'owner': 1, 'n': 25, 'x': 0.20273721739130435, 'y': 0.5, 'tx': 0.64, 'ty': 0.5}]"
+  "info": "[{'owner': 1, 'n': 25, 'x': 0.20411986200200968, 'y': 0.5, 'tx': 0.64, 'ty': 0.5}]"
  },
  {
   "check": "844 captured node3",
   "ok": true,
-  "info": "{'id': 3, 'owner': 1, 'units': 15, 'level': 1, 'type': 0, 'x': 0.64, 'y': 0.5, 'ruin': False}"
+  "info": "{'id': 3, 'owner': 1, 'units': 16, 'level': 1, 'type': 0, 'x': 0.64, 'y': 0.5, 'ruin': False}"
  },
  {
   "check": "844 menu opened",
@@ -617,7 +617,7 @@
  {
   "check": "844 horn active",
   "ok": true,
-  "info": "{'horn': 29.749900000000004, 'hornAct': 5.749899999999998, 'bomb': 0}"
+  "info": "{'horn': 29.749999999999996, 'hornAct': 7.7499999999999964, 'bomb': 0}"
  },
  {
   "check": "844 bomb armed",
@@ -627,7 +627,7 @@
  {
   "check": "844 bomb fired",
   "ok": true,
-  "info": "{'horn': 29.249900000000014, 'hornAct': 5.2498999999999905, 'bomb': 39.68330000000002}"
+  "info": "{'horn': 29.24999999999999, 'hornAct': 7.249999999999992, 'bomb': 39.68330000000003}"
  },
  {
   "check": "844 bomb hit no error",
@@ -642,7 +642,7 @@
  {
   "check": "844 multi dispatch groups>=2",
   "ok": true,
-  "info": "[{'owner': 1, 'n': 13, 'x': 0.1880652173913043, 'y': 0.5, 'tx': 0.66, 'ty': 0.5}, {'owner': 1, 'n': 5, 'x': 0.34267280393392735, 'y': 0.2934302648988176, 'tx': 0.66, 'ty': 0.5}]"
+  "info": "[{'owner': 1, 'n': 13, 'x': 0.19006930200200975, 'y': 0.5, 'tx': 0.66, 'ty': 0.5}, {'owner': 1, 'n': 5, 'x': 0.3448885160764228, 'y': 0.2980204973729898, 'tx': 0.66, 'ty': 0.5}]"
  },
  {
   "check": "844 result shown",
@@ -692,7 +692,7 @@
  {
   "check": "844 skirmish running",
   "ok": true,
-  "info": "11"
+  "info": "7"
  },
  {
   "check": "844 daily mods",
@@ -707,7 +707,7 @@
  {
   "check": "844 fps>=50",
   "ok": true,
-  "info": "60.0"
+  "info": "[60.0, 60.0, 60.0]"
  },
  {
   "check": "844 canvas transform clean",

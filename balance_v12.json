@@ -1,0 +1,534 @@
+{
+ "campaign": {
+  "none": {
+   "1": {
+    "id": 1,
+    "wins": 1,
+    "n": 1,
+    "avg_t": 24.1,
+    "times": [
+     24
+    ],
+    "stars": [
+     3
+    ]
+   },
+   "2": {
+    "id": 2,
+    "wins": 3,
+    "n": 3,
+    "avg_t": 20.1,
+    "times": [
+     20,
+     20,
+     20
+    ],
+    "stars": [
+     3,
+     3,
+     3
+    ]
+   },
+   "3": {
+    "id": 3,
+    "wins": 3,
+    "n": 3,
+    "avg_t": 38.9,
+    "times": [
+     39,
+     34,
+     44
+    ],
+    "stars": [
+     2,
+     2,
+     2
+    ]
+   },
+   "4": {
+    "id": 4,
+    "wins": 3,
+    "n": 3,
+    "avg_t": 30.0,
+    "times": [
+     32,
+     29,
+     29
+    ],
+    "stars": [
+     3,
+     3,
+     3
+    ]
+   },
+   "5": {
+    "id": 5,
+    "wins": 3,
+    "n": 3,
+    "avg_t": 39.5,
+    "times": [
+     27,
+     41,
+     50
+    ],
+    "stars": [
+     2,
+     2,
+     2
+    ]
+   },
+   "6": {
+    "id": 6,
+    "wins": 2,
+    "n": 3,
+    "avg_t": 22.5,
+    "times": [
+     26,
+     17,
+     24
+    ],
+    "stars": [
+     3,
+     0,
+     3
+    ]
+   },
+   "7": {
+    "id": 7,
+    "wins": 3,
+    "n": 3,
+    "avg_t": 44.8,
+    "times": [
+     45,
+     45,
+     45
+    ],
+    "stars": [
+     3,
+     3,
+     3
+    ]
+   },
+   "8": {
+    "id": 8,
+    "wins": 3,
+    "n": 3,
+    "avg_t": 30.7,
+    "times": [
+     31,
+     31,
+     31
+    ],
+    "stars": [
+     3,
+     3,
+     3
+    ]
+   },
+   "9": {
+    "id": 9,
+    "wins": 1,
+    "n": 3,
+    "avg_t": 21.7,
+    "times": [
+     30,
+     20,
+     16
+    ],
+    "stars": [
+     0,
+     3,
+     0
+    ]
+   },
+   "10": {
+    "id": 10,
+    "wins": 2,
+    "n": 3,
+    "avg_t": 18.7,
+    "times": [
+     25,
+     11,
+     20
+    ],
+    "stars": [
+     0,
+     3,
+     3
+    ]
+   },
+   "11": {
+    "id": 11,
+    "wins": 0,
+    "n": 3,
+    "avg_t": 18.5,
+    "times": [
+     19,
+     17,
+     19
+    ],
+    "stars": [
+     0,
+     0,
+     0
+    ]
+   },
+   "12": {
+    "id": 12,
+    "wins": 0,
+    "n": 3,
+    "avg_t": 21.3,
+    "times": [
+     10,
+     46,
+     7
+    ],
+    "stars": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "mid": {
+   "1": {
+    "id": 1,
+    "wins": 3,
+    "n": 3,
+    "avg_t": 14.7,
+    "times": [
+     15,
+     14,
+     15
+    ],
+    "stars": [
+     3,
+     3,
+     3
+    ]
+   },
+   "2": {
+    "id": 2,
+    "wins": 3,
+    "n": 3,
+    "avg_t": 14.1,
+    "times": [
+     13,
+     14,
+     14
+    ],
+    "stars": [
+     3,
+     3,
+     3
+    ]
+   },
+   "3": {
+    "id": 3,
+    "wins": 3,
+    "n": 3,
+    "avg_t": 25.5,
+    "times": [
+     26,
+     26,
+     25
+    ],
+    "stars": [
+     2,
+     2,
+     2
+    ]
+   },
+   "4": {
+    "id": 4,
+    "wins": 3,
+    "n": 3,
+    "avg_t": 11.8,
+    "times": [
+     11,
+     11,
+     13
+    ],
+    "stars": [
+     3,
+     3,
+     3
+    ]
+   },
+   "5": {
+    "id": 5,
+    "wins": 3,
+    "n": 3,
+    "avg_t": 30.4,
+    "times": [
+     30,
+     33,
+     29
+    ],
+    "stars": [
+     2,
+     2,
+     3
+    ]
+   },
+   "6": {
+    "id": 6,
+    "wins": 2,
+    "n": 3,
+    "avg_t": 34.7,
+    "times": [
+     43,
+     36,
+     25
+    ],
+    "stars": [
+     0,
+     3,
+     3
+    ]
+   },
+   "7": {
+    "id": 7,
+    "wins": 3,
+    "n": 3,
+    "avg_t": 32.6,
+    "times": [
+     32,
+     33,
+     32
+    ],
+    "stars": [
+     3,
+     3,
+     3
+    ]
+   },
+   "8": {
+    "id": 8,
+    "wins": 3,
+    "n": 3,
+    "avg_t": 22.8,
+    "times": [
+     23,
+     22,
+     24
+    ],
+    "stars": [
+     3,
+     3,
+     3
+    ]
+   },
+   "9": {
+    "id": 9,
+    "wins": 2,
+    "n": 3,
+    "avg_t": 15.3,
+    "times": [
+     10,
+     25,
+     10
+    ],
+    "stars": [
+     3,
+     0,
+     2
+    ]
+   },
+   "10": {
+    "id": 10,
+    "wins": 3,
+    "n": 3,
+    "avg_t": 18.3,
+    "times": [
+     29,
+     11,
+     15
+    ],
+    "stars": [
+     3,
+     3,
+     3
+    ]
+   },
+   "11": {
+    "id": 11,
+    "wins": 2,
+    "n": 3,
+    "avg_t": 22.6,
+    "times": [
+     17,
+     24,
+     27
+    ],
+    "stars": [
+     3,
+     3,
+     0
+    ]
+   },
+   "12": {
+    "id": 12,
+    "wins": 0,
+    "n": 3,
+    "avg_t": 16.5,
+    "times": [
+     14,
+     10,
+     25
+    ],
+    "stars": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "free": [
+  {
+   "win": true,
+   "t": 19,
+   "stars": 3,
+   "diff": "easy",
+   "three": false,
+   "seed": 11
+  },
+  {
+   "win": true,
+   "t": 10,
+   "stars": 3,
+   "diff": "easy",
+   "three": false,
+   "seed": 22
+  },
+  {
+   "win": true,
+   "t": 24,
+   "stars": 3,
+   "diff": "easy",
+   "three": false,
+   "seed": 33
+  },
+  {
+   "win": true,
+   "t": 27,
+   "stars": 3,
+   "diff": "easy",
+   "three": true,
+   "seed": 11
+  },
+  {
+   "win": true,
+   "t": 20,
+   "stars": 3,
+   "diff": "easy",
+   "three": true,
+   "seed": 22
+  },
+  {
+   "win": true,
+   "t": 31,
+   "stars": 3,
+   "diff": "easy",
+   "three": true,
+   "seed": 33
+  },
+  {
+   "win": true,
+   "t": 21,
+   "stars": 3,
+   "diff": "normal",
+   "three": false,
+   "seed": 11
+  },
+  {
+   "win": true,
+   "t": 19,
+   "stars": 3,
+   "diff": "normal",
+   "three": false,
+   "seed": 22
+  },
+  {
+   "win": true,
+   "t": 28,
+   "stars": 3,
+   "diff": "normal",
+   "three": false,
+   "seed": 33
+  },
+  {
+   "win": false,
+   "t": 36,
+   "stars": 0,
+   "diff": "normal",
+   "three": true,
+   "seed": 11
+  },
+  {
+   "win": false,
+   "t": 22,
+   "stars": 0,
+   "diff": "normal",
+   "three": true,
+   "seed": 22
+  },
+  {
+   "win": true,
+   "t": 86,
+   "stars": 3,
+   "diff": "normal",
+   "three": true,
+   "seed": 33
+  },
+  {
+   "win": false,
+   "t": 18,
+   "stars": 0,
+   "diff": "hard",
+   "three": false,
+   "seed": 11
+  },
+  {
+   "win": true,
+   "t": 15,
+   "stars": 3,
+   "diff": "hard",
+   "three": false,
+   "seed": 22
+  },
+  {
+   "win": true,
+   "t": 18,
+   "stars": 3,
+   "diff": "hard",
+   "three": false,
+   "seed": 33
+  },
+  {
+   "win": false,
+   "t": 37,
+   "stars": 0,
+   "diff": "hard",
+   "three": true,
+   "seed": 11
+  },
+  {
+   "win": false,
+   "t": 21,
+   "stars": 0,
+   "diff": "hard",
+   "three": true,
+   "seed": 22
+  },
+  {
+   "win": false,
+   "t": 14,
+   "stars": 0,
+   "diff": "hard",
+   "three": true,
+   "seed": 33
+  }
+ ]
+}

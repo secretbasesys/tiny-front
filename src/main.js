@@ -168,8 +168,12 @@
     var playing = g && !g.paused && UI.screen === 'play';
     if (playing) E.update(dt);
     if (g) {
-      R.draw(g, playing ? dt : dt * 0.25);
-      UI.tickHUD(dt);
+      // Freeze the canvas while a modal (pause / result) covers it: redrawing under a
+      // full-screen backdrop blur costs a whole extra composite and nothing changes.
+      if (UI.screen === 'play') {
+        R.draw(g, playing ? dt : dt * 0.25);
+        UI.tickHUD(dt);
+      }
     } else {
       R.draw(EMPTY, dt * 0.2);
     }
@@ -189,6 +193,11 @@
     fps: function () { return fpsVal; },
     ready: function () { return R.ready; },
     start: function (id) { UI.startCampaign(id); },
+    endless: function (r, seed) { UI.startEndless(r || 1, seed || 12345); },
+    resume: function () { return UI.resumeRun(); },
+    hasRun: function () { return !!UI.hasRun(); },
+    runSave: function () { try { return JSON.parse(localStorage.getItem('tinyfront_run_v1') || 'null'); } catch (e) { return null; } },
+    setCmdr: function (k) { UI.S.cmdr = k; },
     assets: function () { return Object.keys(window.TF_ASSETS || {}); },
     save: function () { return JSON.parse(JSON.stringify(UI.S)); }
   };

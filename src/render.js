@@ -27,6 +27,10 @@
   R.resize = function () {
     var w = window.innerWidth, h = window.innerHeight;
     var dpr = Math.min(2, window.devicePixelRatio || 1);
+    // cap the backing store on very large viewports: a 2560x1600 software canvas
+    // drops frames in scenes with many sprites, and the difference is invisible.
+    var areaCap = Math.sqrt(2800000 / Math.max(1, w * h));
+    if (dpr > areaCap) dpr = Math.max(1, areaCap);
     R.w = w; R.h = h; R.dpr = dpr;
     R.cv.width = Math.round(w * dpr); R.cv.height = Math.round(h * dpr);
     R.cv.style.width = w + 'px'; R.cv.style.height = h + 'px';
@@ -52,7 +56,9 @@
   R.computeLayout = function () {
     var w = R.w, h = R.h;
     var portrait = h >= w * 1.02;
-    var top = portrait ? 78 : 54;
+    var tbEl = document.querySelector('#hud .tb');
+    var tbH = (tbEl && tbEl.offsetHeight) ? tbEl.offsetHeight : 0;
+    var top = portrait ? Math.max(78, tbH + 24) : Math.max(54, tbH + 16);
     var bot = portrait ? 138 : 96;
     var pad = portrait ? 8 : 14;
     var bw = Math.min(w - pad * 2, portrait ? 9999 : 1220);
@@ -73,13 +79,25 @@
     return R.lay;
   };
 
+  R.relayout = function () {
+    R.computeLayout();
+    R.bg = null; R.bgKey = '';
+    return R.lay;
+  };
+
   R.mapX = function (nx) { var L = R.lay; return L.px + nx * L.pw; };
   R.mapY = function (ny) { var L = R.lay; return L.py + ny * L.ph; };
   R.nodePos = function (n) { return { x: R.mapX(n.x), y: R.mapY(n.y), r: R.lay.nodeR }; };
 
   /* --- tinted sprites (faction colors for units) --- */
-  R.tinted = function (name, fac) {
-    var key = name + ':' + fac;
+  var SNOW_BLUE = { main: '#1a4fd6', dark: '#08235f', light: '#f2f7ff' };
+  R.fcolOf = function (G, fac) {
+    if (fac === 1 && G && G.board === 'board_snow') return SNOW_BLUE;
+    return D.FCOL[fac] || D.FCOL[0];
+  };
+  R.tinted = function (name, fac, board) {
+    var snow = board === 'board_snow' && fac === 1;
+    var key = name + ':' + fac + (snow ? ':snow' : '');
     if (R.tint[key]) return R.tint[key];
     var im = R.imgs[name];
     if (!im || !im.complete || !im.width) return null;
@@ -87,9 +105,9 @@
     c.width = im.width; c.height = im.height;
     var x = c.getContext('2d');
     x.drawImage(im, 0, 0);
-    var col = D.FCOL[fac] ? D.FCOL[fac].main : '#888';
+    var col = snow ? SNOW_BLUE.main : (D.FCOL[fac] ? D.FCOL[fac].main : '#888');
     x.globalCompositeOperation = 'color';
-    x.globalAlpha = 0.85;
+    x.globalAlpha = snow ? 0.96 : 0.85;
     x.fillStyle = col;
     x.fillRect(0, 0, c.width, c.height);
     x.globalAlpha = 1;
@@ -285,10 +303,21 @@
     return t.sprite + lv;
   }
 
-  function drawFlag(ctx, x, y, col, t, scale) {
+  function drawFlag(ctx, x, y, col, t, scale, back) {
     var h = 26 * scale, w = 15 * scale;
     ctx.save();
     ctx.translate(x, y);
+    if (back) {
+      // pale backing flag: keeps a blue banner readable on the snow board
+      var swayB = Math.sin(t * 3 + x * 0.05) * 2 * scale;
+      ctx.beginPath();
+      ctx.moveTo(0, -h);
+      ctx.lineTo(w + 2.6 * scale + swayB, -h + 5 * scale);
+      ctx.lineTo(0, -h + 11 * scale + 2.2 * scale);
+      ctx.closePath();
+      ctx.fillStyle = back;
+      ctx.fill();
+    }
     ctx.strokeStyle = '#3a2a1a';
     ctx.lineWidth = 2 * scale;
     ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -h); ctx.stroke();
@@ -300,8 +329,8 @@
     ctx.closePath();
     ctx.fillStyle = col;
     ctx.fill();
-    ctx.strokeStyle = 'rgba(0,0,0,.35)';
-    ctx.lineWidth = 1 * scale;
+    ctx.strokeStyle = back ? 'rgba(8,22,60,.55)' : 'rgba(0,0,0,.35)';
+    ctx.lineWidth = (back ? 1.4 : 1) * scale;
     ctx.stroke();
     ctx.restore();
   }
@@ -309,29 +338,37 @@
   function drawNode(ctx, G, n) {
     var p = R.nodePos(n), r = p.r;
     var im = R.imgs[spriteFor(n)];
-    var fc = D.FCOL[n.owner] || D.FCOL[0];
+    var fc = R.fcolOf(G, n.owner);
+    var snowBlue = G.board === 'board_snow' && n.owner === 1;
     var t = R.t;
 
     // base shadow
     ctx.save();
-    ctx.fillStyle = 'rgba(20,12,4,.30)';
+    ctx.fillStyle = snowBlue ? 'rgba(14,30,80,.34)' : 'rgba(20,12,4,.30)';
     ctx.beginPath();
-    ctx.ellipse(p.x + r * 0.06, p.y + r * 0.72, r * 0.95, r * 0.34, 0, 0, 6.2832);
+    ctx.ellipse(p.x + r * 0.06, p.y + r * 0.72, r * (snowBlue ? 1.02 : 0.95), r * 0.34, 0, 0, 6.2832);
     ctx.fill();
     ctx.restore();
 
     // faction base ring
     if (n.owner !== 0) {
       ctx.save();
+      if (snowBlue) {   // dark bed + ice highlight under the blue ring so it reads on white snow
+        ctx.strokeStyle = 'rgba(7,22,62,.72)';
+        ctx.lineWidth = Math.max(5.6, r * 0.2);
+        ctx.beginPath();
+        ctx.ellipse(p.x, p.y + r * 0.68, r * 0.79, r * 0.265, 0, 0, 6.2832);
+        ctx.stroke();
+      }
       ctx.strokeStyle = fc.main;
-      ctx.lineWidth = Math.max(2.2, r * 0.095);
-      ctx.globalAlpha = 0.9;
+      ctx.lineWidth = Math.max(snowBlue ? 3.4 : 2.2, r * (snowBlue ? 0.12 : 0.095));
+      ctx.globalAlpha = 1;
       ctx.beginPath();
       ctx.ellipse(p.x, p.y + r * 0.68, r * 0.78, r * 0.26, 0, 0, 6.2832);
       ctx.stroke();
-      ctx.globalAlpha = 0.3;
+      ctx.globalAlpha = snowBlue ? 1 : 0.3;
       ctx.strokeStyle = fc.light;
-      ctx.lineWidth = Math.max(1, r * 0.035);
+      ctx.lineWidth = Math.max(1, r * (snowBlue ? 0.055 : 0.035));
       ctx.beginPath();
       ctx.ellipse(p.x, p.y + r * 0.67, r * 0.84, r * 0.29, 0, 0, 6.2832);
       ctx.stroke();
@@ -350,7 +387,13 @@
     // sprite
     if (im && im.complete && im.width) {
       var ih = r * 2.32, iw = ih * (im.width / im.height);
-
+      if (snowBlue) {
+        ctx.save();
+        ctx.shadowColor = 'rgba(9,22,64,.55)';
+        ctx.shadowBlur = 7; ctx.shadowOffsetY = 2;
+        ctx.drawImage(im, p.x - iw / 2, p.y + r * 0.62 - ih, iw, ih);
+        ctx.restore();
+      }
       ctx.drawImage(im, p.x - iw / 2, p.y + r * 0.62 - ih, iw, ih);
       ctx.globalAlpha = 1;
     } else {
@@ -359,7 +402,7 @@
     }
 
     // banner flag
-    if (n.owner !== 0) drawFlag(ctx, p.x - r * 0.78, p.y - r * 0.12, fc.main, t, r / 34);
+    if (n.owner !== 0) drawFlag(ctx, p.x - r * 0.78, p.y - r * 0.12, fc.main, t, r / 34, snowBlue ? '#f6faff' : '');
 
     // ruin marker
     if (n.ruin) {
@@ -400,7 +443,7 @@
     if (n.hitT > 0) {
       ctx.save();
       ctx.globalAlpha = Math.min(0.75, n.hitT * 2.6);
-      ctx.strokeStyle = D.FCOL[n.owner].light;
+      ctx.strokeStyle = R.fcolOf(G, n.owner).light;
       ctx.lineWidth = 3;
       ctx.beginPath(); ctx.arc(p.x, p.y + r * 0.12, r * 1.02, 0, 6.2832); ctx.stroke();
       ctx.restore();
@@ -463,11 +506,23 @@
     var n = Math.max(3, Math.min(18, Math.ceil(g.n / 3.2)));
     var sp = L.unitH * 0.6;
     var bob = Math.sin(R.t * 9 + g.seed) * L.unitH * 0.06;
-    var imgA = R.tinted('unit_inf', g.owner);
-    var imgB = R.tinted('unit_banner', g.owner);
+    var imgA = R.tinted('unit_inf', g.owner, G.board);
+    var imgB = R.tinted('unit_banner', g.owner, G.board);
+    var snowBlue = G.board === 'board_snow' && g.owner === 1;
     ctx.save();
+    // snow: a soft dark plate keeps the blue column readable on white felt
+    if (snowBlue) {
+      var half = sp * n * 0.45 + L.unitH * 0.3;
+      var ang = Math.atan2(uy, ux);
+      ctx.globalAlpha = 0.26;
+      ctx.fillStyle = '#0d1f52';
+      ctx.beginPath();
+      ctx.ellipse(x - ux * sp * (n - 1) * 0.5, y - uy * sp * (n - 1) * 0.5 + L.unitH * 0.3, half, L.unitH * 0.42, ang, 0, 6.2832);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
     // dust trail
-    if (g.n > 6) {
+    if (g.n > 6 && !snowBlue) {
       ctx.globalAlpha = 0.13;
       ctx.fillStyle = '#fff0d0';
       ctx.beginPath();
@@ -487,9 +542,16 @@
       var im = (i === 0 ? imgB : imgA) || imgA;
       if (im) {
         var wob = i === 0 ? bob : Math.sin(R.t * 9 + i * 0.9 + g.seed) * L.unitH * 0.04;
+        if (snowBlue) {
+          ctx.save();
+          ctx.shadowColor = 'rgba(8,20,58,.6)';
+          ctx.shadowBlur = 3;
+          ctx.drawImage(im, bx - iw / 2, by - ih * 0.66 + wob, iw, ih);
+          ctx.restore();
+        }
         ctx.drawImage(im, bx - iw / 2, by - ih * 0.66 + wob, iw, ih);
       } else {
-        ctx.fillStyle = D.FCOL[g.owner].main;
+        ctx.fillStyle = R.fcolOf(G, g.owner).main;
         ctx.beginPath(); ctx.arc(bx, by, L.unitH * 0.22, 0, 6.2832); ctx.fill();
       }
     }
@@ -499,7 +561,7 @@
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(30,18,6,.75)';
       ctx.strokeText(Math.round(g.n), x, y - L.unitH * 0.95);
-      ctx.fillStyle = D.FCOL[g.owner].light;
+      ctx.fillStyle = R.fcolOf(G, g.owner).light;
       ctx.fillText(Math.round(g.n), x, y - L.unitH * 0.95);
     }
     // rally glow
@@ -630,12 +692,23 @@
   }
 
   /* --- radial menu --- */
+  R.menuStyle = {
+    fill: '#fff9ec', ink: '#171008', border: '#2b1a0a', ring: 'rgba(22,13,4,.55)',
+    offFill: '#d8ccb2', offInk: '#3f362a', offBorder: 'rgba(74,62,44,.9)',
+    cost: '#8a5300', offCost: '#4a4136'
+  };
+  function upCostFor(n) {
+    return (window.TF && window.TF.upCostOf) ? window.TF.upCostOf(n) : D.UPCOST[n.level];
+  }
+  function typeCostFor() {
+    return (window.TF && window.TF.typeCostOf) ? window.TF.typeCostOf() : D.TYPECOST;
+  }
   function menuItems(n) {
     var items = [];
-    items.push({ k: 'up', label: n.level >= 3 ? '최대' : '승급', cost: n.level >= 3 ? 0 : D.UPCOST[n.level] });
-    items.push({ k: 'b', label: '병영', cost: D.TYPECOST });
-    items.push({ k: 't', label: '포탑', cost: D.TYPECOST });
-    items.push({ k: 'f', label: '대장간', cost: D.TYPECOST });
+    items.push({ k: 'up', label: n.level >= 3 ? '최대' : '승급', cost: n.level >= 3 ? 0 : upCostFor(n) });
+    items.push({ k: 'b', label: '병영', cost: typeCostFor() });
+    items.push({ k: 't', label: '포탑', cost: typeCostFor() });
+    items.push({ k: 'f', label: '대장간', cost: typeCostFor() });
     return items;
   }
   R.menuLayout = function (n) {
@@ -669,61 +742,74 @@
     var m = G.menu;
     if (!m) return;
     var L = R.layout || R.menuLayout(m.node);
+    var S = R.menuStyle;
     ctx.save();
     // dim
-    ctx.fillStyle = 'rgba(10,7,3,.22)';
+    ctx.fillStyle = 'rgba(10,7,3,.30)';
     ctx.fillRect(R.lay.bx, R.lay.by, R.lay.bw, R.lay.bh);
     // link lines
     var c = R.nodePos(m.node);
-    ctx.strokeStyle = 'rgba(255,240,200,.35)';
+    ctx.strokeStyle = 'rgba(255,240,200,.45)';
     ctx.lineWidth = 1.5;
     L.items.forEach(function (it) {
       ctx.beginPath(); ctx.moveTo(c.x, c.y + 4); ctx.lineTo(it.x, it.y); ctx.stroke();
     });
     L.items.forEach(function (it) {
       var on = canDo(m.node, it.item);
+      var r = it.r;
       ctx.save();
       ctx.translate(it.x, it.y);
-      ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3;
-      ctx.beginPath(); ctx.arc(0, 0, it.r, 0, 6.2832);
-      ctx.fillStyle = on ? 'rgba(252,244,226,.98)' : 'rgba(210,204,192,.9)';
+      // dark outer ring: the button never melts into the board art
+      ctx.beginPath(); ctx.arc(0, 0, r + 4.5, 0, 6.2832);
+      ctx.fillStyle = S.ring;
+      ctx.fill();
+      ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 9; ctx.shadowOffsetY = 3;
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.2832);
+      ctx.fillStyle = on ? S.fill : S.offFill;
       ctx.fill();
       ctx.shadowColor = 'transparent';
-      ctx.strokeStyle = on ? '#7b5731' : 'rgba(110,102,88,.7)';
-      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = on ? S.border : S.offBorder;
+      ctx.lineWidth = on ? 3 : 2.2;
       ctx.stroke();
+      if (!on) {
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.arc(0, 0, r - 4.5, 0, 6.2832);
+        ctx.strokeStyle = 'rgba(74,62,44,.55)'; ctx.lineWidth = 1.4;
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
       // label
-      ctx.fillStyle = on ? '#2a1e12' : '#8b857a';
+      ctx.fillStyle = on ? S.ink : S.offInk;
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      var fs = Math.max(10, Math.min(13.5, it.r * 0.52));
+      var fs = Math.max(10.5, Math.min(14, r * 0.54));
       ctx.font = '700 ' + fs + 'px ' + FONT;
-      ctx.fillText(it.item.label, 0, -fs * 0.62);
+      ctx.fillText(it.item.label, 0, -fs * 0.66);
       if (it.item.cost) {
-        ctx.font = '800 ' + (fs * 0.92) + 'px ' + NUM.replace('{S}', fs * 0.92);
-        ctx.fillStyle = on ? '#8a5a12' : '#a09a8e';
-        ctx.fillText(it.item.cost + '', 0, fs * 0.85);
+        ctx.font = '800 ' + (fs * 0.9) + 'px ' + NUM.replace('{S}', fs * 0.9);
+        ctx.fillStyle = on ? S.cost : S.offCost;
+        ctx.fillText(it.item.cost + '', 0, fs * 0.82);
       } else {
         ctx.font = '700 ' + (fs * 0.72) + 'px ' + FONT;
-        ctx.fillStyle = on ? '#8a5a12' : '#a09a8e';
-        ctx.fillText('완료', 0, fs * 0.85);
+        ctx.fillStyle = on ? S.cost : S.offCost;
+        ctx.fillText('완료', 0, fs * 0.82);
       }
       // current type check
       var isCur = (it.item.k === 'b' && m.node.type === 1) || (it.item.k === 't' && m.node.type === 2) ||
         (it.item.k === 'f' && m.node.type === 3);
       if (isCur) {
         ctx.strokeStyle = '#2f6feb'; ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.arc(0, 0, it.r - 3, 0, 6.2832); ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 0, r - 3, 0, 6.2832); ctx.stroke();
       }
       ctx.restore();
     });
     ctx.restore();
   }
   function canDo(n, it) {
-    if (it.k === 'up') return n.level < 3 && n.units >= (D.UPCOST[n.level] || 999);
+    if (it.k === 'up') return n.level < 3 && n.units >= (upCostFor(n) || 999);
     if (it.k === 'b' && n.type === 1) return false;
     if (it.k === 't' && n.type === 2) return false;
     if (it.k === 'f' && n.type === 3) return false;
-    return n.units >= D.TYPECOST;
+    return n.units >= typeCostFor();
   }
   R.canDo = canDo;
 
@@ -732,16 +818,21 @@
     var ctx = R.ctx;
     R.t += dt;
     var L = R.lay;
-    ctx.setTransform(R.dpr, 0, 0, R.dpr, 0, 0);
-    ctx.clearRect(0, 0, R.w, R.h);
-    // screen shake
-    if (G.shake > 0.01) {
-      var sx = (Math.random() - 0.5) * G.shake * 2, sy = (Math.random() - 0.5) * G.shake * 2;
-      ctx.setTransform(R.dpr, 0, 0, R.dpr, sx * R.dpr, sy * R.dpr);
-    }
     var bg = R.buildBg(G);
-    if (bg) ctx.drawImage(bg, 0, 0, R.w, R.h);
-    else { drawTable(ctx, L); drawBoard(ctx, L, R.imgs[G.board || 'board_meadow'], dt); }
+    var sx = 0, sy = 0;
+    if (G.shake > 0.01) {
+      sx = (Math.random() - 0.5) * G.shake * 2; sy = (Math.random() - 0.5) * G.shake * 2;
+    }
+    // The cached board is opaque and covers the viewport, so it replaces the clear.
+    // Blit it 1:1 in device pixels (no resampling) and only then switch to CSS units:
+    // this is the single biggest per-frame cost on a 2560x1600 software canvas.
+    ctx.setTransform(1, 0, 0, 1, Math.round(sx * R.dpr), Math.round(sy * R.dpr));
+    if (bg) ctx.drawImage(bg, 0, 0);
+    else {
+      ctx.setTransform(R.dpr, 0, 0, R.dpr, sx * R.dpr, sy * R.dpr);
+      drawTable(ctx, L); drawBoard(ctx, L, R.imgs[G.board || 'board_meadow'], dt);
+    }
+    ctx.setTransform(R.dpr, 0, 0, R.dpr, sx * R.dpr, sy * R.dpr);
     drawRunes(ctx, G);
 
     // groups behind nodes slightly

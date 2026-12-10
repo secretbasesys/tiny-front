@@ -16,6 +16,7 @@
   <div id="hud" class="hud hidden">
     <div class="tb">
       <button id="btnPause" class="icon-btn" aria-label="일시정지">❚❚</button>
+      <div class="cmdr-face" id="cmdrFace" title="지휘관"><img id="cmdrImg" alt=""><b id="cmdrName">레오</b></div>
       <div class="tb-mid">
         <div class="tb-line"><span id="hudStage">전장</span><span id="hudTime" class="num">0:00</span></div>
         <div class="tb-objs" id="objChips"></div>
@@ -47,18 +48,23 @@
       </div>
       <div class="stars-line"><span class="star-ico" data-ico="icon_star"></span><span id="starBal">0</span> 별</div>
       <nav class="menu">
+        <button class="big resume hidden" id="goResume"><b>이어서</b><small id="resumeSub">전선 복원</small></button>
         <button class="big" id="goCampaign"><b>전역 캠페인</b><small>대륙 3 · 스테이지 12</small></button>
         <button class="big" id="goSkirmish"><b>자유 대전</b><small>난이도 3 · 1v1 / 3파전</small></button>
-        <button class="big" id="goDaily"><b>오늘의 전선</b><small id="dailySub">매일 새 전장</small></button>
+        <div class="menu-row">
+          <button id="goDaily"><b>오늘의 전선</b><small id="dailySub">매일 새 전장</small></button>
+          <button id="goEndless"><b>끝없는 전선</b><small id="endlessSub">최고 0라운드</small></button>
+        </div>
         <div class="menu-row">
           <button id="goHQ"><b>사령부</b><small>영구 강화</small></button>
+          <button id="goCmdr"><b>지휘관</b><small id="cmdrSub">돌격장 레오</small></button>
           <button id="goCodex"><b>도감·업적</b><small id="codexSub">0/16</small></button>
         </div>
       </nav>
       <div class="foot">
         <button id="tgSfx" class="mini on">소리</button>
         <button id="tgMusic" class="mini on">음악</button>
-        <span class="ver">v1.1.0</span>
+        <span class="ver">v1.2.0</span>
       </div>
     </div>
   </section>
@@ -115,6 +121,30 @@
     </div>
   </section>
 
+  <section id="scr-endless" class="screen">
+    <header class="sh"><button class="icon-btn back" data-back="title">‹</button><h2>끝없는 전선</h2></header>
+    <div class="scroll">
+      <div class="panel">
+        <div class="endless-hero"><span>도달한 최고 라운드</span><b id="endlessBest" class="num">0</b></div>
+        <div class="map-row" id="endlessInfo"></div>
+        <div class="endless-rules">
+          <div><b>적 증원 누적</b><span>라운드마다 적 거점 병력이 늘고, 3라운드부터 2단계·7라운드부터 3단계로 승급합니다.</span></div>
+          <div><b>변형 누적</b><span>4라운드부터 전장 변형 1종, 8라운드부터 2종이 함께 붙습니다.</span></div>
+          <div><b>한 번의 목숨</b><span>지면 끝. 클리어한 라운드가 기록으로 남습니다.</span></div>
+        </div>
+        <button class="cta" id="startEndless">1라운드 시작</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="scr-cmdr" class="screen">
+    <header class="sh"><button class="icon-btn back" data-back="title">‹</button><h2>지휘관</h2></header>
+    <div class="scroll">
+      <p class="hint" id="cmdrHint">한 명을 골라 전장에 데려갑니다. 특성은 캠페인·자유 대전·오늘의 전선·끝없는 전선 모두에 적용됩니다.</p>
+      <div id="cmdrList" class="cmdr-list"></div>
+    </div>
+  </section>
+
   <section id="scr-pause" class="screen modal">
     <div class="card">
       <h2>일시정지</h2>
@@ -134,6 +164,7 @@
       <div class="res-k" id="resK">승리</div>
       <h2 id="resTitle">전선을 밀어냈습니다</h2>
       <div class="res-stars" id="resStars"><i></i><i></i><i></i></div>
+      <div class="res-round hidden" id="resRound"></div>
       <div class="res-grid" id="resGrid"></div>
       <div class="res-obj" id="resObj"></div>
       <button class="cta" id="btnNext">다음</button>
