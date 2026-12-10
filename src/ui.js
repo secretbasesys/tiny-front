@@ -7,7 +7,7 @@
   var S = {
     v: 1, stars: 0, spent: 0, up: { grow: 0, march: 0, start: 0, def: 0, bomb: 0 },
     cleared: {}, best: {}, ach: {}, stats: D.blankStats(),
-    settings: { sfx: true, music: true }, daily: {}, tutorial: 0
+    settings: { sfx: true, music: true }, daily: {}, tutorial: 0, seen: {}
   };
   var UI = { S: S, screen: 'title', cur: null };
   var $ = function (id) { return document.getElementById(id); };
@@ -22,7 +22,7 @@
           S.stars = o.stars || 0; S.spent = o.spent || 0;
           if (o.up) for (var k in S.up) S.up[k] = o.up[k] | 0;
           S.cleared = o.cleared || {}; S.best = o.best || {}; S.ach = o.ach || {};
-          S.daily = o.daily || {}; S.tutorial = o.tutorial | 0;
+          S.daily = o.daily || {}; S.tutorial = o.tutorial | 0; S.seen = o.seen || {};
           if (o.stats) for (var s in S.stats) S.stats[s] = o.stats[s] | 0;
           if (o.settings) S.settings = { sfx: o.settings.sfx !== false, music: o.settings.music !== false };
         }
@@ -294,8 +294,11 @@
     UI.show('play');
     UI.syncRatio();
     syncHUD(true);
-    if (stage.tip && !S.tutorial) coach(stage.tip, 5200);
-    else if (!S.tutorial) coach('적 거점을 모두 점령하면 승리합니다. 내 거점에서 끌어 보내세요.', 4800);
+    if (!S.seen) S.seen = {};
+    if (stage.tip && !S.seen[stage.id]) {
+      coach(stage.tip, 5400);
+      if (!stage.free) { S.seen[stage.id] = 1; save(); }
+    }
   };
   UI.restart = function () {
     if (!UI.cur) return;
@@ -339,13 +342,14 @@
     bar.children[3].style.width = (cnt[0] / tot * 100).toFixed(1) + '%';
     // objectives
     var st = g.stage;
-    var o2 = '', o3 = '';
-    if (st.star2 && st.star2.type === 'time') {
+    var foe = g.nodes.filter(function (n) { return n.owner === 2 || n.owner === 3; }).length;
+    var o2 = '<span class="ob foe">적 거점 ' + foe + '</span>', o3 = '';
+    if (st.star2 && st.star2.type === 'time' && g.mode === 'campaign') {
       var left = Math.max(0, st.star2.v - g.t);
       var ok = g.t <= st.star2.v;
-      o2 = '<span class="ob' + (ok ? '' : ' bad') + '">⏱ ' + (ok ? fmtTime(left) + ' 안에' : '시간 초과') + '</span>';
+      o2 += '<span class="ob' + (ok ? '' : ' bad') + '">⏱ ' + (ok ? fmtTime(left) + ' 안에' : '시간 초과') + '</span>';
     }
-    if (st.star3) {
+    if (st.star3 && g.mode === 'campaign') {
       if (st.star3.type === 'hold') o3 = '<span class="ob' + (g.lost ? ' bad' : '') + '">' + (g.lost ? '거점 ' + g.lost + '개 잃음' : '거점 사수') + '</span>';
       else {
         var own = g.nodes.filter(function (n) { return n.owner === 1; }).length;
@@ -353,6 +357,7 @@
       }
     }
     if (g.press > 1) o2 = '<span class="ob rush">총력전 ×' + g.press.toFixed(1) + '</span>' + o2;
+    if (g.mode !== 'campaign') o2 = '<span class="ob">' + (g.mode === 'daily' ? '오늘의 전선' : '자유 대전') + '</span>' + o2;
     $('objChips').innerHTML = o2 + o3;
     // skills
     var hb = $('skHorn'), bb = $('skBomb');
@@ -365,7 +370,16 @@
     bb.querySelector('.sk-cd').textContent = g.skills.bomb.cd > 0 ? Math.ceil(g.skills.bomb.cd) : '';
   }
   UI.syncHUD = syncHUD;
-  UI.tickHUD = function (dt) { hudT += dt; if (hudT > 0.12) { hudT = 0; syncHUD(); } };
+  var achT = 0;
+  UI.tickHUD = function (dt) {
+    hudT += dt; if (hudT > 0.12) { hudT = 0; syncHUD(); }
+    achT += dt;
+    if (achT > 2.5) {
+      achT = 0;
+      var got = checkAch();
+      if (got.length) { A.sfx.ach(); toast('업적 — ' + got[0].name, 2200); }
+    }
+  };
 
   function coach(text, ms) {
     var c = $('coach');
@@ -463,6 +477,7 @@
     var st = g.stage;
     var obj2 = st.star2 ? (st.star2.type === 'time' ? fmtTime(st.star2.v) + ' 안에 승리' : '') : '';
     var obj3 = st.star3 ? (st.star3.type === 'hold' ? '거점 하나도 잃지 않기' : '거점 ' + st.star3.v + '개 이상 보유') : '';
+    if (res.mode !== 'campaign') { obj2 = ''; obj3 = ''; }
     $('resObj').innerHTML = (obj2 ? '<div class="' + (res.obj2 ? 'ok' : 'no') + '">' + (res.obj2 ? '★ ' : '☆ ') + obj2 + '</div>' : '') +
       (obj3 ? '<div class="' + (res.obj3 ? 'ok' : 'no') + '">' + (res.obj3 ? '★ ' : '☆ ') + obj3 + '</div>' : '');
     $('resGrid').innerHTML =

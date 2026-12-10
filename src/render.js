@@ -66,7 +66,7 @@
       portrait: portrait, bx: bx, by: by, bw: bw, bh: bh,
       px: px, py: py, pw: pw, ph: ph, minDim: minDim,
       nodeR: Math.max(20, Math.min(46, minDim * 0.105)),
-      unitH: Math.max(15, Math.min(40, minDim * 0.082)),
+      unitH: Math.max(16, Math.min(42, minDim * 0.092)),
       speed: Math.max(minDim * 0.285, pw * 0.16),
       turretRange: minDim * 0.46
     };
@@ -350,7 +350,7 @@
     // sprite
     if (im && im.complete && im.width) {
       var ih = r * 2.32, iw = ih * (im.width / im.height);
-      if (n.hitT > 0) ctx.globalAlpha = 0.7 + 0.3 * Math.sin(n.hitT * 40);
+
       ctx.drawImage(im, p.x - iw / 2, p.y + r * 0.62 - ih, iw, ih);
       ctx.globalAlpha = 1;
     } else {
@@ -396,12 +396,13 @@
       ctx.beginPath(); ctx.arc(p.x, p.y + r * 0.2, r * 1.34, 0, 6.2832); ctx.stroke();
       ctx.restore();
     }
-    // hit flash
+    // capture flash: a quick bright rim, no white disc over the miniature
     if (n.hitT > 0) {
       ctx.save();
-      ctx.globalAlpha = Math.min(0.5, n.hitT * 2);
-      ctx.fillStyle = '#fff';
-      ctx.beginPath(); ctx.arc(p.x, p.y + r * 0.1, r * 0.9, 0, 6.2832); ctx.fill();
+      ctx.globalAlpha = Math.min(0.75, n.hitT * 2.6);
+      ctx.strokeStyle = D.FCOL[n.owner].light;
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(p.x, p.y + r * 0.12, r * 1.02, 0, 6.2832); ctx.stroke();
       ctx.restore();
     }
 
@@ -439,12 +440,13 @@
     }
     ctx.restore();
 
-    // type hint for turret range? subtle ring when selected
-    if (G.sel.indexOf(n) >= 0 && n.type === 2) {
+    // turret range ring: while selected, hovered, menu-open or inspected
+    var inspected = (G.inspect === n && G.inspectT > 0) || (G.menu && G.menu.node === n) || G.hover === n;
+    if (n.type === 2 && (G.sel.indexOf(n) >= 0 || inspected)) {
       ctx.save();
-      ctx.strokeStyle = 'rgba(255,220,160,.22)';
-      ctx.lineWidth = 1.5;
-      ctx.setLineDash([5, 7]);
+      ctx.strokeStyle = 'rgba(255,190,120,.4)';
+      ctx.lineWidth = 1.8;
+      ctx.setLineDash([6, 8]);
       ctx.beginPath(); ctx.arc(p.x, p.y, R.lay.turretRange, 0, 6.2832); ctx.stroke();
       ctx.restore();
     }
@@ -458,7 +460,7 @@
     var len = Math.hypot(dx, dy) || 1;
     var ux = dx / len, uy = dy / len;
     var px = -uy, py = ux;
-    var n = Math.max(1, Math.min(16, Math.ceil(g.n / 4)));
+    var n = Math.max(3, Math.min(18, Math.ceil(g.n / 3.2)));
     var sp = L.unitH * 0.6;
     var bob = Math.sin(R.t * 9 + g.seed) * L.unitH * 0.06;
     var imgA = R.tinted('unit_inf', g.owner);
@@ -490,6 +492,15 @@
         ctx.fillStyle = D.FCOL[g.owner].main;
         ctx.beginPath(); ctx.arc(bx, by, L.unitH * 0.22, 0, 6.2832); ctx.fill();
       }
+    }
+    // group size chip for real armies
+    if (g.n >= 14) {
+      ctx.font = '800 ' + Math.max(10, Math.min(13, L.unitH * 0.5)) + 'px ' + NUM.replace('{S}', Math.max(10, Math.min(13, L.unitH * 0.5)));
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(30,18,6,.75)';
+      ctx.strokeText(Math.round(g.n), x, y - L.unitH * 0.95);
+      ctx.fillStyle = D.FCOL[g.owner].light;
+      ctx.fillText(Math.round(g.n), x, y - L.unitH * 0.95);
     }
     // rally glow
     if (g.horn) {
@@ -542,12 +553,13 @@
         ctx.lineWidth = 3 + 4 * k;
         ctx.beginPath(); ctx.arc(x, y, (1 - k) * f.r + 8, 0, 6.2832); ctx.stroke();
       } else if (f.type === 'puff') {
-        ctx.globalAlpha = Math.max(0, k * 0.55);
         ctx.fillStyle = f.col || '#efe2c8';
         for (var j = 0; j < 5; j++) {
           var a = j * 1.3 + f.seed;
+          ctx.globalAlpha = Math.max(0, k * 0.3);
           ctx.beginPath();
-          ctx.arc(x + Math.cos(a) * (1 - k) * f.r, y + Math.sin(a) * (1 - k) * f.r * 0.6, 3 + 6 * k, 0, 6.2832);
+          ctx.arc(x + Math.cos(a) * (1 - k + 0.25) * f.r, y + Math.sin(a) * (1 - k + 0.25) * f.r * 0.55,
+            2 + 4.5 * k, 0, 6.2832);
           ctx.fill();
         }
       } else if (f.type === 'spark') {

@@ -75,6 +75,7 @@
       return;
     }
     if (node) {
+      g.inspect = node; g.inspectT = 3.2;
       var fc = D.FCOL[node.owner];
       UI.toast(fc.name + ' ' + D.TYPES[node.type].name + ' · 병력 ' + Math.floor(node.units) + ' · Lv' + node.level, 1600);
       return;

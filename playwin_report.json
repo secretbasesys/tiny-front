@@ -2,8 +2,8 @@
  "stage1": {
   "win": true,
   "stars": 3,
-  "time": 19.03249999999985,
-  "kills": 0,
+  "time": 18.38259999999985,
+  "kills": 50,
   "captured": 4,
   "lost": 0,
   "nodes": 5,
@@ -76,10 +76,10 @@
  "stage6": {
   "win": false,
   "stars": 0,
-  "time": 38.38179999999974,
-  "kills": 0,
-  "captured": 7,
-  "lost": 9,
+  "time": 25.198999999999533,
+  "kills": 57,
+  "captured": 3,
+  "lost": 5,
   "nodes": 0,
   "mode": "campaign",
   "stageId": 6,
@@ -171,7 +171,8 @@
      "y": 0.3
     }
    ],
-   "runes": []
+   "runes": [],
+   "tip": "대장간을 빼앗으면 아군 전체가 강해집니다."
   },
   "obj2": false,
   "obj3": false

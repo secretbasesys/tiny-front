@@ -1,10 +1,10 @@
 {
- "load_ms": 888,
+ "load_ms": 668,
  "checks": [
   {
    "check": "live load < 6s",
    "ok": true,
-   "info": "888"
+   "info": "668"
   },
   {
    "check": "live title",
@@ -33,8 +33,8 @@
   },
   {
    "check": "live console 0",
-   "ok": false,
-   "info": "['error: Failed to load resource: the server responded with a status of 404 ()', 'error: Failed to load resource: the server responded with a status of 404 ()']"
+   "ok": true,
+   "info": "[]"
   }
  ]
 }

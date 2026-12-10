@@ -28,6 +28,7 @@
       up: opts.up || {}, mods: opts.mods || [], diff: opts.diff || 'normal',
       runes: stage.runes || [], kills: 0, lost: 0, captured: 0,
       shake: 0, battleT: 0, clickT: 0, seed: (stage.seed || stage.id || 1) >>> 0, press: 1, pressStage: 0,
+      inspect: null, inspectT: 0,
       ai: {}, aiT: {}, stats: opts.stats || null, threeWay: false, coach: null
     };
     var ruins = stage.ruin || [];
@@ -65,8 +66,14 @@
 
   /* ---------- dispatch ---------- */
   function mkGroup(owner, count, from, target, nx, ny) {
+    var tx0 = nx != null ? nx : target.x, ty0 = ny != null ? ny : target.y;
+    var L = window.TFR.lay || { nodeR: 30, pw: 400, ph: 400 };
+    var ox = L.nodeR * 0.9 / L.pw, oy = L.nodeR * 0.9 / L.ph;
+    var dl = Math.hypot(tx0 - from.x, ty0 - from.y) || 1;
     return {
-      owner: owner, n: count, x: from.x, y: from.y,
+      owner: owner, n: count,
+      x: from.x + (tx0 - from.x) / dl * ox,
+      y: from.y + (ty0 - from.y) / dl * oy,
       tx: nx != null ? nx : target.x, ty: ny != null ? ny : target.y,
       target: target, horn: false, seed: Math.random() * 9,
       alive: true
@@ -442,6 +449,7 @@
       if (G.skills.horn.act === 0) G.groups.forEach(function (g) { g.horn = false; });
     }
     if (G.skills.bomb.cd > 0) G.skills.bomb.cd = Math.max(0, G.skills.bomb.cd - dt);
+    if (G.inspectT > 0) G.inspectT = Math.max(0, G.inspectT - dt);
     G.groups.forEach(function (g) { if (g.owner === 1 && G.skills.horn.act > 0) g.horn = true; });
 
     // nodes
