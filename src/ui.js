@@ -687,8 +687,9 @@
     var rr = $('resRound');
     rr.classList.toggle('hidden', !endl);
     if (endl) {
-      rr.innerHTML = '라운드 <b>' + (g.round || 1) + '</b> ' + (res.win ? '클리어' : '패배') +
-        ' · 최고 <b>' + (S.endlessBest || 0) + '</b>라운드';
+      rr.innerHTML = res.win
+        ? '최고 <b>' + (S.endlessBest || 0) + '</b>라운드'
+        : '도달 <b>' + Math.max(0, (g.round || 1) - 1) + '</b>라운드 · 최고 <b>' + (S.endlessBest || 0) + '</b>라운드';
     }
     var st = g.stage;
     var obj2 = st.star2 ? (st.star2.type === 'time' ? fmtTime(st.star2.v) + ' 안에 승리' : '') : '';

@@ -112,7 +112,7 @@
  {
   "check": "360 endless info",
   "ok": true,
-  "info": "1라운드 · 삼각 델타거점 9 · 적 거점 2 · 1 대 1"
+  "info": "1라운드 · 두 진영거점 11 · 적 거점 2 · 1 대 1"
  },
  {
   "check": "360 endless overflow 0",
@@ -127,7 +127,7 @@
  {
   "check": "360 endless board",
   "ok": true,
-  "info": "9"
+  "info": "11"
  },
  {
   "check": "360 endless hud label",
@@ -162,7 +162,7 @@
  {
   "check": "360 resume same ownership",
   "ok": true,
-  "info": "['110000220', '110000220']"
+  "info": "['11000002020', '11000002020']"
  },
  {
   "check": "360 resume same time",
@@ -192,7 +192,7 @@
  {
   "check": "360 endless round line",
   "ok": true,
-  "info": "라운드 1 클리어 · 최고 1라운드"
+  "info": "최고 1라운드"
  },
  {
   "check": "360 endless round 2",
@@ -317,7 +317,7 @@
  {
   "check": "390 endless info",
   "ok": true,
-  "info": "1라운드 · 삼각 델타거점 11 · 적 거점 2 · 1 대 1"
+  "info": "1라운드 · 쌍둥이 요새거점 7 · 적 거점 2 · 1 대 1"
  },
  {
   "check": "390 endless overflow 0",
@@ -332,7 +332,7 @@
  {
   "check": "390 endless board",
   "ok": true,
-  "info": "11"
+  "info": "7"
  },
  {
   "check": "390 endless hud label",
@@ -367,7 +367,7 @@
  {
   "check": "390 resume same ownership",
   "ok": true,
-  "info": "['11000000220', '11000000220']"
+  "info": "['1100022', '1100022']"
  },
  {
   "check": "390 resume same time",
@@ -397,7 +397,7 @@
  {
   "check": "390 endless round line",
   "ok": true,
-  "info": "라운드 1 클리어 · 최고 1라운드"
+  "info": "최고 1라운드"
  },
  {
   "check": "390 endless round 2",
@@ -522,7 +522,7 @@
  {
   "check": "1280 endless info",
   "ok": true,
-  "info": "1라운드 · 고리 도로거점 9 · 적 거점 2 · 1 대 1"
+  "info": "1라운드 · 십자 교차로거점 11 · 적 거점 2 · 1 대 1"
  },
  {
   "check": "1280 endless overflow 0",
@@ -537,7 +537,7 @@
  {
   "check": "1280 endless board",
   "ok": true,
-  "info": "9"
+  "info": "11"
  },
  {
   "check": "1280 endless hud label",
@@ -572,7 +572,7 @@
  {
   "check": "1280 resume same ownership",
   "ok": true,
-  "info": "['110000022', '110000022']"
+  "info": "['11000002020', '11000002020']"
  },
  {
   "check": "1280 resume same time",
@@ -602,7 +602,7 @@
  {
   "check": "1280 endless round line",
   "ok": true,
-  "info": "라운드 1 클리어 · 최고 1라운드"
+  "info": "최고 1라운드"
  },
  {
   "check": "1280 endless round 2",
@@ -727,7 +727,7 @@
  {
   "check": "844 endless info",
   "ok": true,
-  "info": "1라운드 · 삼각 델타거점 11 · 적 거점 2 · 1 대 1"
+  "info": "1라운드 · 고리 도로거점 9 · 적 거점 2 · 1 대 1"
  },
  {
   "check": "844 endless overflow 0",
@@ -742,7 +742,7 @@
  {
   "check": "844 endless board",
   "ok": true,
-  "info": "11"
+  "info": "9"
  },
  {
   "check": "844 endless hud label",
@@ -777,7 +777,7 @@
  {
   "check": "844 resume same ownership",
   "ok": true,
-  "info": "['11000000220', '11000000220']"
+  "info": "['110000022', '110000022']"
  },
  {
   "check": "844 resume same time",
@@ -807,7 +807,7 @@
  {
   "check": "844 endless round line",
   "ok": true,
-  "info": "라운드 1 클리어 · 최고 1라운드"
+  "info": "최고 1라운드"
  },
  {
   "check": "844 endless round 2",
