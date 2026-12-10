@@ -1,10 +1,10 @@
 {
- "load_ms": 734,
+ "load_ms": 708,
  "checks": [
   {
    "check": "live load < 6s",
    "ok": true,
-   "info": "734"
+   "info": "708"
   },
   {
    "check": "live title",
