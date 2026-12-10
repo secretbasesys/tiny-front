@@ -1,0 +1,40 @@
+{
+ "load_ms": 888,
+ "checks": [
+  {
+   "check": "live load < 6s",
+   "ok": true,
+   "info": "888"
+  },
+  {
+   "check": "live title",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "live assets loaded",
+   "ok": true,
+   "info": "30"
+  },
+  {
+   "check": "live board",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "live capture",
+   "ok": true,
+   "info": "{'id': 3, 'owner': 1, 'units': 15, 'level': 1, 'type': 0, 'x': 0.64, 'y': 0.5, 'ruin': False}"
+  },
+  {
+   "check": "live fps>=50",
+   "ok": true,
+   "info": "60.0"
+  },
+  {
+   "check": "live console 0",
+   "ok": false,
+   "info": "['error: Failed to load resource: the server responded with a status of 404 ()', 'error: Failed to load resource: the server responded with a status of 404 ()']"
+  }
+ ]
+}
