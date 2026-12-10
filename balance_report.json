@@ -1,0 +1,491 @@
+{
+ "campaign": {
+  "none": [
+   {
+    "id": 1,
+    "win": true,
+    "t": 24.3,
+    "stars": 3,
+    "captured": 4,
+    "lost": 0,
+    "myNodes": 5,
+    "kills": 0,
+    "enemies": [],
+    "seed": 0
+   },
+   {
+    "id": 2,
+    "win": true,
+    "t": 21.1,
+    "stars": 3,
+    "captured": 5,
+    "lost": 0,
+    "myNodes": 7,
+    "kills": 0,
+    "enemies": [],
+    "seed": 0
+   },
+   {
+    "id": 3,
+    "win": true,
+    "t": 28.1,
+    "stars": 2,
+    "captured": 6,
+    "lost": 1,
+    "myNodes": 6,
+    "kills": 10,
+    "enemies": [],
+    "seed": 0
+   },
+   {
+    "id": 4,
+    "win": true,
+    "t": 9.6,
+    "stars": 3,
+    "captured": 4,
+    "lost": 0,
+    "myNodes": 6,
+    "kills": 21,
+    "enemies": [],
+    "seed": 0
+   },
+   {
+    "id": 5,
+    "win": true,
+    "t": 48.1,
+    "stars": 2,
+    "captured": 10,
+    "lost": 5,
+    "myNodes": 6,
+    "kills": 6,
+    "enemies": [],
+    "seed": 0
+   },
+   {
+    "id": 6,
+    "win": false,
+    "t": 19,
+    "stars": 0,
+    "captured": 1,
+    "lost": 3,
+    "myNodes": 0,
+    "kills": 7,
+    "enemies": [
+     "2:14",
+     "2:11",
+     "2:1",
+     "2:12",
+     "2:16",
+     "2:11"
+    ],
+    "seed": 0
+   },
+   {
+    "id": 7,
+    "win": true,
+    "t": 47,
+    "stars": 3,
+    "captured": 7,
+    "lost": 0,
+    "myNodes": 8,
+    "kills": 0,
+    "enemies": [],
+    "seed": 0
+   },
+   {
+    "id": 8,
+    "win": true,
+    "t": 32.5,
+    "stars": 3,
+    "captured": 7,
+    "lost": 0,
+    "myNodes": 9,
+    "kills": 0,
+    "enemies": [],
+    "seed": 0
+   },
+   {
+    "id": 9,
+    "win": false,
+    "t": 26.1,
+    "stars": 0,
+    "captured": 1,
+    "lost": 2,
+    "myNodes": 0,
+    "kills": 28,
+    "enemies": [
+     "2:2",
+     "2:12",
+     "2:13",
+     "2:13",
+     "2:18"
+    ],
+    "seed": 0
+   },
+   {
+    "id": 10,
+    "win": true,
+    "t": 9.7,
+    "stars": 3,
+    "captured": 4,
+    "lost": 0,
+    "myNodes": 6,
+    "kills": 16,
+    "enemies": [],
+    "seed": 0
+   },
+   {
+    "id": 11,
+    "win": false,
+    "t": 26.6,
+    "stars": 0,
+    "captured": 6,
+    "lost": 9,
+    "myNodes": 0,
+    "kills": 10,
+    "enemies": [
+     "2:14",
+     "2:13",
+     "2:1",
+     "2:9",
+     "2:15",
+     "2:14",
+     "2:16",
+     "2:13",
+     "2:15",
+     "3:26"
+    ],
+    "seed": 0
+   },
+   {
+    "id": 12,
+    "win": false,
+    "t": 11.7,
+    "stars": 0,
+    "captured": 3,
+    "lost": 6,
+    "myNodes": 0,
+    "kills": 42,
+    "enemies": [
+     "3:2",
+     "2:5",
+     "3:7",
+     "2:6",
+     "3:12",
+     "2:16",
+     "2:2",
+     "3:12",
+     "3:15"
+    ],
+    "seed": 0
+   }
+  ],
+  "mid": [
+   {
+    "id": 1,
+    "win": true,
+    "t": 16.8,
+    "stars": 3,
+    "captured": 4,
+    "lost": 0,
+    "myNodes": 5,
+    "kills": 0,
+    "enemies": [],
+    "seed": 0
+   },
+   {
+    "id": 2,
+    "win": true,
+    "t": 14.8,
+    "stars": 3,
+    "captured": 5,
+    "lost": 0,
+    "myNodes": 7,
+    "kills": 0,
+    "enemies": [],
+    "seed": 0
+   },
+   {
+    "id": 3,
+    "win": true,
+    "t": 30.7,
+    "stars": 2,
+    "captured": 7,
+    "lost": 2,
+    "myNodes": 6,
+    "kills": 0,
+    "enemies": [],
+    "seed": 0
+   },
+   {
+    "id": 4,
+    "win": true,
+    "t": 55.4,
+    "stars": 3,
+    "captured": 12,
+    "lost": 7,
+    "myNodes": 7,
+    "kills": 16,
+    "enemies": [],
+    "seed": 0
+   },
+   {
+    "id": 5,
+    "win": true,
+    "t": 33.1,
+    "stars": 2,
+    "captured": 9,
+    "lost": 3,
+    "myNodes": 7,
+    "kills": 3,
+    "enemies": [],
+    "seed": 0
+   },
+   {
+    "id": 6,
+    "win": true,
+    "t": 15.3,
+    "stars": 3,
+    "captured": 6,
+    "lost": 0,
+    "myNodes": 8,
+    "kills": 24,
+    "enemies": [],
+    "seed": 0
+   },
+   {
+    "id": 7,
+    "win": true,
+    "t": 35,
+    "stars": 3,
+    "captured": 7,
+    "lost": 0,
+    "myNodes": 8,
+    "kills": 0,
+    "enemies": [],
+    "seed": 0
+   },
+   {
+    "id": 8,
+    "win": true,
+    "t": 24.8,
+    "stars": 3,
+    "captured": 7,
+    "lost": 0,
+    "myNodes": 9,
+    "kills": 0,
+    "enemies": [],
+    "seed": 0
+   },
+   {
+    "id": 9,
+    "win": false,
+    "t": 300,
+    "stars": 0,
+    "captured": 2,
+    "lost": 1,
+    "myNodes": 2,
+    "kills": 18,
+    "enemies": [
+     "2:242",
+     "2:242",
+     "2:242"
+    ],
+    "seed": 0
+   },
+   {
+    "id": 10,
+    "win": true,
+    "t": 10.2,
+    "stars": 3,
+    "captured": 7,
+    "lost": 3,
+    "myNodes": 6,
+    "kills": 9,
+    "enemies": [],
+    "seed": 0
+   },
+   {
+    "id": 11,
+    "win": true,
+    "t": 22.6,
+    "stars": 3,
+    "captured": 9,
+    "lost": 2,
+    "myNodes": 10,
+    "kills": 33,
+    "enemies": [],
+    "seed": 0
+   },
+   {
+    "id": 12,
+    "win": false,
+    "t": 23.6,
+    "stars": 0,
+    "captured": 6,
+    "lost": 9,
+    "myNodes": 0,
+    "kills": 14,
+    "enemies": [
+     "3:3",
+     "2:11",
+     "3:9",
+     "2:12",
+     "2:9",
+     "3:13",
+     "3:10",
+     "2:15",
+     "3:14",
+     "3:17"
+    ],
+    "seed": 0
+   }
+  ]
+ },
+ "free": [
+  {
+   "win": true,
+   "t": 45,
+   "stars": 3,
+   "diff": "easy",
+   "three": false,
+   "seed": 11
+  },
+  {
+   "win": true,
+   "t": 21,
+   "stars": 3,
+   "diff": "easy",
+   "three": false,
+   "seed": 22
+  },
+  {
+   "win": true,
+   "t": 18,
+   "stars": 3,
+   "diff": "easy",
+   "three": false,
+   "seed": 33
+  },
+  {
+   "win": true,
+   "t": 37,
+   "stars": 3,
+   "diff": "easy",
+   "three": true,
+   "seed": 11
+  },
+  {
+   "win": true,
+   "t": 23,
+   "stars": 3,
+   "diff": "easy",
+   "three": true,
+   "seed": 22
+  },
+  {
+   "win": true,
+   "t": 59,
+   "stars": 3,
+   "diff": "easy",
+   "three": true,
+   "seed": 33
+  },
+  {
+   "win": true,
+   "t": 19,
+   "stars": 3,
+   "diff": "normal",
+   "three": false,
+   "seed": 11
+  },
+  {
+   "win": true,
+   "t": 20,
+   "stars": 3,
+   "diff": "normal",
+   "three": false,
+   "seed": 22
+  },
+  {
+   "win": true,
+   "t": 26,
+   "stars": 3,
+   "diff": "normal",
+   "three": false,
+   "seed": 33
+  },
+  {
+   "win": false,
+   "t": 57,
+   "stars": 0,
+   "diff": "normal",
+   "three": true,
+   "seed": 11
+  },
+  {
+   "win": true,
+   "t": 23,
+   "stars": 3,
+   "diff": "normal",
+   "three": true,
+   "seed": 22
+  },
+  {
+   "win": true,
+   "t": 36,
+   "stars": 3,
+   "diff": "normal",
+   "three": true,
+   "seed": 33
+  },
+  {
+   "win": true,
+   "t": 23,
+   "stars": 3,
+   "diff": "hard",
+   "three": false,
+   "seed": 11
+  },
+  {
+   "win": false,
+   "t": 33,
+   "stars": 0,
+   "diff": "hard",
+   "three": false,
+   "seed": 22
+  },
+  {
+   "win": true,
+   "t": 19,
+   "stars": 3,
+   "diff": "hard",
+   "three": false,
+   "seed": 33
+  },
+  {
+   "win": true,
+   "t": 38,
+   "stars": 3,
+   "diff": "hard",
+   "three": true,
+   "seed": 11
+  },
+  {
+   "win": true,
+   "t": 27,
+   "stars": 3,
+   "diff": "hard",
+   "three": true,
+   "seed": 22
+  },
+  {
+   "win": false,
+   "t": 25,
+   "stars": 0,
+   "diff": "hard",
+   "three": true,
+   "seed": 33
+  }
+ ]
+}

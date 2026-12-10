@@ -1,0 +1,722 @@
+[
+ {
+  "check": "360 title visible",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 campaign cta",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 title no h-overflow",
+  "ok": true,
+  "info": "{'sw': 360, 'iw': 360, 'sh': 640, 'ih': 640, 'hOver': False, 'bad': []}"
+ },
+ {
+  "check": "360 campaign list",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 locked stages",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 campaign no overflow",
+  "ok": true,
+  "info": "{'sw': 360, 'iw': 360, 'sh': 640, 'ih': 640, 'hOver': False, 'bad': []}"
+ },
+ {
+  "check": "360 board 5 nodes",
+  "ok": true,
+  "info": "5"
+ },
+ {
+  "check": "360 ratio default",
+  "ok": true,
+  "info": "0.5"
+ },
+ {
+  "check": "360 hud visible",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 hud no overflow",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "360 drag created group",
+  "ok": true,
+  "info": "[{'owner': 1, 'n': 25, 'x': 0.19325949999999995, 'y': 0.5, 'tx': 0.64, 'ty': 0.5}]"
+ },
+ {
+  "check": "360 captured node3",
+  "ok": true,
+  "info": "{'id': 3, 'owner': 1, 'units': 16, 'level': 1, 'type': 0, 'x': 0.64, 'y': 0.5, 'ruin': False}"
+ },
+ {
+  "check": "360 menu opened",
+  "ok": true,
+  "info": "0"
+ },
+ {
+  "check": "360 upgrade to Lv2",
+  "ok": true,
+  "info": "{'id': 0, 'owner': 1, 'units': 15, 'level': 2, 'type': 0, 'x': 0.12, 'y': 0.5, 'ruin': False}"
+ },
+ {
+  "check": "360 barracks switch",
+  "ok": true,
+  "info": "{'id': 2, 'owner': 1, 'units': 1, 'level': 1, 'type': 1, 'x': 0.2, 'y': 0.78, 'ruin': False}"
+ },
+ {
+  "check": "360 horn active",
+  "ok": true,
+  "info": "{'horn': 29.749999999999996, 'hornAct': 5.7499999999999964, 'bomb': 0}"
+ },
+ {
+  "check": "360 bomb armed",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 bomb fired",
+  "ok": true,
+  "info": "{'horn': 29.24999999999999, 'hornAct': 5.249999999999991, 'bomb': 39.683300000000024}"
+ },
+ {
+  "check": "360 bomb hit no error",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 multi sweep sel>=2",
+  "ok": true,
+  "info": "2"
+ },
+ {
+  "check": "360 multi dispatch groups>=2",
+  "ok": true,
+  "info": "[{'owner': 1, 'n': 13, 'x': 0.18274999999999997, 'y': 0.5, 'tx': 0.66, 'ty': 0.5}, {'owner': 1, 'n': 5, 'x': 0.33025359181924596, 'y': 0.2435305714149689, 'tx': 0.66, 'ty': 0.5}]"
+ },
+ {
+  "check": "360 result shown",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 victory",
+  "ok": true,
+  "info": "True"
+ },
+ {
+  "check": "360 stars awarded",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "360 stage2 unlocked",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 result no overflow",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "360 hq rows",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 hq buy works",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 hq stars spent",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 skirmish info",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 skirmish running",
+  "ok": true,
+  "info": "9"
+ },
+ {
+  "check": "360 daily mods",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 daily running",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 fps>=50",
+  "ok": true,
+  "info": "60.0"
+ },
+ {
+  "check": "360 canvas transform clean",
+  "ok": true,
+  "info": "none"
+ },
+ {
+  "check": "360 console errors 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "390 title visible",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "390 campaign cta",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "390 title no h-overflow",
+  "ok": true,
+  "info": "{'sw': 390, 'iw': 390, 'sh': 844, 'ih': 844, 'hOver': False, 'bad': []}"
+ },
+ {
+  "check": "390 campaign list",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "390 locked stages",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "390 campaign no overflow",
+  "ok": true,
+  "info": "{'sw': 390, 'iw': 390, 'sh': 844, 'ih': 844, 'hOver': False, 'bad': []}"
+ },
+ {
+  "check": "390 board 5 nodes",
+  "ok": true,
+  "info": "5"
+ },
+ {
+  "check": "390 ratio default",
+  "ok": true,
+  "info": "0.5"
+ },
+ {
+  "check": "390 hud visible",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "390 hud no overflow",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "390 drag created group",
+  "ok": true,
+  "info": "[{'owner': 1, 'n': 25, 'x': 0.19325949999999997, 'y': 0.5, 'tx': 0.64, 'ty': 0.5}]"
+ },
+ {
+  "check": "390 captured node3",
+  "ok": true,
+  "info": "{'id': 3, 'owner': 1, 'units': 16, 'level': 1, 'type': 0, 'x': 0.64, 'y': 0.5, 'ruin': False}"
+ },
+ {
+  "check": "390 menu opened",
+  "ok": true,
+  "info": "0"
+ },
+ {
+  "check": "390 upgrade to Lv2",
+  "ok": true,
+  "info": "{'id': 0, 'owner': 1, 'units': 15, 'level': 2, 'type': 0, 'x': 0.12, 'y': 0.5, 'ruin': False}"
+ },
+ {
+  "check": "390 barracks switch",
+  "ok": true,
+  "info": "{'id': 2, 'owner': 1, 'units': 1, 'level': 1, 'type': 1, 'x': 0.2, 'y': 0.78, 'ruin': False}"
+ },
+ {
+  "check": "390 horn active",
+  "ok": true,
+  "info": "{'horn': 29.749999999999996, 'hornAct': 5.749999999999997, 'bomb': 0}"
+ },
+ {
+  "check": "390 bomb armed",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "390 bomb fired",
+  "ok": true,
+  "info": "{'horn': 29.24999999999999, 'hornAct': 5.249999999999991, 'bomb': 39.68330000000002}"
+ },
+ {
+  "check": "390 bomb hit no error",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "390 multi sweep sel>=2",
+  "ok": true,
+  "info": "2"
+ },
+ {
+  "check": "390 multi dispatch groups>=2",
+  "ok": true,
+  "info": "[{'owner': 1, 'n': 13, 'x': 0.18274999999999997, 'y': 0.5, 'tx': 0.66, 'ty': 0.5}, {'owner': 1, 'n': 5, 'x': 0.32459192499399175, 'y': 0.23912705277310464, 'tx': 0.66, 'ty': 0.5}]"
+ },
+ {
+  "check": "390 result shown",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "390 victory",
+  "ok": true,
+  "info": "True"
+ },
+ {
+  "check": "390 stars awarded",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "390 stage2 unlocked",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "390 result no overflow",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "390 hq rows",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "390 hq buy works",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "390 hq stars spent",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "390 skirmish info",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "390 skirmish running",
+  "ok": true,
+  "info": "7"
+ },
+ {
+  "check": "390 daily mods",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "390 daily running",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "390 fps>=50",
+  "ok": true,
+  "info": "60.0"
+ },
+ {
+  "check": "390 canvas transform clean",
+  "ok": true,
+  "info": "none"
+ },
+ {
+  "check": "390 console errors 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "1280 title visible",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 campaign cta",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 title no h-overflow",
+  "ok": true,
+  "info": "{'sw': 1280, 'iw': 1280, 'sh': 800, 'ih': 800, 'hOver': False, 'bad': []}"
+ },
+ {
+  "check": "1280 campaign list",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 locked stages",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 campaign no overflow",
+  "ok": true,
+  "info": "{'sw': 1280, 'iw': 1280, 'sh': 800, 'ih': 800, 'hOver': False, 'bad': []}"
+ },
+ {
+  "check": "1280 board 5 nodes",
+  "ok": true,
+  "info": "5"
+ },
+ {
+  "check": "1280 ratio default",
+  "ok": true,
+  "info": "0.5"
+ },
+ {
+  "check": "1280 hud visible",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 hud no overflow",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "1280 drag created group",
+  "ok": true,
+  "info": "[{'owner': 1, 'n': 25, 'x': 0.1786559999999999, 'y': 0.5, 'tx': 0.64, 'ty': 0.5}]"
+ },
+ {
+  "check": "1280 captured node3",
+  "ok": true,
+  "info": "{'id': 3, 'owner': 1, 'units': 15, 'level': 1, 'type': 0, 'x': 0.64, 'y': 0.5, 'ruin': False}"
+ },
+ {
+  "check": "1280 menu opened",
+  "ok": true,
+  "info": "0"
+ },
+ {
+  "check": "1280 upgrade to Lv2",
+  "ok": true,
+  "info": "{'id': 0, 'owner': 1, 'units': 15, 'level': 2, 'type': 0, 'x': 0.12, 'y': 0.5, 'ruin': False}"
+ },
+ {
+  "check": "1280 barracks switch",
+  "ok": true,
+  "info": "{'id': 2, 'owner': 1, 'units': 1, 'level': 1, 'type': 1, 'x': 0.2, 'y': 0.78, 'ruin': False}"
+ },
+ {
+  "check": "1280 horn active",
+  "ok": true,
+  "info": "{'horn': 29.749999999999996, 'hornAct': 5.749999999999998, 'bomb': 0}"
+ },
+ {
+  "check": "1280 bomb armed",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 bomb fired",
+  "ok": true,
+  "info": "{'horn': 29.25, 'hornAct': 5.249999999999993, 'bomb': 39.68330000000002}"
+ },
+ {
+  "check": "1280 bomb hit no error",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 multi sweep sel>=2",
+  "ok": true,
+  "info": "2"
+ },
+ {
+  "check": "1280 multi dispatch groups>=2",
+  "ok": true,
+  "info": "[{'owner': 1, 'n': 13, 'x': 0.16400000000000003, 'y': 0.5, 'tx': 0.66, 'ty': 0.5}, {'owner': 1, 'n': 5, 'x': 0.32246566287909023, 'y': 0.23747329335040357, 'tx': 0.66, 'ty': 0.5}]"
+ },
+ {
+  "check": "1280 result shown",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 victory",
+  "ok": true,
+  "info": "True"
+ },
+ {
+  "check": "1280 stars awarded",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "1280 stage2 unlocked",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 result no overflow",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "1280 hq rows",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 hq buy works",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 hq stars spent",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 skirmish info",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 skirmish running",
+  "ok": true,
+  "info": "11"
+ },
+ {
+  "check": "1280 daily mods",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 daily running",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 fps>=50",
+  "ok": true,
+  "info": "60.0"
+ },
+ {
+  "check": "1280 canvas transform clean",
+  "ok": true,
+  "info": "none"
+ },
+ {
+  "check": "1280 console errors 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "844 title visible",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "844 campaign cta",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "844 title no h-overflow",
+  "ok": true,
+  "info": "{'sw': 844, 'iw': 844, 'sh': 390, 'ih': 390, 'hOver': False, 'bad': []}"
+ },
+ {
+  "check": "844 campaign list",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "844 locked stages",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "844 campaign no overflow",
+  "ok": true,
+  "info": "{'sw': 844, 'iw': 844, 'sh': 390, 'ih': 390, 'hOver': False, 'bad': []}"
+ },
+ {
+  "check": "844 board 5 nodes",
+  "ok": true,
+  "info": "5"
+ },
+ {
+  "check": "844 ratio default",
+  "ok": true,
+  "info": "0.5"
+ },
+ {
+  "check": "844 hud visible",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "844 hud no overflow",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "844 drag created group",
+  "ok": true,
+  "info": "[{'owner': 1, 'n': 25, 'x': 0.178672, 'y': 0.5, 'tx': 0.64, 'ty': 0.5}]"
+ },
+ {
+  "check": "844 captured node3",
+  "ok": true,
+  "info": "{'id': 3, 'owner': 1, 'units': 15, 'level': 1, 'type': 0, 'x': 0.64, 'y': 0.5, 'ruin': False}"
+ },
+ {
+  "check": "844 menu opened",
+  "ok": true,
+  "info": "0"
+ },
+ {
+  "check": "844 upgrade to Lv2",
+  "ok": true,
+  "info": "{'id': 0, 'owner': 1, 'units': 15, 'level': 2, 'type': 0, 'x': 0.12, 'y': 0.5, 'ruin': False}"
+ },
+ {
+  "check": "844 barracks switch",
+  "ok": true,
+  "info": "{'id': 2, 'owner': 1, 'units': 1, 'level': 1, 'type': 1, 'x': 0.2, 'y': 0.78, 'ruin': False}"
+ },
+ {
+  "check": "844 horn active",
+  "ok": true,
+  "info": "{'horn': 29.750000000000004, 'hornAct': 5.7499999999999964, 'bomb': 0}"
+ },
+ {
+  "check": "844 bomb armed",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "844 bomb fired",
+  "ok": true,
+  "info": "{'horn': 29.25000000000001, 'hornAct': 5.249999999999992, 'bomb': 39.68340000000003}"
+ },
+ {
+  "check": "844 bomb hit no error",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "844 multi sweep sel>=2",
+  "ok": true,
+  "info": "2"
+ },
+ {
+  "check": "844 multi dispatch groups>=2",
+  "ok": true,
+  "info": "[{'owner': 1, 'n': 13, 'x': 0.16401599999999972, 'y': 0.5, 'tx': 0.66, 'ty': 0.5}, {'owner': 1, 'n': 5, 'x': 0.32355833931920147, 'y': 0.23832315280382335, 'tx': 0.66, 'ty': 0.5}]"
+ },
+ {
+  "check": "844 result shown",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "844 victory",
+  "ok": true,
+  "info": "True"
+ },
+ {
+  "check": "844 stars awarded",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "844 stage2 unlocked",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "844 result no overflow",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "844 hq rows",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "844 hq buy works",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "844 hq stars spent",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "844 skirmish info",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "844 skirmish running",
+  "ok": true,
+  "info": "11"
+ },
+ {
+  "check": "844 daily mods",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "844 daily running",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "844 fps>=50",
+  "ok": true,
+  "info": "60.0"
+ },
+ {
+  "check": "844 canvas transform clean",
+  "ok": true,
+  "info": "none"
+ },
+ {
+  "check": "844 console errors 0",
+  "ok": true,
+  "info": "[]"
+ }
+]

@@ -1,0 +1,62 @@
+[
+ {
+  "check": "touch tab campaign",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "touch start stage",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "touch tap opens menu",
+  "ok": true,
+  "info": "0"
+ },
+ {
+  "check": "menu toggles closed",
+  "ok": true,
+  "info": "None"
+ },
+ {
+  "check": "touch drag dispatched",
+  "ok": true,
+  "info": "[{'owner': 1, 'n': 4, 'x': 0.217, 'y': 0.5, 'tx': 0.64, 'ty': 0.5}]"
+ },
+ {
+  "check": "touch upgrade",
+  "ok": true,
+  "info": "{'id': 0, 'owner': 1, 'units': 15, 'level': 2, 'type': 0, 'x': 0.12, 'y': 0.5, 'ruin': False}"
+ },
+ {
+  "check": "touch horn",
+  "ok": true,
+  "info": "{'horn': 29.699999999999996, 'hornAct': 5.6999999999999975, 'bomb': 0}"
+ },
+ {
+  "check": "touch bomb armed",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "touch bomb fired",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "outside tap no menu",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "edge tap opens menu (20px)",
+  "ok": true,
+  "info": "0"
+ },
+ {
+  "check": "console errors 0",
+  "ok": true,
+  "info": "[]"
+ }
+]

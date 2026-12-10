@@ -1,0 +1,179 @@
+{
+ "stage1": {
+  "win": true,
+  "stars": 3,
+  "time": 19.03249999999985,
+  "kills": 0,
+  "captured": 4,
+  "lost": 0,
+  "nodes": 5,
+  "mode": "campaign",
+  "stageId": 1,
+  "stage": {
+   "id": 1,
+   "name": "첫 행군",
+   "cont": 0,
+   "board": "board_meadow",
+   "nodes": [
+    {
+     "x": 0.16,
+     "y": 0.5,
+     "owner": 1,
+     "units": 24,
+     "level": 1,
+     "type": 0
+    },
+    {
+     "x": 0.4,
+     "y": 0.28,
+     "owner": 0,
+     "units": 10,
+     "level": 1,
+     "type": 0
+    },
+    {
+     "x": 0.4,
+     "y": 0.72,
+     "owner": 0,
+     "units": 10,
+     "level": 1,
+     "type": 0
+    },
+    {
+     "x": 0.64,
+     "y": 0.5,
+     "owner": 0,
+     "units": 12,
+     "level": 1,
+     "type": 0
+    },
+    {
+     "x": 0.86,
+     "y": 0.5,
+     "owner": 2,
+     "units": 14,
+     "level": 1,
+     "type": 0
+    }
+   ],
+   "star2": {
+    "type": "time",
+    "v": 80
+   },
+   "star3": {
+    "type": "hold"
+   },
+   "ai": {
+    "2": "easy"
+   },
+   "ruin": [],
+   "runes": [],
+   "tip": "내 거점에서 적 거점으로 끌어 보세요."
+  },
+  "obj2": true,
+  "obj3": true
+ },
+ "stage6": {
+  "win": false,
+  "stars": 0,
+  "time": 38.38179999999974,
+  "kills": 0,
+  "captured": 7,
+  "lost": 9,
+  "nodes": 0,
+  "mode": "campaign",
+  "stageId": 6,
+  "stage": {
+   "id": 6,
+   "name": "얼어붙은 대장간",
+   "cont": 1,
+   "board": "board_snow",
+   "nodes": [
+    {
+     "x": 0.13,
+     "y": 0.5,
+     "owner": 1,
+     "units": 34,
+     "level": 1,
+     "type": 0
+    },
+    {
+     "x": 0.27,
+     "y": 0.16,
+     "owner": 1,
+     "units": 14,
+     "level": 1,
+     "type": 0
+    },
+    {
+     "x": 0.3,
+     "y": 0.84,
+     "owner": 0,
+     "units": 16,
+     "level": 1,
+     "type": 0
+    },
+    {
+     "x": 0.46,
+     "y": 0.3,
+     "owner": 0,
+     "units": 18,
+     "level": 1,
+     "type": 0
+    },
+    {
+     "x": 0.46,
+     "y": 0.7,
+     "owner": 0,
+     "units": 18,
+     "level": 1,
+     "type": 0
+    },
+    {
+     "x": 0.62,
+     "y": 0.5,
+     "owner": 0,
+     "units": 22,
+     "level": 2,
+     "type": 3
+    },
+    {
+     "x": 0.84,
+     "y": 0.26,
+     "owner": 2,
+     "units": 26,
+     "level": 1,
+     "type": 0
+    },
+    {
+     "x": 0.84,
+     "y": 0.74,
+     "owner": 2,
+     "units": 26,
+     "level": 1,
+     "type": 0
+    }
+   ],
+   "star2": {
+    "type": "time",
+    "v": 125
+   },
+   "star3": {
+    "type": "nodes",
+    "v": 4
+   },
+   "ai": {
+    "2": "normal"
+   },
+   "ruin": [
+    {
+     "x": 0.46,
+     "y": 0.3
+    }
+   ],
+   "runes": []
+  },
+  "obj2": false,
+  "obj3": false
+ }
+}
