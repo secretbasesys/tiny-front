@@ -144,8 +144,13 @@
       });
       html += '</div></div>';
     });
+    if (S.stars >= 2) {
+      html = '<button class="hq-hint" id="campHQ"><span class="star-mini"></span>별 ' + S.stars + '개 — 사령부에서 영구 강화</button>' + html;
+    }
     $('campList').innerHTML = html;
     $('campStars').textContent = S.stars;
+    var hqBtn = $('campHQ');
+    if (hqBtn) hqBtn.onclick = function () { A.sfx.click(); renderHQ(); UI.show('hq'); };
     $('campList').querySelectorAll('[data-stage]').forEach(function (b) {
       b.onclick = function () {
         var id = +b.dataset.stage;

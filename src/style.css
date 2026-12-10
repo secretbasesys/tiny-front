@@ -67,6 +67,9 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .foot .ver{margin-left:auto;font-size:11px;color:#b9a687;opacity:.7}
 
 /* ---------- campaign ---------- */
+.hq-hint{display:flex;align-items:center;gap:7px;width:100%;margin:6px 0 10px;padding:11px 13px;border-radius:12px;
+  background:linear-gradient(180deg,rgba(247,217,140,.95),rgba(223,166,60,.9));color:#33230f;font-weight:800;font-size:13px;
+  border:1px solid #a97a24;box-shadow:0 2px 0 #8c6220}
 .cont{margin:14px 0 6px;border-radius:14px;padding:12px 12px 14px;border:1px solid rgba(255,236,206,.12);border-left:4px solid var(--acc);
   background-image:linear-gradient(180deg,rgba(30,20,10,.86),rgba(26,17,9,.93)),var(--bg);background-size:cover,cover;background-position:center,center}
 .cont-h{display:flex;align-items:baseline;gap:8px}
