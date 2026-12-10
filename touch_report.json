@@ -22,7 +22,7 @@
  {
   "check": "touch drag dispatched",
   "ok": true,
-  "info": "[{'owner': 1, 'n': 5, 'x': 0.31149999999999994, 'y': 0.5, 'tx': 0.64, 'ty': 0.5}]"
+  "info": "[{'owner': 1, 'n': 4, 'x': 0.3115000000000003, 'y': 0.5, 'tx': 0.64, 'ty': 0.5}]"
  },
  {
   "check": "touch upgrade",
@@ -32,7 +32,7 @@
  {
   "check": "touch horn",
   "ok": true,
-  "info": "{'horn': 29.700099999999996, 'hornAct': 5.700099999999997, 'bomb': 0}"
+  "info": "{'horn': 29.699999999999996, 'hornAct': 5.699999999999997, 'bomb': 0}"
  },
  {
   "check": "touch bomb armed",

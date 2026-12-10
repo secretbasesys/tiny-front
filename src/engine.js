@@ -5,7 +5,7 @@
   var R = window.TFR;
 
   var AIP = {
-    easy: { tick: 1.8, sendAt: 24, ratio: 0.5, growth: 0.85, upg: false, focus: false, keep: 0.52, maxSend: 1 },
+    easy: { tick: 2.1, sendAt: 30, ratio: 0.45, growth: 0.85, upg: false, focus: false, keep: 0.62, maxSend: 1 },
     normal: { tick: 1.25, sendAt: 16, ratio: 0.55, growth: 1.0, upg: true, focus: false, keep: 0.44, maxSend: 1 },
     hard: { tick: 0.95, sendAt: 11, ratio: 0.6, growth: 1.1, upg: true, focus: true, keep: 0.36, maxSend: 2 }
   };

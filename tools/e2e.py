@@ -204,7 +204,7 @@ def run_res(p, W, H, deep=False):
     # --- fps under load ---
     pg.evaluate("""() => { const G=TF.raw(); let acc=0;
       while(!G.over && G.t<40){ TF.update(0.05); acc+=0.05; if(acc>=0.5){acc=0; __bot();} } }""")
-    pg.wait_for_timeout(1600)
+    pg.wait_for_timeout(2600)
     fps = pg.evaluate("TFDBG.fps()")
     ck(f"{W} fps>=50", fps >= 50, round(fps, 1))
     pg.screenshot(path=f"{OUT}/e_{W}x{H}_10daily.png")

@@ -121,13 +121,18 @@ def main():
         pg.evaluate(BOT + RUN + "; 0")
         ups = {"none": {}, "mid": {"grow": 3, "march": 2, "start": 2, "def": 2, "bomb": 2}}
         report = {}
+        N = 3
         for label, up in ups.items():
             rows = []
             for sid in range(1, 13):
-                r = pg.evaluate("([id,up]) => __run(id,up)", [sid, up])
-                r["seed"] = 0
-                rows.append(r)
-                print(label, sid, r["win"], r["t"], "stars", r["stars"], "cap", r["captured"], "lost", r["lost"], flush=True)
+                runs = []
+                for k in range(N):
+                    runs.append(pg.evaluate("([id,up]) => __run(id,up)", [sid, up]))
+                wins = sum(1 for r in runs if r["win"])
+                avg = sum(r["t"] for r in runs) / len(runs)
+                rows.append({"id": sid, "wins": wins, "n": N, "avg_t": round(avg, 1),
+                             "stars": [r["stars"] for r in runs], "runs": runs})
+                print(label, sid, f"{wins}/{N}", f"avg {avg:.1f}s", [r["stars"] for r in runs], flush=True)
             report[label] = rows
         free = []
         for diff in ["easy", "normal", "hard"]:
