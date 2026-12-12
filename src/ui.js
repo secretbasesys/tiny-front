@@ -9,11 +9,30 @@
     v: 1, stars: 0, spent: 0, up: { grow: 0, march: 0, start: 0, def: 0, bomb: 0 },
     cleared: {}, best: {}, ach: {}, stats: D.blankStats(),
     settings: { sfx: true, music: true }, daily: {}, tutorial: 0, seen: {},
-    cmdr: 'leo', endlessBest: 0, cmdrWins: {}, tplWins: {}
+    cmdr: 'leo', endlessBest: 0, cmdrWins: {}, tplWins: {},
+    dailyStreak: 0, dailyLast: '', runStreak: 0, endlessStreakBest: 0, endlessBadges: {}
   };
+
+  var ENDLESS_BADGES = [
+    { r: 5, name: '5R 청동 훈장', col: '#c8962c' },
+    { r: 10, name: '10R 은장', col: '#cfd8e3' },
+    { r: 15, name: '15R 금장', col: '#ffd465' },
+    { r: 20, name: '20R 전설', col: '#ff9b4a' }
+  ];
+  function badgeFor(round) {
+    var out = null;
+    ENDLESS_BADGES.forEach(function (b) { if (round >= b.r) out = b; });
+    return out;
+  }
   var UI = { S: S, screen: 'title', cur: null };
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]; }); };
+  // Korean particle that follows the last syllable (을/를, 이/가 ...)
+  function josa(word, pair) {
+    var w = String(word), parts = pair.split('|'), last = w.charCodeAt(w.length - 1);
+    if (last < 0xAC00 || last > 0xD7A3) return parts[1] || parts[0];
+    return (last - 0xAC00) % 28 > 0 ? parts[0] : parts[1];
+  }
 
   function load() {
     try {
@@ -30,6 +49,9 @@
           S.cmdr = D.cmdrOf(o.cmdr).key;
           S.endlessBest = o.endlessBest | 0;
           S.cmdrWins = o.cmdrWins || {}; S.tplWins = o.tplWins || {};
+          S.dailyStreak = o.dailyStreak | 0; S.dailyLast = o.dailyLast || '';
+          S.runStreak = o.runStreak | 0; S.endlessStreakBest = o.endlessStreakBest | 0;
+          S.endlessBadges = o.endlessBadges || {};
         }
       }
     } catch (e) { }
@@ -145,9 +167,12 @@
     $('tgMusic2').classList.toggle('on', S.settings.music);
     var dm = D.dailyMap();
     var done = S.daily[dm.dateStr];
-    $('dailySub').textContent = done ? '오늘 최고 ' + '★'.repeat(done) : '매일 새 전장';
+    var dsub = done ? '오늘 최고 ' + '★'.repeat(done) : '매일 새 전장';
+    if (S.dailyStreak >= 2) dsub += ' · ' + S.dailyStreak + '일 연승';
+    $('dailySub').textContent = dsub;
     $('endlessSub').textContent = S.endlessBest ? '최고 ' + S.endlessBest + '라운드' : '무한 정복';
     $('cmdrSub').textContent = D.cmdrOf(S.cmdr).name;
+    refreshBadges();
     var rs = loadRun();
     var rb = $('goResume');
     if (rb) {
@@ -156,6 +181,19 @@
     }
   }
   UI.refreshTitle = refreshTitle;
+
+  /* compact earned-badge strip on the title: only what the player has actually done */
+  function refreshBadges() {
+    var el = $('titleBadges');
+    if (!el) return;
+    var h = '';
+    if (S.dailyStreak >= 2) h += '<span class="bdg hot">오늘의 전선 ' + S.dailyStreak + '일 연승</span>';
+    var best = S.endlessBest | 0, eb = badgeFor(best);
+    if (eb) h += '<span class="bdg med" style="--c:' + eb.col + '">끝없는 전선 ' + eb.name + '</span>';
+    if ((S.endlessStreakBest | 0) >= 3) h += '<span class="bdg">무손실 연승 ' + S.endlessStreakBest + '</span>';
+    el.innerHTML = h;
+    el.classList.toggle('hidden', !h);
+  }
 
   function achCount() { var c = 0; for (var k in S.ach) if (S.ach[k]) c++; return c; }
   function toggleSfx() { S.settings.sfx = !S.settings.sfx; A.toggleSfx(S.settings.sfx); save(); refreshTitle(); }
@@ -311,8 +349,16 @@
       html += '<div class="mod"><b>' + m.name + '</b><span>' + m.desc + '</span></div>';
     });
     $('dailyMods').innerHTML = html;
+    var sp = D.TYPES[dm.dailySpecial || 4];
+    if ($('dailySpecial')) {
+      $('dailySpecial').innerHTML = '<span class="sp-ico"></span><div><b>오늘의 특수 거점 — ' + sp.name + '</b><span>' + sp.desc + '</span></div>';
+      var ico = $('dailySpecial').querySelector('.sp-ico');
+      if (ico && ASSETS[sp.sprite + '2']) ico.style.backgroundImage = 'url(' + ASSETS[sp.sprite + '2'] + ')';
+    }
     var best = S.daily[dm.dateStr];
-    $('dailyBest').textContent = best ? '오늘 최고 ' + '★'.repeat(best) + ' · 승리하면 별 2개' : '오늘 첫 도전 · 승리하면 별 2개';
+    var line = best ? '오늘 최고 ' + '★'.repeat(best) + ' · 승리하면 별 2개' : '오늘 첫 도전 · 승리하면 별 2개';
+    if (S.dailyStreak >= 2) line += ' · ' + S.dailyStreak + '일 연승';
+    $('dailyBest').textContent = line;
     $('startDaily').onclick = function () { A.sfx.click(); UI.startFree(D.dailyMap(), 'daily'); };
   }
   function diffName(d) { return d === 'easy' ? '보통' : d === 'hard' ? '격전' : '어려움'; }
@@ -349,6 +395,20 @@
     var foes = info.nodes.filter(function (n) { return n.owner === 2 || n.owner === 3; }).length;
     $('endlessInfo').innerHTML = img(info.board) + '<div><b>1라운드 · ' + info.tplName + '</b><span>거점 ' + info.nodes.length +
       ' · 적 거점 ' + foes + ' · ' + (info.threeWay ? '3파전' : '1 대 1') + '</span></div>';
+    var best = S.endlessBest | 0;
+    var medals = $('endlessMedals');
+    if (medals) {
+      medals.innerHTML = ENDLESS_BADGES.map(function (b) {
+        var got = best >= b.r;
+        return '<span class="medal' + (got ? ' on' : '') + '" style="--c:' + b.col + '"><i></i>' + b.r + 'R</span>';
+      }).join('');
+    }
+    var st = $('endlessStreak');
+    if (st) {
+      var stxt = '무손실 연승 최고 <b>' + (S.endlessStreakBest | 0) + '</b> — 거점 하나도 잃지 않고 넘긴 라운드';
+      if (S.runStreak) stxt += ' · 이번 판 <b>' + S.runStreak + '</b>';
+      st.innerHTML = stxt;
+    }
     $('startEndless').onclick = function () {
       A.sfx.click();
       UI.startEndless(1, endlessSeed || 0);
@@ -444,6 +504,7 @@
   };
   UI.startEndless = function (round, seed0) {
     var s0 = seed0 || ((Date.now() ^ (Math.random() * 1e6)) | 0) >>> 0;
+    if ((round | 0) <= 1) { S.runStreak = 0; save(); }
     var st = D.endlessMap(round, s0);
     UI.launch(st, { mode: 'endless', up: copyUp(), stats: S.stats, mods: st.mods || [],
       diff: st.diff || 'normal', seed0: s0, round: round });
@@ -471,9 +532,18 @@
     syncHUD(true);
     if (window.TFR && window.TFR.relayout) window.TFR.relayout();
     if (!S.seen) S.seen = {};
+    var tipShown = false;
     if (!noCoach && stage.tip && !S.seen[stage.id]) {
       coach(stage.tip, 5400);
+      tipShown = true;
       if (!stage.free) { S.seen[stage.id] = 1; save(); }
+    }
+    // announce the enemy commander so its behaviour reads as a person, not a dice roll
+    var pk = g.aiP && g.aiP[2], pn = pk ? D.PERSONAS[pk] : null;
+    if (!noCoach && pn) {
+      var line = '적 ' + D.FOES[2].name + ' · ' + pn.name + ' 성향 — ' + pn.desc;
+      if (g.aiP[3] && D.PERSONAS[g.aiP[3]]) line += ' (보랏빛 ' + D.PERSONAS[g.aiP[3]].name + ') — ' + D.PERSONAS[g.aiP[3]].desc;
+      setTimeout(function () { if (UI.game === g && UI.screen === 'play') coach(line, 4600); }, tipShown ? 5500 : 400);
     }
     saveT = 0;
   };
@@ -616,12 +686,36 @@
         else if (S.tutorial === 1) { S.tutorial = 2; save(); setTimeout(function () { coach('나팔과 포격으로 판을 여세요', 3200); }, 3800); }
         break;
       case 'multi': S.stats.multiSends = (S.stats.multiSends || 0) + 1; break;
+      case 'assault':
+        S.stats.assaults = (S.stats.assaults || 0) + 1;
+        S.stats.multiSends = (S.stats.multiSends || 0) + 1;
+        A.sfx.assault();
+        coach('일제 돌격 — ' + d.count + '거점에서 ' + d.n + '명이 함께 밀어냅니다', 2400);
+        break;
       case 'clash': A.sfx.clash(); break;
       case 'capture':
         A.sfx.capture();
+        if (d.special && D.TYPES[d.type]) {
+          var spT = D.TYPES[d.type];
+          setTimeout(function () {
+            if (UI.screen === 'play') coach(spT.name + ' 확보 — ' + spT.short, 3200);
+          }, 420);
+        }
         saveRun();
         break;
-      case 'lostNode': A.sfx.captured(); toast('거점을 빼앗겼습니다'); break;
+      case 'lostNode':
+        A.sfx.captured();
+        toast(d.node && d.node.type >= 4
+          ? D.TYPES[d.node.type].name + josa(D.TYPES[d.node.type].name, '을|를') + ' 빼앗겼습니다'
+          : '거점을 빼앗겼습니다');
+        break;
+      case 'aiWave':
+        A.sfx.horn();
+        toast('적 대공세 — ' + d.n + '명이 한 점으로 몰려옵니다');
+        break;
+      case 'aiFeint':
+        A.sfx.send(20);
+        break;
       case 'upgrade': A.sfx.upgrade(); S.stats.builds = (S.stats.builds || 0) + 1; break;
       case 'build': A.sfx.build(); S.stats.builds = (S.stats.builds || 0) + 1; break;
       case 'horn': A.sfx.horn(); S.stats.hornUses = (S.stats.hornUses || 0) + 1; break;
@@ -637,7 +731,8 @@
     UI.hideCoach();
     $('toast').classList.remove('on');
     var g = UI.game;
-    var gained = 0, extra = '';
+    var gained = 0, extra = '', note = '';
+    var newBadge = null, streakLine = '';
     var bestKey = res.mode === 'campaign' ? 'c' + res.stageId : res.mode === 'daily' ? 'd' + g.stage.dateStr : '';
     if (res.mode === 'campaign') {
       var prev = S.cleared[res.stageId] || 0;
@@ -648,13 +743,28 @@
         var d = g.stage.dateStr;
         S.daily[d] = Math.max(S.daily[d] || 0, res.stars);
         S.stats.dailyWins = (S.stats.dailyWins || 0) + 1;
+        // consecutive days: yesterday's win keeps the streak alive
+        var gap = S.dailyLast ? Math.round((new Date(d) - new Date(S.dailyLast)) / 86400000) : 99;
+        S.dailyStreak = S.dailyLast === d ? Math.max(1, S.dailyStreak | 0) : gap === 1 ? (S.dailyStreak | 0) + 1 : 1;
+        S.dailyLast = d;
+        if (S.dailyStreak >= 2) streakLine = '오늘의 전선 ' + S.dailyStreak + '일 연승';
       }
     } else if (res.mode === 'endless') {
       var rnd = g.round || 1;
       var reached = res.win ? rnd : Math.max(0, rnd - 1);
-      S.endlessBest = Math.max(S.endlessBest || 0, reached);
+      var prevBest = S.endlessBest | 0;
+      S.endlessBest = Math.max(prevBest, reached);
       S.stats.endlessBest = S.endlessBest;
+      if (res.win) {
+        S.runStreak = res.lost === 0 ? (S.runStreak | 0) + 1 : 0;
+        S.endlessStreakBest = Math.max(S.endlessStreakBest | 0, S.runStreak);
+      } else S.runStreak = 0;
+      if (reached > prevBest) {
+        ENDLESS_BADGES.forEach(function (b) { if (reached >= b.r && prevBest < b.r) newBadge = b; });
+        if (newBadge) S.endlessBadges[newBadge.r] = 1;
+      }
       extra = reached + '라운드';
+      if (S.runStreak) streakLine = '무손실 연승 ' + S.runStreak;
     } else {
       if (res.win) { gained = 1 + (res.time <= 120 ? 1 : 0); S.stats.skirmishWins = (S.stats.skirmishWins || 0) + 1; }
     }
@@ -687,9 +797,23 @@
     var rr = $('resRound');
     rr.classList.toggle('hidden', !endl);
     if (endl) {
-      rr.innerHTML = res.win
+      rr.innerHTML = (res.win
         ? '최고 <b>' + (S.endlessBest || 0) + '</b>라운드'
-        : '도달 <b>' + Math.max(0, (g.round || 1) - 1) + '</b>라운드 · 최고 <b>' + (S.endlessBest || 0) + '</b>라운드';
+        : '도달 <b>' + Math.max(0, (g.round || 1) - 1) + '</b>라운드 · 최고 <b>' + (S.endlessBest || 0) + '</b>라운드') +
+        (S.runStreak ? ' · 연승 <b>' + S.runStreak + '</b>' : '');
+    }
+    var rb = $('resBadges');
+    if (rb) {
+      var bh = '';
+      if (newBadge) bh += '<div class="rb gold">새 배지 — ' + newBadge.name + '</div>';
+      else if (endl) {
+        var eb2 = badgeFor(S.endlessBest | 0);
+        if (eb2) bh += '<div class="rb">보유 배지 — ' + eb2.name + '</div>';
+      }
+      if (streakLine) bh += '<div class="rb">' + streakLine + '</div>';
+      if (res.mode === 'daily') bh += '<div class="rb dim">특수 거점 — ' + D.TYPES[g.stage.dailySpecial || 4].name + '</div>';
+      rb.innerHTML = bh;
+      rb.classList.toggle('hidden', !bh);
     }
     var st = g.stage;
     var obj2 = st.star2 ? (st.star2.type === 'time' ? fmtTime(st.star2.v) + ' 안에 승리' : '') : '';

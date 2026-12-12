@@ -1,0 +1,287 @@
+[
+ {
+  "check": "360 badge row hidden at start",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 title overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "360 7 building types",
+  "ok": true,
+  "info": "7"
+ },
+ {
+  "check": "360 3 special types",
+  "ok": true,
+  "info": "['gun', 'depot', 'watch']"
+ },
+ {
+  "check": "360 campaign places specials",
+  "ok": true,
+  "info": "{'types': 7, 'specials': ['gun', 'depot', 'watch'], 'stage3': 1, 'stage4': 1, 'stage5': 1, 'stage12': 3, 'free': 1, 'dailySp': 4, 'dailyNodes': 2, 'endless': 2, 'achs': 23}"
+ },
+ {
+  "check": "360 free map has specials",
+  "ok": true,
+  "info": "1"
+ },
+ {
+  "check": "360 daily has special condition",
+  "ok": true,
+  "info": "[4, 2]"
+ },
+ {
+  "check": "360 endless has specials",
+  "ok": true,
+  "info": "2"
+ },
+ {
+  "check": "360 achievements 23",
+  "ok": true,
+  "info": "23"
+ },
+ {
+  "check": "360 depot captured",
+  "ok": true,
+  "info": "{'id': 3, 'owner': 1, 'units': 17, 'level': 1, 'type': 5, 'x': 0.52, 'y': 0.5, 'ruin': False}"
+ },
+ {
+  "check": "360 capture plants a banner",
+  "ok": true,
+  "info": "0"
+ },
+ {
+  "check": "360 capture throws miniature shards",
+  "ok": true,
+  "info": "False"
+ },
+ {
+  "check": "360 spCaptures stat",
+  "ok": true,
+  "info": "1"
+ },
+ {
+  "check": "360 capture coach names the site",
+  "ok": true,
+  "info": "보급 창고 확보 — 주변 거점 생산 +40%"
+ },
+ {
+  "check": "360 special menu opens",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "360 special menu marks builds fixed",
+  "ok": true,
+  "info": "[['up', '승급', 185.64159999999998, 240.247152, False], ['b', '병영', 118.19392287999999, 319.1752848, True], ['t', '포탑', 253.08927711999996, 319.1752848, True], ['f', '대장간', 185.64159999999998, 385.18790495999997, True]]"
+ },
+ {
+  "check": "360 cannot convert special",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 conversion toast",
+  "ok": true,
+  "info": "보급 창고는 전환할 수 없습니다 — 승급만 됩니다"
+ },
+ {
+  "check": "360 special upgrades",
+  "ok": true,
+  "info": "2"
+ },
+ {
+  "check": "360 depot raises supply +40%",
+  "ok": true,
+  "info": "[0.78, 1.0919999999999999]"
+ },
+ {
+  "check": "360 watch shields nearby +18%",
+  "ok": true,
+  "info": "[1.15, 1.3569999999999998]"
+ },
+ {
+  "check": "360 watch slows enemy column",
+  "ok": true,
+  "info": "0.15"
+ },
+ {
+  "check": "360 battery fires shells",
+  "ok": true,
+  "info": "{'seen': 36, 'left': 0}"
+ },
+ {
+  "check": "360 battery damages column",
+  "ok": true,
+  "info": "{'seen': 36, 'left': 0}"
+ },
+ {
+  "check": "360 battery holds fire without troops",
+  "ok": true,
+  "info": "0"
+ },
+ {
+  "check": "360 sweep selects 3 outposts",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "360 assault launches one column per outpost",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "360 assault stat",
+  "ok": true,
+  "info": "1"
+ },
+ {
+  "check": "360 assault coach line",
+  "ok": true,
+  "info": "일제 돌격 — 3거점에서 87명이 함께 밀어냅니다"
+ },
+ {
+  "check": "360 100% ratio empties sources",
+  "ok": true,
+  "info": "[0, 0, 0]"
+ },
+ {
+  "check": "360 campaign personas set",
+  "ok": true,
+  "info": "{'s1': 'aggr', 's3': 'turtle', 's6': 'feint', 's9': 'turtle', 's12': 'aggr', 'defTurtle': 1.08, 'defAggr': 1, 'waveTurtle': 0, 'waveAggr': 33, 'seedA': 'feint', 'seedB': 'feint'}"
+ },
+ {
+  "check": "360 turtle digs in",
+  "ok": true,
+  "info": "[1.08, 1]"
+ },
+ {
+  "check": "360 attacker keeps a wave, defender does not",
+  "ok": true,
+  "info": "[33, 0]"
+ },
+ {
+  "check": "360 free-map persona is seeded",
+  "ok": true,
+  "info": "{'s1': 'aggr', 's3': 'turtle', 's6': 'feint', 's9': 'turtle', 's12': 'aggr', 'defTurtle': 1.08, 'defAggr': 1, 'waveTurtle': 0, 'waveAggr': 33, 'seedA': 'feint', 'seedB': 'feint'}"
+ },
+ {
+  "check": "360 feinter baits then strikes",
+  "ok": true,
+  "info": "[True, True]"
+ },
+ {
+  "check": "360 attacker throws an all-out wave",
+  "ok": true,
+  "info": "[1, [[46, 46]]]"
+ },
+ {
+  "check": "360 daily screen names its special site",
+  "ok": true,
+  "info": "오늘의 특수 거점 — 포격 진지주변 적 행군을 큰 포탄으로 자동 포격합니다. 빼앗으면 사격이 내 편이 됩니다."
+ },
+ {
+  "check": "360 daily keeps 2 modifiers",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 daily overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "360 four endless medals",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 medals light up with the record",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 endless streak line",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 endless overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "360 title carries earned badges",
+  "ok": true,
+  "info": "['오늘의 전선 3일 연승', '끝없는 전선 10R 은장', '무손실 연승 4']"
+ },
+ {
+  "check": "360 title with badges overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "360 endless round clears",
+  "ok": true,
+  "info": "{'over': True, 'win': True, 'badges': '새 배지 — 5R 청동 훈장무손실 연승 1', 'round': '최고 5라운드 · 연승 1', 'best': 5, 'badge5': True}"
+ },
+ {
+  "check": "360 new badge recorded",
+  "ok": true,
+  "info": "{'over': True, 'win': True, 'badges': '새 배지 — 5R 청동 훈장무손실 연승 1', 'round': '최고 5라운드 · 연승 1', 'best': 5, 'badge5': True}"
+ },
+ {
+  "check": "360 result shows the badge",
+  "ok": true,
+  "info": "새 배지 — 5R 청동 훈장무손실 연승 1"
+ },
+ {
+  "check": "360 result shows best round + streak",
+  "ok": true,
+  "info": "최고 5라운드 · 연승 1"
+ },
+ {
+  "check": "360 daily streak continues",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "360 daily result shows the streak",
+  "ok": true,
+  "info": "오늘의 전선 3일 연승특수 거점 — 포격 진지"
+ },
+ {
+  "check": "360 resume button appears",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 resume restores special site",
+  "ok": true,
+  "info": "{'o': 1, 't': 5}"
+ },
+ {
+  "check": "360 battle overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "360 fps>=50",
+  "ok": true,
+  "info": "[60.0, 60.0, 60.0]"
+ },
+ {
+  "check": "360 canvas transform clean",
+  "ok": true,
+  "info": "none"
+ },
+ {
+  "check": "360 console errors 0",
+  "ok": true,
+  "info": "[]"
+ }
+]

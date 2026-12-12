@@ -88,6 +88,16 @@
   R.mapX = function (nx) { var L = R.lay; return L.px + nx * L.pw; };
   R.mapY = function (ny) { var L = R.lay; return L.py + ny * L.ph; };
   R.nodePos = function (n) { return { x: R.mapX(n.x), y: R.mapY(n.y), r: R.lay.nodeR }; };
+  R.spRange = function (type) {
+    // battery reach is a screen-space circle; depot/watch zones are board rectangles drawn as ovals
+    var L = R.lay;
+    if (type === 4) return L.minDim * 0.50;
+    return L.minDim * (type === 5 ? 0.32 : 0.34);
+  };
+  R.spZone = function (type) {
+    var L = R.lay;
+    return { rx: (type === 5 ? 0.32 : 0.34) * L.pw, ry: (type === 5 ? 0.32 : 0.34) * L.ph };
+  };
 
   /* --- tinted sprites (faction colors for units) --- */
   var SNOW_BLUE = { main: '#1a4fd6', dark: '#08235f', light: '#f2f7ff' };
@@ -303,8 +313,15 @@
     return t.sprite + lv;
   }
 
-  function drawFlag(ctx, x, y, col, t, scale, back) {
+  function drawFlag(ctx, x, y, col, t, scale, back, plant) {
     var h = 26 * scale, w = 15 * scale;
+    if (plant != null) {
+      var k = Math.max(0, Math.min(1, plant));
+      var pop = 1.45 - 0.45 * k;           // slams in big, settles to the normal flag
+      scale *= pop;
+      h = 26 * scale; w = 15 * scale;
+      y -= (1 - k) * (1 - k) * 34;         // drops onto the base
+    }
     ctx.save();
     ctx.translate(x, y);
     if (back) {
@@ -332,6 +349,39 @@
     ctx.strokeStyle = back ? 'rgba(8,22,60,.55)' : 'rgba(0,0,0,.35)';
     ctx.lineWidth = (back ? 1.4 : 1) * scale;
     ctx.stroke();
+    ctx.restore();
+  }
+
+  /* small brass badge that marks a battlefield-only site at a glance */
+  function drawSpBadge(ctx, x, y, rad, type) {
+    var col = type === 4 ? '#ffb072' : type === 5 ? '#ffd166' : '#9fe8f5';
+    ctx.save();
+    ctx.fillStyle = 'rgba(24,15,6,.82)';
+    ctx.beginPath(); ctx.arc(x, y, rad, 0, 6.2832); ctx.fill();
+    ctx.strokeStyle = col; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(x, y, rad, 0, 6.2832); ctx.stroke();
+    ctx.fillStyle = col;
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 1.4;
+    if (type === 4) {            // shell
+      ctx.beginPath();                            //
+      ctx.moveTo(x - rad * 0.15, y + rad * 0.42);
+      ctx.quadraticCurveTo(x - rad * 0.55, y - rad * 0.1, x + rad * 0.05, y - rad * 0.28);
+      ctx.quadraticCurveTo(x + rad * 0.6, y - rad * 0.12, x + rad * 0.34, y + rad * 0.42);
+      ctx.closePath(); ctx.fill();
+    } else if (type === 5) {     // crate
+      var s = rad * 0.62;
+      ctx.strokeRect(x - s / 2, y - s / 2, s, s);
+      ctx.beginPath(); ctx.moveTo(x - s / 2, y - s / 2); ctx.lineTo(x + s / 2, y + s / 2);
+      ctx.moveTo(x + s / 2, y - s / 2); ctx.lineTo(x - s / 2, y + s / 2); ctx.stroke();
+    } else {                     // eye
+      ctx.beginPath();
+      ctx.moveTo(x - rad * 0.6, y);
+      ctx.quadraticCurveTo(x, y - rad * 0.52, x + rad * 0.6, y);
+      ctx.quadraticCurveTo(x, y + rad * 0.52, x - rad * 0.6, y);
+      ctx.closePath(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x, y, rad * 0.18, 0, 6.2832); ctx.fill();
+    }
     ctx.restore();
   }
 
@@ -384,6 +434,19 @@
       ctx.restore();
     }
 
+    // special outpost aura: a faint base glow marks a site worth fighting for
+    if (n.type >= 4) {
+      ctx.save();
+      var aura = n.type === 4 ? '255,150,90' : n.type === 5 ? '255,205,110' : '130,218,238';
+      var pulse = 0.5 + 0.5 * Math.sin(t * 2.3 + n.id * 1.7);
+      var ag = ctx.createRadialGradient(p.x, p.y + r * 0.24, r * 0.15, p.x, p.y + r * 0.24, r * 1.42);
+      ag.addColorStop(0, 'rgba(' + aura + ',' + (0.10 + 0.07 * pulse) + ')');
+      ag.addColorStop(1, 'rgba(' + aura + ',0)');
+      ctx.fillStyle = ag;
+      ctx.beginPath(); ctx.ellipse(p.x, p.y + r * 0.24, r * 1.42, r * 0.98, 0, 0, 6.2832); ctx.fill();
+      ctx.restore();
+    }
+
     // sprite
     if (im && im.complete && im.width) {
       var ih = r * 2.32, iw = ih * (im.width / im.height);
@@ -401,8 +464,24 @@
       ctx.beginPath(); ctx.arc(p.x, p.y, r * 0.8, 0, 6.2832); ctx.fill();
     }
 
+    // special outpost badge
+    if (n.type >= 4) drawSpBadge(ctx, p.x - r * 0.92, p.y - r * 0.95, Math.max(7.5, r * 0.3), n.type);
+
     // banner flag
-    if (n.owner !== 0) drawFlag(ctx, p.x - r * 0.78, p.y - r * 0.12, fc.main, t, r / 34, snowBlue ? '#f6faff' : '');
+    if (n.owner !== 0) {
+      var pk = n.plant > 0 ? 1 - n.plant / 0.5 : null;
+      drawFlag(ctx, p.x - r * 0.78, p.y - r * 0.12, fc.main, t, r / 34, snowBlue ? '#f6faff' : '', pk);
+      if (n.plant > 0.22) {   // dust ring when the pole hits the base
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, (n.plant - 0.22) * 3.4);
+        ctx.strokeStyle = '#ffe6a3';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(p.x - r * 0.78, p.y - r * 0.12, r * 0.62, r * 0.22, 0, 0, 6.2832);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
 
     // ruin marker
     if (n.ruin) {
@@ -483,15 +562,42 @@
     }
     ctx.restore();
 
-    // turret range ring: while selected, hovered, menu-open or inspected
+    // range rings: turret fire, siege battery, depot supply, watch shield
     var inspected = (G.inspect === n && G.inspectT > 0) || (G.menu && G.menu.node === n) || G.hover === n;
-    if (n.type === 2 && (G.sel.indexOf(n) >= 0 || inspected)) {
+    var showRange = G.sel.indexOf(n) >= 0 || inspected;
+    if (n.type !== 0 && showRange && (n.type === 2 || n.type >= 4)) {
+      var rad = n.type === 2 ? R.lay.turretRange : R.spRange(n.type);
+      var zone = n.type >= 5 ? R.spZone(n.type) : null;
+      var ringCol = n.type === 2 ? 'rgba(255,190,120,.42)' :
+        n.type === 4 ? 'rgba(255,150,90,.48)' : n.type === 5 ? 'rgba(255,205,110,.46)' : 'rgba(130,218,238,.5)';
       ctx.save();
-      ctx.strokeStyle = 'rgba(255,190,120,.4)';
+      ctx.strokeStyle = ringCol;
       ctx.lineWidth = 1.8;
       ctx.setLineDash([6, 8]);
-      ctx.beginPath(); ctx.arc(p.x, p.y, R.lay.turretRange, 0, 6.2832); ctx.stroke();
+      ctx.beginPath();
+      if (zone) ctx.ellipse(p.x, p.y, zone.rx, zone.ry, 0, 0, 6.2832);
+      else ctx.arc(p.x, p.y, rad, 0, 6.2832);
+      ctx.stroke();
       ctx.restore();
+      if (n.owner !== 0 && n.type >= 5) {
+        ctx.save();
+        G.nodes.forEach(function (o) {
+          if (o === n || o.owner !== n.owner) return;
+          var q = R.nodePos(o);
+          if (Math.hypot(o.x - n.x, o.y - n.y) > (n.type === 5 ? 0.32 : 0.34)) return;
+          ctx.strokeStyle = n.type === 5 ? 'rgba(255,205,110,.5)' : 'rgba(130,218,238,.5)';
+          ctx.lineWidth = 1.6;
+          ctx.setLineDash([3, 5]);
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+          if (n.type === 6) {
+            ctx.strokeStyle = 'rgba(150,228,245,.75)';
+            ctx.lineWidth = 2.4;
+            ctx.setLineDash([]);
+            ctx.beginPath(); ctx.arc(q.x, q.y + q.r * 0.15, q.r * 1.1, -2.5, -0.65); ctx.stroke();
+          }
+        });
+        ctx.restore();
+      }
     }
   }
 
@@ -576,6 +682,25 @@
   }
 
   /* --- drag arrow --- */
+  function drawPill(ctx, x, y, text, col, big) {
+    var fs = big ? 15 : 12;
+    ctx.save();
+    ctx.font = '800 ' + fs + 'px ' + NUM.replace('{S}', fs);
+    var w = ctx.measureText(text).width + fs * 1.3, h = fs * 1.75;
+    var L = R.lay;
+    x = Math.max(L.bx + w / 2 + 3, Math.min(L.bx + L.bw - w / 2 - 3, x));
+    y = Math.max(L.by + h / 2 + 3, Math.min(L.by + L.bh - h / 2 - 3, y));
+    ctx.fillStyle = 'rgba(26,16,6,.86)';
+    rr(ctx, x - w / 2, y - h / 2, w, h, h / 2); ctx.fill();
+    ctx.strokeStyle = big ? '#ffe6a3' : 'rgba(255,230,163,.55)';
+    ctx.lineWidth = big ? 2 : 1.2;
+    rr(ctx, x - w / 2, y - h / 2, w, h, h / 2); ctx.stroke();
+    ctx.fillStyle = col;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, x, y + 0.5);
+    ctx.restore();
+  }
+
   function drawArrow(ctx, G, from, to, col, alpha) {
     var a = R.nodePos(from), b = R.nodePos(to);
     var dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
@@ -636,6 +761,22 @@
           ctx.lineTo(x + Math.cos(aa) * d1, y + Math.sin(aa) * d1 * 0.7);
           ctx.stroke();
         }
+      } else if (f.type === 'shards') {
+        // miniature shards / clay dust when a banner is planted
+        for (var q2 = 0; q2 < 18; q2++) {
+          var a2 = q2 * 2.399 + f.seed;
+          var sp2 = (0.55 + ((q2 * 13) % 7) / 7) * f.r * 1.7;
+          var dist2 = (1 - k) * sp2;
+          var drop = (1 - k) * (1 - k) * 16;
+          var sxp = x + Math.cos(a2) * dist2;
+          var syp = y + Math.sin(a2) * dist2 * 0.55 + drop - 6;
+          var sz = 2.2 + ((q2 * 7) % 5) * 0.7;
+          ctx.globalAlpha = Math.max(0, k * 1.2);
+          ctx.fillStyle = q2 % 3 === 0 ? '#c79a5e' : q2 % 3 === 1 ? (f.col2 || '#ffe6a3') : (f.col || '#fff1cc');
+          ctx.save(); ctx.translate(sxp, syp); ctx.rotate(a2 + (1 - k) * 3);
+          ctx.fillRect(-sz / 2, -sz / 3, sz, sz * 0.62);
+          ctx.restore();
+        }
       } else if (f.type === 'text') {
         ctx.globalAlpha = Math.min(1, k * 1.6);
         ctx.font = '700 ' + (f.size || 16) + 'px ' + FONT;
@@ -653,10 +794,26 @@
     G.shells.forEach(function (s) {
       var x = R.mapX(s.x), y = R.mapY(s.y);
       var k = s.life / s.max;
+      // siege shells fly an arc from the battery to the landing point
+      var arc = null;
+      if (s.sx != null) {
+        var f = 1 - k;
+        var ax = R.mapX(s.sx) + (x - R.mapX(s.sx)) * f;
+        var ay = R.mapY(s.sy) + (y - R.mapY(s.sy)) * f;
+        var dist = Math.hypot(x - R.mapX(s.sx), y - R.mapY(s.sy));
+        arc = { x: ax, y: ay - Math.sin(f * Math.PI) * (26 + dist * 0.22) };
+      }
       ctx.save();
-      // shadow
-      ctx.fillStyle = 'rgba(0,0,0,.25)';
+      // shadow on the ground where it will land
+      ctx.fillStyle = 'rgba(0,0,0,.22)';
       ctx.beginPath(); ctx.ellipse(x, y + 7, 8, 3.5, 0, 0, 6.2832); ctx.fill();
+      if (arc) {
+        ctx.globalAlpha = 0.5;
+        ctx.strokeStyle = 'rgba(255,214,150,.5)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(R.mapX(s.sx), R.mapY(s.sy)); ctx.lineTo(arc.x, arc.y); ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
       // smoke trail
       for (var j = 0; j < 3; j++) {
         ctx.globalAlpha = 0.12 * (3 - j);
@@ -667,9 +824,15 @@
       }
       ctx.globalAlpha = 1;
       // ball
-      ctx.translate(x, y - Math.sin((1 - k) * Math.PI) * 24 * s.hop - 8);
-      ctx.fillStyle = '#241f19';
-      ctx.beginPath(); ctx.arc(0, 0, 7, 0, 6.2832); ctx.fill();
+      if (arc) {
+        ctx.translate(arc.x, arc.y);
+        ctx.fillStyle = '#241f19';
+        ctx.beginPath(); ctx.arc(0, 0, s.gun ? 8 : 7, 0, 6.2832); ctx.fill();
+      } else {
+        ctx.translate(x, y - Math.sin((1 - k) * Math.PI) * 24 * s.hop - 8);
+        ctx.fillStyle = '#241f19';
+        ctx.beginPath(); ctx.arc(0, 0, 7, 0, 6.2832); ctx.fill();
+      }
       ctx.fillStyle = 'rgba(255,190,90,' + (0.5 + 0.5 * Math.sin(R.t * 30)) + ')';
       ctx.beginPath(); ctx.arc(1.6, -2, 2.4, 0, 6.2832); ctx.fill();
       ctx.restore();
@@ -706,9 +869,16 @@
   function menuItems(n) {
     var items = [];
     items.push({ k: 'up', label: n.level >= 3 ? '최대' : '승급', cost: n.level >= 3 ? 0 : upCostFor(n) });
-    items.push({ k: 'b', label: '병영', cost: typeCostFor() });
-    items.push({ k: 't', label: '포탑', cost: typeCostFor() });
-    items.push({ k: 'f', label: '대장간', cost: typeCostFor() });
+    if (n.type >= 4) {
+      // battlefield-only sites: the building name stays, the price line says it is fixed
+      items.push({ k: 'b', label: '병영', cost: 0, lock: true });
+      items.push({ k: 't', label: '포탑', cost: 0, lock: true });
+      items.push({ k: 'f', label: '대장간', cost: 0, lock: true });
+    } else {
+      items.push({ k: 'b', label: '병영', cost: typeCostFor() });
+      items.push({ k: 't', label: '포탑', cost: typeCostFor() });
+      items.push({ k: 'f', label: '대장간', cost: typeCostFor() });
+    }
     return items;
   }
   R.menuLayout = function (n) {
@@ -788,6 +958,10 @@
         ctx.font = '800 ' + (fs * 0.9) + 'px ' + NUM.replace('{S}', fs * 0.9);
         ctx.fillStyle = on ? S.cost : S.offCost;
         ctx.fillText(it.item.cost + '', 0, fs * 0.82);
+      } else if (it.item.lock) {
+        ctx.font = '700 ' + (fs * 0.72) + 'px ' + FONT;
+        ctx.fillStyle = S.offCost;
+        ctx.fillText('고정', 0, fs * 0.82);
       } else {
         ctx.font = '700 ' + (fs * 0.72) + 'px ' + FONT;
         ctx.fillStyle = on ? S.cost : S.offCost;
@@ -806,6 +980,7 @@
   }
   function canDo(n, it) {
     if (it.k === 'up') return n.level < 3 && n.units >= (upCostFor(n) || 999);
+    if (n.type >= 4) return false;
     if (it.k === 'b' && n.type === 1) return false;
     if (it.k === 't' && n.type === 2) return false;
     if (it.k === 'f' && n.type === 3) return false;
@@ -846,21 +1021,49 @@
     drawTurretShots(ctx, G);
     drawFx(ctx, G);
 
-    // drag arrows
-    if (G.drag && G.drag.active && G.hover) {
+    // drag arrows, mass-assault chain and preview labels
+    if (G.drag && G.drag.active) {
+      var ratio = G.ratio, tot = 0, cnt = 0;
       G.sel.forEach(function (s) {
-        if (s !== G.hover) drawArrow(ctx, G, s, G.hover, '#ffe6a3', 0.95);
+        if (s.owner !== 1) return;
+        tot += ratio >= 0.999 ? Math.floor(s.units) : Math.max(1, Math.floor(s.units * ratio));
+        cnt++;
       });
-    } else if (G.drag && G.drag.active) {
-      // free finger line
-      var a = R.nodePos(G.drag.node);
-      var col = D.FCOL[1].main;
-      ctx.save();
-      ctx.strokeStyle = 'rgba(255,230,163,.75)';
-      ctx.lineWidth = 5; ctx.lineCap = 'round';
-      ctx.setLineDash([12, 9]); ctx.lineDashOffset = -R.t * 40;
-      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(G.drag.fx, G.drag.fy); ctx.stroke();
-      ctx.restore();
+      // golden rope through every source, in sweep order
+      if (G.sel.length > 1) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255,214,140,.5)';
+        ctx.lineWidth = 3.5; ctx.lineJoin = 'round';
+        ctx.setLineDash([7, 6]); ctx.lineDashOffset = -R.t * 30;
+        ctx.beginPath();
+        G.sel.forEach(function (s, i) { var q = R.nodePos(s); if (i === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y); });
+        ctx.stroke();
+        ctx.restore();
+      }
+      // how much each source will send
+      G.sel.forEach(function (s) {
+        if (s.owner !== 1) return;
+        var amt = ratio >= 0.999 ? Math.floor(s.units) : Math.max(1, Math.floor(s.units * ratio));
+        var q = R.nodePos(s);
+        drawPill(ctx, q.x, q.y - q.r * 1.3, '+' + amt, '#ffe6a3');
+      });
+      if (G.hover) {
+        G.sel.forEach(function (s) {
+          if (s !== G.hover && s.owner === 1) drawArrow(ctx, G, s, G.hover, '#ffe6a3', 0.95);
+        });
+        var hp = R.nodePos(G.hover);
+        var label = cnt >= 3 ? '일제 돌격 ' + cnt + '거점 · ' + tot + '명' : cnt === 2 ? '협공 ' + tot + '명' : '파견 ' + tot + '명';
+        drawPill(ctx, hp.x, hp.y - hp.r * 2.15, label, cnt >= 3 ? '#ffe1a0' : '#fff3d4', true);
+      } else {
+        // free finger line from the starting outpost
+        var a = R.nodePos(G.drag.node);
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255,230,163,.75)';
+        ctx.lineWidth = 5; ctx.lineCap = 'round';
+        ctx.setLineDash([12, 9]); ctx.lineDashOffset = -R.t * 40;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(G.drag.fx, G.drag.fy); ctx.stroke();
+        ctx.restore();
+      }
     }
     // armed bombard cursor
     if (G.armed) {

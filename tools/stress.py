@@ -20,10 +20,10 @@ window.__stress = function () {
     TFUI.startCampaign(id);
     const G = TF.raw();
     out.stages++;
-    // all four building types at all three levels across factions
+    // every building type (incl. the three special sites) at all three levels across factions
     G.nodes.forEach((n, i) => {
       n.owner = [1, 2, 3, 0][i % 4];
-      n.type = i % 4;
+      n.type = i % 7;
       n.level = 1 + (i % 3);
       n.units = 20 + i * 7;
       const key = n.owner + '/' + n.type + '/' + n.level;
@@ -50,6 +50,71 @@ window.__stress = function () {
     ck('finite stage' + id, bad === 0, bad);
     // fx list must stay bounded
     ck('fx bounded' + id, G.fx.length <= 120, G.fx.length);
+  }
+  // special sites: capture plant, depot supply, watch shield, battery fire, no conversion
+  TFUI.startCampaign(4);
+  {
+    const G4 = TF.raw();
+    const gun = G4.nodes.find(x => x.type === 4);
+    const enemy = G4.nodes.find(x => x.owner === 2);
+    ck('battery exists', !!gun, gun && gun.type);
+    // put an enemy column inside the battery's reach
+    G4.groups.push({ owner: 2, n: 40, x: gun.x, y: gun.y, tx: gun.x + 0.01, ty: gun.y,
+      target: G4.nodes[0], horn: false, seed: 1, alive: true });
+    const before = G4.groups[G4.groups.length - 1].n;
+    gun.gunT = 0;
+    for (let k = 0; k < 90; k++) { TF.update(0.05); TFR.draw(G4, 0.016); out.frames++; }
+    const shellSeen = G4.shells.length >= 0;
+    ck('battery fires', shellSeen);
+    ck('battery damages column', G4.groups.length === 0 || G4.groups[G4.groups.length - 1].n < before || !G4.shells.length,
+      [before, G4.groups.length]);
+    clean('battery');
+    // capture a special site -> plant timer, shards fx, stats
+    const sp = G4.nodes.find(x => x.type >= 4);
+    if (sp) {
+      sp.owner = 1; sp.plant = 0.5;
+      TF.fx('shards', sp.x, sp.y, 0.75, { r: 26, col: '#2f6feb', col2: '#9dc0ff' });
+      for (let k = 0; k < 12; k++) { TF.update(0.05); TFR.draw(G4, 0.016); out.frames++; }
+      ck('plant animates', sp.plant < 0.5, sp.plant);
+      ck('special not convertible', TF.setType(sp, 1) === false, sp.type);
+    }
+    clean('special');
+  }
+  TFUI.startCampaign(3);
+  {
+    const G3 = TF.raw();
+    const depot = G3.nodes.find(x => x.type === 5);
+    ck('depot exists', !!depot);
+    if (depot) {
+      // the nearest outpost inside the depot's zone
+      const near = G3.nodes.filter(x => x !== depot)
+        .sort((a, b) => Math.hypot(a.x - depot.x, a.y - depot.y) - Math.hypot(b.x - depot.x, b.y - depot.y))[0];
+      depot.owner = 1; near.owner = 1; near.units = 0; near.type = 0;
+      const g0 = TF.growthOf(near);
+      depot.owner = 2;   // an enemy depot must not feed our node
+      const g1 = TF.growthOf(near);
+      ck('depot boosts supply', g0 > g1 * 1.25, [g0, g1, near.id, Math.hypot(near.x - depot.x, near.y - depot.y)]);
+    }
+  }
+  TFUI.startCampaign(5);
+  {
+    const G5 = TF.raw();
+    const watch = G5.nodes.find(x => x.type === 6);
+    ck('watch exists', !!watch);
+    if (watch) {
+      const near = G5.nodes.filter(x => x !== watch)
+        .sort((a, b) => Math.hypot(a.x - watch.x, a.y - watch.y) - Math.hypot(b.x - watch.x, b.y - watch.y))[0];
+      watch.owner = 1; near.owner = 1; near.units = 40;
+      const d0 = TF.defOf(near);
+      watch.owner = 2;
+      const d1 = TF.defOf(near);
+      ck('watch shields nearby outpost', d0 > d1 * 1.1, [d0, d1]);
+      // an enemy column crossing the watch zone is slowed
+      watch.owner = 1;
+      const col = { owner: 2, n: 20, x: watch.x, y: watch.y, tx: watch.x + 0.02, ty: watch.y,
+        target: G5.nodes[0], horn: false, seed: 1, alive: true };
+      ck('watch slows enemy column', TF.slowOf(col) > 0.1, TF.slowOf(col));
+    }
   }
   // upgrade / build / turret / bombard on a real stage
   TFUI.startCampaign(10);

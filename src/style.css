@@ -49,6 +49,13 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   color:#fff4dd;text-shadow:0 3px 0 #7a4a1c,0 6px 18px rgba(0,0,0,.6);letter-spacing:.01em}
 .logo-e{font-size:12.5px;letter-spacing:.38em;color:#e5c583;margin-top:6px}
 .stars-line{display:flex;align-items:center;justify-content:center;gap:6px;color:#ffe7b0;font-size:13.5px;margin-bottom:12px}
+.badge-row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:-6px 0 12px}
+.badge-row.hidden{display:none}
+.bdg{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;
+  color:#ffe9c0;background:rgba(60,38,18,.55);border:1px solid rgba(255,214,140,.3)}
+.bdg.hot{color:#ffd9b0;border-color:rgba(255,158,90,.55);background:rgba(150,58,24,.4)}
+.bdg.med{color:var(--c,#ffe9c0);border-color:var(--c,#ffe9c0);background:rgba(30,20,8,.5)}
+.bdg.med::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--c,#ffd465);box-shadow:0 0 6px var(--c,#ffd465)}
 .star-ico,.star-mini{display:inline-block;width:16px;height:16px;background:url("assets/icon_star.webp") center/contain no-repeat}
 .star-mini{width:13px;height:13px;filter:brightness(.4)}
 .menu{display:flex;flex-direction:column;gap:8px}
@@ -146,6 +153,18 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .mod{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:11px;background:rgba(255,236,206,.08);border:1px solid rgba(255,236,206,.16)}
 .mod b{font-size:13.5px;color:#ffe4b4}
 .mod span{font-size:11.5px;color:#c3b192}
+.daily-sp{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:11px;margin-bottom:10px;
+  background:linear-gradient(90deg,rgba(255,176,90,.18),rgba(255,214,140,.06));border:1px solid rgba(255,190,120,.34)}
+.daily-sp .sp-ico{width:36px;height:36px;flex:0 0 36px;background:center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.daily-sp>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.daily-sp b{font-size:12.5px;color:#ffe0a8}
+.daily-sp span{font-size:11px;color:#c9b696;line-height:1.35}
+.medals{display:flex;gap:6px;margin-bottom:10px}
+.medal{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 4px;border-radius:10px;font-size:11.5px;font-weight:800;
+  color:#8b7c66;background:rgba(255,236,206,.05);border:1px dashed rgba(255,236,206,.2)}
+.medal i{width:10px;height:10px;border-radius:50%;background:#6b6152;opacity:.6}
+.medal.on{color:#2a1d0d;background:linear-gradient(180deg,var(--c),rgba(0,0,0,.06));border:1px solid var(--c);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.medal.on i{background:#fff8e6;opacity:1;box-shadow:0 0 6px #fff3d0}
 
 /* ---------- commanders ---------- */
 .cmdr-list{display:flex;flex-direction:column;gap:10px}
@@ -200,6 +219,12 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .ach-toast{font-size:12px;color:#8a5a12;background:rgba(226,166,52,.2);padding:7px 10px;border-radius:9px;text-align:center}
 .res-round{text-align:center;font-size:12.5px;color:#6a563d;margin:-6px 0 10px}
 .res-round b{font-family:"BHS",system-ui;font-weight:400;font-size:20px;color:#8a5a12;margin:0 3px}
+.res-badges{display:flex;flex-direction:column;align-items:center;gap:5px;margin:-2px 0 10px}
+.res-badges.hidden{display:none}
+.rb{padding:4px 11px;border-radius:999px;font-size:11.5px;font-weight:700;color:#5d472a;
+  background:rgba(140,98,40,.12);border:1px solid rgba(120,86,40,.3)}
+.rb.gold{color:#5c3a06;background:linear-gradient(180deg,#ffe6a3,#efc264);border-color:#b9862c;box-shadow:0 2px 8px rgba(160,110,20,.35)}
+.rb.dim{color:#7b6a52;font-weight:600;background:transparent}
 
 /* ---------- HUD ---------- */
 .hud{position:absolute;inset:0;z-index:10;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;

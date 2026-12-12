@@ -146,6 +146,17 @@
       tone({ f: 90, f2: 40, dur: 0.32, vol: 0.34, type: 'sine' });
       noise({ freq: 900, dur: 0.26, vol: 0.26 });
     },
+    gun: function () {
+      tone({ f: 74, f2: 34, dur: 0.34, vol: 0.2, type: 'sine' });
+      noise({ freq: 620, dur: 0.28, vol: 0.13 });
+    },
+    assault: function () {
+      [0, 0.09, 0.18].forEach(function (d, i) {
+        tone({ f: 128 - i * 10, f2: 58, dur: 0.17, vol: 0.19 - i * 0.03, type: 'sine', delay: d });
+        noise({ freq: 420, dur: 0.1, vol: 0.09, delay: d });
+      });
+      tone({ f: 392, f2: 587, dur: 0.38, vol: 0.09, type: 'sawtooth', filter: 1600, delay: 0.22 });
+    },
     capture: function () {
       [0, 4, 7, 12].forEach(function (s, i) {
         tone({ f: freq(60 + s), dur: 0.22, vol: 0.13, type: 'triangle', delay: i * 0.055 });

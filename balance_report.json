@@ -5,7 +5,7 @@
     "id": 1,
     "wins": 3,
     "n": 3,
-    "avg_t": 24.6,
+    "avg_t": 40.9,
     "stars": [
      3,
      3,
@@ -15,34 +15,34 @@
      {
       "id": 1,
       "win": true,
-      "t": 24.7,
+      "t": 40.9,
       "stars": 3,
       "captured": 4,
       "lost": 0,
       "myNodes": 5,
-      "kills": 56,
+      "kills": 62,
       "enemies": []
      },
      {
       "id": 1,
       "win": true,
-      "t": 24.7,
+      "t": 40.9,
       "stars": 3,
       "captured": 4,
       "lost": 0,
       "myNodes": 5,
-      "kills": 56,
+      "kills": 62,
       "enemies": []
      },
      {
       "id": 1,
       "win": true,
-      "t": 24.4,
+      "t": 40.9,
       "stars": 3,
       "captured": 4,
       "lost": 0,
       "myNodes": 5,
-      "kills": 56,
+      "kills": 62,
       "enemies": []
      }
     ]
@@ -51,7 +51,7 @@
     "id": 2,
     "wins": 3,
     "n": 3,
-    "avg_t": 20.5,
+    "avg_t": 31.4,
     "stars": [
      3,
      3,
@@ -61,34 +61,34 @@
      {
       "id": 2,
       "win": true,
-      "t": 20.4,
+      "t": 31.1,
       "stars": 3,
       "captured": 5,
       "lost": 0,
       "myNodes": 7,
-      "kills": 68,
+      "kills": 72,
       "enemies": []
      },
      {
       "id": 2,
       "win": true,
-      "t": 20.6,
+      "t": 31.3,
       "stars": 3,
       "captured": 5,
       "lost": 0,
       "myNodes": 7,
-      "kills": 68,
+      "kills": 72,
       "enemies": []
      },
      {
       "id": 2,
       "win": true,
-      "t": 20.6,
+      "t": 31.7,
       "stars": 3,
       "captured": 5,
       "lost": 0,
       "myNodes": 7,
-      "kills": 68,
+      "kills": 72,
       "enemies": []
      }
     ]
@@ -97,115 +97,99 @@
     "id": 3,
     "wins": 3,
     "n": 3,
-    "avg_t": 41.5,
+    "avg_t": 40.5,
     "stars": [
      2,
      3,
-     3
+     2
     ],
     "runs": [
      {
       "id": 3,
       "win": true,
-      "t": 41.9,
+      "t": 51.9,
       "stars": 2,
       "captured": 6,
       "lost": 1,
       "myNodes": 6,
-      "kills": 106,
+      "kills": 105,
       "enemies": []
      },
      {
       "id": 3,
       "win": true,
-      "t": 41.1,
+      "t": 35.4,
       "stars": 3,
       "captured": 5,
       "lost": 0,
       "myNodes": 6,
-      "kills": 107,
+      "kills": 39,
       "enemies": []
      },
      {
       "id": 3,
       "win": true,
-      "t": 41.6,
-      "stars": 3,
-      "captured": 5,
-      "lost": 0,
+      "t": 34.3,
+      "stars": 2,
+      "captured": 6,
+      "lost": 1,
       "myNodes": 6,
-      "kills": 107,
+      "kills": 44,
       "enemies": []
      }
     ]
    },
    {
     "id": 4,
-    "wins": 0,
+    "wins": 2,
     "n": 3,
-    "avg_t": 53.4,
+    "avg_t": 76.7,
     "stars": [
      0,
-     0,
-     0
+     3,
+     3
     ],
     "runs": [
      {
       "id": 4,
       "win": false,
-      "t": 43.8,
+      "t": 114.2,
       "stars": 0,
-      "captured": 6,
-      "lost": 8,
+      "captured": 15,
+      "lost": 17,
       "myNodes": 0,
-      "kills": 73,
+      "kills": 94,
       "enemies": [
+       "2:3",
+       "2:11",
+       "2:13",
        "2:1",
-       "2:14",
-       "2:13",
-       "2:6",
-       "2:4",
-       "2:13",
-       "2:16"
+       "2:10",
+       "2:11",
+       "2:11"
       ]
      },
      {
       "id": 4,
-      "win": false,
-      "t": 65.1,
-      "stars": 0,
-      "captured": 8,
-      "lost": 10,
-      "myNodes": 0,
-      "kills": 116,
-      "enemies": [
-       "2:7",
-       "2:14",
-       "2:14",
-       "2:3",
-       "2:3",
-       "2:17",
-       "2:15"
-      ]
-     },
-     {
-      "id": 4,
-      "win": false,
-      "t": 51.3,
-      "stars": 0,
+      "win": true,
+      "t": 53,
+      "stars": 3,
       "captured": 7,
-      "lost": 9,
-      "myNodes": 0,
-      "kills": 55,
-      "enemies": [
-       "2:1",
-       "2:12",
-       "2:14",
-       "2:5",
-       "2:3",
-       "2:12",
-       "2:14"
-      ]
+      "lost": 2,
+      "myNodes": 7,
+      "kills": 102,
+      "enemies": []
+     },
+     {
+      "id": 4,
+      "win": true,
+      "t": 62.8,
+      "stars": 3,
+      "captured": 8,
+      "lost": 3,
+      "myNodes": 7,
+      "kills": 110,
+      "enemies": []
      }
     ]
    },
@@ -213,44 +197,44 @@
     "id": 5,
     "wins": 3,
     "n": 3,
-    "avg_t": 36.9,
+    "avg_t": 51.4,
     "stars": [
      2,
      2,
-     2
+     3
     ],
     "runs": [
      {
       "id": 5,
       "win": true,
-      "t": 23.5,
+      "t": 83.9,
       "stars": 2,
-      "captured": 6,
+      "captured": 12,
+      "lost": 6,
+      "myNodes": 7,
+      "kills": 178,
+      "enemies": []
+     },
+     {
+      "id": 5,
+      "win": true,
+      "t": 44.9,
+      "stars": 2,
+      "captured": 7,
       "lost": 1,
-      "myNodes": 6,
-      "kills": 59,
+      "myNodes": 7,
+      "kills": 95,
       "enemies": []
      },
      {
       "id": 5,
       "win": true,
-      "t": 49.9,
-      "stars": 2,
-      "captured": 9,
-      "lost": 3,
-      "myNodes": 7,
-      "kills": 100,
-      "enemies": []
-     },
-     {
-      "id": 5,
-      "win": true,
-      "t": 37.3,
-      "stars": 2,
-      "captured": 8,
-      "lost": 2,
-      "myNodes": 7,
-      "kills": 94,
+      "t": 25.4,
+      "stars": 3,
+      "captured": 4,
+      "lost": 0,
+      "myNodes": 5,
+      "kills": 26,
       "enemies": []
      }
     ]
@@ -259,7 +243,7 @@
     "id": 6,
     "wins": 2,
     "n": 3,
-    "avg_t": 26.7,
+    "avg_t": 57.1,
     "stars": [
      3,
      3,
@@ -269,42 +253,40 @@
      {
       "id": 6,
       "win": true,
-      "t": 36.4,
+      "t": 53.4,
       "stars": 3,
-      "captured": 9,
-      "lost": 3,
+      "captured": 10,
+      "lost": 4,
       "myNodes": 8,
-      "kills": 120,
+      "kills": 112,
       "enemies": []
      },
      {
       "id": 6,
       "win": true,
-      "t": 27,
+      "t": 49.1,
       "stars": 3,
-      "captured": 7,
-      "lost": 1,
+      "captured": 6,
+      "lost": 0,
       "myNodes": 8,
-      "kills": 119,
+      "kills": 103,
       "enemies": []
      },
      {
       "id": 6,
       "win": false,
-      "t": 16.6,
+      "t": 68.7,
       "stars": 0,
-      "captured": 4,
-      "lost": 6,
+      "captured": 6,
+      "lost": 8,
       "myNodes": 0,
-      "kills": 67,
+      "kills": 64,
       "enemies": [
-       "2:15",
-       "2:1",
-       "2:3",
-       "2:15",
-       "2:12",
+       "2:14",
+       "2:5",
        "2:13",
-       "2:17"
+       "2:14",
+       "2:13"
       ]
      }
     ]
@@ -313,44 +295,44 @@
     "id": 7,
     "wins": 3,
     "n": 3,
-    "avg_t": 45.6,
+    "avg_t": 63.1,
     "stars": [
-     3,
-     3,
-     3
+     2,
+     2,
+     2
     ],
     "runs": [
      {
       "id": 7,
       "win": true,
-      "t": 45.3,
-      "stars": 3,
-      "captured": 7,
-      "lost": 0,
+      "t": 64.6,
+      "stars": 2,
+      "captured": 10,
+      "lost": 3,
       "myNodes": 8,
-      "kills": 128,
+      "kills": 141,
       "enemies": []
      },
      {
       "id": 7,
       "win": true,
-      "t": 45.9,
-      "stars": 3,
-      "captured": 7,
-      "lost": 0,
+      "t": 63,
+      "stars": 2,
+      "captured": 8,
+      "lost": 1,
       "myNodes": 8,
-      "kills": 128,
+      "kills": 134,
       "enemies": []
      },
      {
       "id": 7,
       "win": true,
-      "t": 45.6,
-      "stars": 3,
-      "captured": 7,
-      "lost": 0,
+      "t": 61.7,
+      "stars": 2,
+      "captured": 8,
+      "lost": 1,
       "myNodes": 8,
-      "kills": 128,
+      "kills": 138,
       "enemies": []
      }
     ]
@@ -359,7 +341,7 @@
     "id": 8,
     "wins": 3,
     "n": 3,
-    "avg_t": 31.0,
+    "avg_t": 42.4,
     "stars": [
      3,
      3,
@@ -369,90 +351,111 @@
      {
       "id": 8,
       "win": true,
-      "t": 30.4,
+      "t": 37.1,
       "stars": 3,
-      "captured": 7,
-      "lost": 0,
+      "captured": 8,
+      "lost": 1,
       "myNodes": 9,
-      "kills": 142,
+      "kills": 124,
       "enemies": []
      },
      {
       "id": 8,
       "win": true,
-      "t": 31,
+      "t": 45.8,
       "stars": 3,
-      "captured": 7,
-      "lost": 0,
+      "captured": 9,
+      "lost": 2,
       "myNodes": 9,
-      "kills": 142,
+      "kills": 164,
       "enemies": []
      },
      {
       "id": 8,
       "win": true,
-      "t": 31.6,
+      "t": 44.2,
       "stars": 3,
-      "captured": 7,
-      "lost": 0,
+      "captured": 8,
+      "lost": 1,
       "myNodes": 9,
-      "kills": 142,
+      "kills": 152,
       "enemies": []
      }
     ]
    },
    {
     "id": 9,
-    "wins": 2,
+    "wins": 0,
     "n": 3,
-    "avg_t": 34.2,
+    "avg_t": 59.2,
     "stars": [
-     2,
      0,
-     3
+     0,
+     0
     ],
     "runs": [
      {
       "id": 9,
-      "win": true,
-      "t": 43.2,
-      "stars": 2,
-      "captured": 8,
-      "lost": 1,
-      "myNodes": 9,
-      "kills": 154,
-      "enemies": []
-     },
-     {
-      "id": 9,
       "win": false,
-      "t": 35,
+      "t": 58.5,
       "stars": 0,
       "captured": 4,
       "lost": 6,
       "myNodes": 0,
-      "kills": 55,
+      "kills": 110,
       "enemies": [
-       "2:16",
-       "2:6",
        "2:15",
-       "2:1",
-       "2:15",
-       "2:1",
+       "2:9",
+       "2:2",
+       "2:4",
+       "2:14",
        "2:13",
-       "2:17"
+       "2:15",
+       "2:18",
+       "2:16"
       ]
      },
      {
       "id": 9,
-      "win": true,
-      "t": 24.4,
-      "stars": 3,
-      "captured": 7,
-      "lost": 0,
-      "myNodes": 9,
-      "kills": 97,
-      "enemies": []
+      "win": false,
+      "t": 58,
+      "stars": 0,
+      "captured": 4,
+      "lost": 6,
+      "myNodes": 0,
+      "kills": 77,
+      "enemies": [
+       "2:20",
+       "2:5",
+       "2:2",
+       "2:5",
+       "2:4",
+       "2:15",
+       "2:13",
+       "2:16",
+       "2:15"
+      ]
+     },
+     {
+      "id": 9,
+      "win": false,
+      "t": 61,
+      "stars": 0,
+      "captured": 4,
+      "lost": 6,
+      "myNodes": 0,
+      "kills": 91,
+      "enemies": [
+       "2:19",
+       "2:5",
+       "2:9",
+       "2:2",
+       "2:17",
+       "2:15",
+       "2:17",
+       "2:19",
+       "2:20"
+      ]
      }
     ]
    },
@@ -460,7 +463,7 @@
     "id": 10,
     "wins": 3,
     "n": 3,
-    "avg_t": 16.3,
+    "avg_t": 20.7,
     "stars": [
      3,
      3,
@@ -470,34 +473,34 @@
      {
       "id": 10,
       "win": true,
-      "t": 8.3,
+      "t": 28.2,
+      "stars": 3,
+      "captured": 8,
+      "lost": 2,
+      "myNodes": 8,
+      "kills": 133,
+      "enemies": []
+     },
+     {
+      "id": 10,
+      "win": true,
+      "t": 27.9,
+      "stars": 3,
+      "captured": 8,
+      "lost": 3,
+      "myNodes": 7,
+      "kills": 128,
+      "enemies": []
+     },
+     {
+      "id": 10,
+      "win": true,
+      "t": 6,
       "stars": 3,
       "captured": 5,
-      "lost": 0,
-      "myNodes": 7,
-      "kills": 90,
-      "enemies": []
-     },
-     {
-      "id": 10,
-      "win": true,
-      "t": 20.4,
-      "stars": 3,
-      "captured": 6,
-      "lost": 0,
-      "myNodes": 8,
-      "kills": 144,
-      "enemies": []
-     },
-     {
-      "id": 10,
-      "win": true,
-      "t": 20.1,
-      "stars": 3,
-      "captured": 6,
-      "lost": 0,
-      "myNodes": 8,
-      "kills": 144,
+      "lost": 1,
+      "myNodes": 6,
+      "kills": 79,
       "enemies": []
      }
     ]
@@ -506,7 +509,7 @@
     "id": 11,
     "wins": 0,
     "n": 3,
-    "avg_t": 20.3,
+    "avg_t": 29.1,
     "stars": [
      0,
      0,
@@ -516,145 +519,121 @@
      {
       "id": 11,
       "win": false,
-      "t": 16.3,
-      "stars": 0,
-      "captured": 4,
-      "lost": 7,
-      "myNodes": 0,
-      "kills": 71,
-      "enemies": [
-       "3:6",
-       "2:5",
-       "3:2",
-       "3:14",
-       "2:15",
-       "3:10",
-       "2:15",
-       "2:15",
-       "3:14",
-       "3:12"
-      ]
-     },
-     {
-      "id": 11,
-      "win": false,
-      "t": 27.5,
+      "t": 34.3,
       "stars": 0,
       "captured": 5,
       "lost": 8,
       "myNodes": 0,
-      "kills": 86,
+      "kills": 54,
       "enemies": [
-       "2:14",
-       "2:1",
-       "3:14",
-       "2:13",
+       "3:16",
+       "3:5",
        "2:15",
-       "3:12",
-       "2:13",
-       "2:15",
-       "3:13",
-       "3:14"
-      ]
-     },
-     {
-      "id": 11,
-      "win": false,
-      "t": 17.2,
-      "stars": 0,
-      "captured": 5,
-      "lost": 8,
-      "myNodes": 0,
-      "kills": 97,
-      "enemies": [
-       "3:11",
-       "2:3",
-       "3:1",
-       "3:13",
-       "2:14",
-       "3:15",
-       "2:7",
+       "3:19",
+       "2:4",
+       "3:18",
        "2:16",
-       "3:13",
-       "3:13"
+       "3:15",
+       "3:15"
+      ]
+     },
+     {
+      "id": 11,
+      "win": false,
+      "t": 20.8,
+      "stars": 0,
+      "captured": 5,
+      "lost": 8,
+      "myNodes": 0,
+      "kills": 73,
+      "enemies": [
+       "2:11",
+       "2:2",
+       "2:12",
+       "2:14",
+       "2:14",
+       "2:11",
+       "2:14",
+       "2:14",
+       "2:15",
+       "3:20"
+      ]
+     },
+     {
+      "id": 11,
+      "win": false,
+      "t": 32.1,
+      "stars": 0,
+      "captured": 6,
+      "lost": 9,
+      "myNodes": 0,
+      "kills": 70,
+      "enemies": [
+       "2:5",
+       "3:3",
+       "2:3",
+       "2:15",
+       "2:13",
+       "2:15",
+       "2:12",
+       "3:46"
       ]
      }
     ]
    },
    {
     "id": 12,
-    "wins": 0,
+    "wins": 2,
     "n": 3,
-    "avg_t": 25.2,
+    "avg_t": 59.2,
     "stars": [
      0,
-     0,
-     0
+     3,
+     3
     ],
     "runs": [
      {
       "id": 12,
       "win": false,
-      "t": 27.3,
+      "t": 50.9,
       "stars": 0,
-      "captured": 4,
-      "lost": 7,
+      "captured": 9,
+      "lost": 12,
       "myNodes": 0,
-      "kills": 177,
+      "kills": 170,
       "enemies": [
-       "3:14",
+       "3:5",
        "2:3",
-       "3:17",
-       "3:16",
-       "3:4",
-       "2:14",
-       "2:16",
-       "3:13",
-       "3:16"
-      ]
-     },
-     {
-      "id": 12,
-      "win": false,
-      "t": 32.8,
-      "stars": 0,
-      "captured": 7,
-      "lost": 10,
-      "myNodes": 0,
-      "kills": 219,
-      "enemies": [
-       "3:10",
-       "2:8",
-       "3:11",
-       "2:5",
-       "2:12",
-       "3:3",
-       "2:12",
-       "2:17",
-       "3:7",
-       "3:23"
-      ]
-     },
-     {
-      "id": 12,
-      "win": false,
-      "t": 15.4,
-      "stars": 0,
-      "captured": 3,
-      "lost": 6,
-      "myNodes": 0,
-      "kills": 111,
-      "enemies": [
-       "3:15",
-       "3:1",
-       "3:9",
-       "3:18",
        "3:14",
-       "3:7",
-       "2:21",
-       "3:12",
-       "3:13"
+       "2:7",
+       "2:14",
+       "2:8",
+       "2:13",
+       "2:12",
+       "3:17"
       ]
+     },
+     {
+      "id": 12,
+      "win": true,
+      "t": 42.1,
+      "stars": 3,
+      "captured": 12,
+      "lost": 4,
+      "myNodes": 11,
+      "kills": 252,
+      "enemies": []
+     },
+     {
+      "id": 12,
+      "win": true,
+      "t": 84.5,
+      "stars": 3,
+      "captured": 20,
+      "lost": 12,
+      "myNodes": 11,
+      "kills": 444,
+      "enemies": []
      }
     ]
    }
@@ -664,7 +643,7 @@
     "id": 1,
     "wins": 3,
     "n": 3,
-    "avg_t": 15.8,
+    "avg_t": 24.8,
     "stars": [
      3,
      3,
@@ -674,34 +653,34 @@
      {
       "id": 1,
       "win": true,
-      "t": 15.9,
+      "t": 24.8,
       "stars": 3,
       "captured": 4,
       "lost": 0,
       "myNodes": 5,
-      "kills": 50,
+      "kills": 54,
       "enemies": []
      },
      {
       "id": 1,
       "win": true,
-      "t": 15.6,
+      "t": 24.8,
       "stars": 3,
       "captured": 4,
       "lost": 0,
       "myNodes": 5,
-      "kills": 50,
+      "kills": 54,
       "enemies": []
      },
      {
       "id": 1,
       "win": true,
-      "t": 15.9,
+      "t": 24.8,
       "stars": 3,
       "captured": 4,
       "lost": 0,
       "myNodes": 5,
-      "kills": 50,
+      "kills": 54,
       "enemies": []
      }
     ]
@@ -710,7 +689,7 @@
     "id": 2,
     "wins": 3,
     "n": 3,
-    "avg_t": 13.8,
+    "avg_t": 19.4,
     "stars": [
      3,
      3,
@@ -720,7 +699,7 @@
      {
       "id": 2,
       "win": true,
-      "t": 13.8,
+      "t": 19.4,
       "stars": 3,
       "captured": 5,
       "lost": 0,
@@ -731,18 +710,18 @@
      {
       "id": 2,
       "win": true,
-      "t": 14,
+      "t": 19.4,
       "stars": 3,
       "captured": 5,
       "lost": 0,
       "myNodes": 7,
-      "kills": 67,
+      "kills": 66,
       "enemies": []
      },
      {
       "id": 2,
       "win": true,
-      "t": 13.7,
+      "t": 19.4,
       "stars": 3,
       "captured": 5,
       "lost": 0,
@@ -756,44 +735,44 @@
     "id": 3,
     "wins": 3,
     "n": 3,
-    "avg_t": 28.6,
+    "avg_t": 34.6,
     "stars": [
-     3,
-     3,
-     3
+     2,
+     2,
+     2
     ],
     "runs": [
      {
       "id": 3,
       "win": true,
-      "t": 28.3,
-      "stars": 3,
-      "captured": 5,
-      "lost": 0,
+      "t": 32,
+      "stars": 2,
+      "captured": 6,
+      "lost": 1,
       "myNodes": 6,
-      "kills": 98,
+      "kills": 53,
       "enemies": []
      },
      {
       "id": 3,
       "win": true,
-      "t": 28.6,
-      "stars": 3,
-      "captured": 5,
-      "lost": 0,
+      "t": 35.8,
+      "stars": 2,
+      "captured": 6,
+      "lost": 1,
       "myNodes": 6,
-      "kills": 98,
+      "kills": 110,
       "enemies": []
      },
      {
       "id": 3,
       "win": true,
-      "t": 28.8,
-      "stars": 3,
-      "captured": 5,
-      "lost": 0,
+      "t": 35.9,
+      "stars": 2,
+      "captured": 7,
+      "lost": 2,
       "myNodes": 6,
-      "kills": 98,
+      "kills": 57,
       "enemies": []
      }
     ]
@@ -802,7 +781,7 @@
     "id": 4,
     "wins": 3,
     "n": 3,
-    "avg_t": 16.0,
+    "avg_t": 30.7,
     "stars": [
      3,
      3,
@@ -812,34 +791,34 @@
      {
       "id": 4,
       "win": true,
-      "t": 16.1,
+      "t": 29,
       "stars": 3,
       "captured": 6,
       "lost": 1,
       "myNodes": 7,
-      "kills": 78,
+      "kills": 72,
       "enemies": []
      },
      {
       "id": 4,
       "win": true,
-      "t": 16.8,
+      "t": 37.9,
       "stars": 3,
-      "captured": 6,
-      "lost": 1,
+      "captured": 7,
+      "lost": 2,
       "myNodes": 7,
-      "kills": 79,
+      "kills": 80,
       "enemies": []
      },
      {
       "id": 4,
       "win": true,
-      "t": 15,
+      "t": 25.2,
       "stars": 3,
-      "captured": 6,
-      "lost": 1,
+      "captured": 5,
+      "lost": 0,
       "myNodes": 7,
-      "kills": 75,
+      "kills": 77,
       "enemies": []
      }
     ]
@@ -848,44 +827,44 @@
     "id": 5,
     "wins": 3,
     "n": 3,
-    "avg_t": 29.3,
+    "avg_t": 34.6,
     "stars": [
      3,
-     2,
+     3,
      3
     ],
     "runs": [
      {
       "id": 5,
       "win": true,
-      "t": 29.4,
+      "t": 32.6,
       "stars": 3,
       "captured": 6,
       "lost": 0,
       "myNodes": 7,
-      "kills": 105,
+      "kills": 84,
       "enemies": []
      },
      {
       "id": 5,
       "win": true,
-      "t": 34.9,
-      "stars": 2,
-      "captured": 9,
-      "lost": 3,
+      "t": 38.6,
+      "stars": 3,
+      "captured": 6,
+      "lost": 0,
       "myNodes": 7,
-      "kills": 99,
+      "kills": 108,
       "enemies": []
      },
      {
       "id": 5,
       "win": true,
-      "t": 23.5,
+      "t": 32.5,
       "stars": 3,
       "captured": 6,
       "lost": 0,
       "myNodes": 7,
-      "kills": 71,
+      "kills": 74,
       "enemies": []
      }
     ]
@@ -894,7 +873,7 @@
     "id": 6,
     "wins": 3,
     "n": 3,
-    "avg_t": 19.1,
+    "avg_t": 26.8,
     "stars": [
      3,
      3,
@@ -904,34 +883,34 @@
      {
       "id": 6,
       "win": true,
-      "t": 20.1,
+      "t": 19.5,
       "stars": 3,
-      "captured": 7,
-      "lost": 1,
-      "myNodes": 8,
-      "kills": 113,
+      "captured": 5,
+      "lost": 0,
+      "myNodes": 7,
+      "kills": 89,
       "enemies": []
      },
      {
       "id": 6,
       "win": true,
-      "t": 16.8,
+      "t": 22.4,
       "stars": 3,
       "captured": 6,
       "lost": 0,
       "myNodes": 8,
-      "kills": 108,
+      "kills": 103,
       "enemies": []
      },
      {
       "id": 6,
       "win": true,
-      "t": 20.5,
+      "t": 38.4,
       "stars": 3,
       "captured": 7,
       "lost": 1,
       "myNodes": 8,
-      "kills": 115,
+      "kills": 133,
       "enemies": []
      }
     ]
@@ -940,7 +919,7 @@
     "id": 7,
     "wins": 3,
     "n": 3,
-    "avg_t": 34.5,
+    "avg_t": 43.3,
     "stars": [
      3,
      3,
@@ -950,34 +929,34 @@
      {
       "id": 7,
       "win": true,
-      "t": 34.5,
+      "t": 42.3,
       "stars": 3,
       "captured": 7,
       "lost": 0,
       "myNodes": 8,
-      "kills": 125,
+      "kills": 134,
       "enemies": []
      },
      {
       "id": 7,
       "win": true,
-      "t": 34.5,
+      "t": 45.1,
       "stars": 3,
       "captured": 7,
       "lost": 0,
       "myNodes": 8,
-      "kills": 125,
+      "kills": 131,
       "enemies": []
      },
      {
       "id": 7,
       "win": true,
-      "t": 34.5,
+      "t": 42.4,
       "stars": 3,
       "captured": 7,
       "lost": 0,
       "myNodes": 8,
-      "kills": 125,
+      "kills": 129,
       "enemies": []
      }
     ]
@@ -986,7 +965,7 @@
     "id": 8,
     "wins": 3,
     "n": 3,
-    "avg_t": 23.8,
+    "avg_t": 29.2,
     "stars": [
      3,
      3,
@@ -996,7 +975,7 @@
      {
       "id": 8,
       "win": true,
-      "t": 23,
+      "t": 28.9,
       "stars": 3,
       "captured": 7,
       "lost": 0,
@@ -1007,78 +986,84 @@
      {
       "id": 8,
       "win": true,
-      "t": 24,
+      "t": 29,
       "stars": 3,
       "captured": 7,
       "lost": 0,
       "myNodes": 9,
-      "kills": 143,
+      "kills": 156,
       "enemies": []
      },
      {
       "id": 8,
       "win": true,
-      "t": 24.3,
+      "t": 29.6,
       "stars": 3,
       "captured": 7,
       "lost": 0,
       "myNodes": 9,
-      "kills": 142,
+      "kills": 122,
       "enemies": []
      }
     ]
    },
    {
     "id": 9,
-    "wins": 2,
+    "wins": 1,
     "n": 3,
-    "avg_t": 26.7,
+    "avg_t": 59.2,
     "stars": [
+     0,
      2,
-     3,
      0
     ],
     "runs": [
      {
       "id": 9,
-      "win": true,
-      "t": 17.2,
-      "stars": 2,
-      "captured": 7,
-      "lost": 1,
-      "myNodes": 8,
-      "kills": 99,
-      "enemies": []
+      "win": false,
+      "t": 64.7,
+      "stars": 0,
+      "captured": 6,
+      "lost": 8,
+      "myNodes": 0,
+      "kills": 127,
+      "enemies": [
+       "2:1",
+       "2:4",
+       "2:3",
+       "2:12",
+       "2:14",
+       "2:15",
+       "2:15"
+      ]
      },
      {
       "id": 9,
       "win": true,
-      "t": 15.6,
-      "stars": 3,
-      "captured": 7,
-      "lost": 0,
+      "t": 36.4,
+      "stars": 2,
+      "captured": 8,
+      "lost": 1,
       "myNodes": 9,
-      "kills": 87,
+      "kills": 127,
       "enemies": []
      },
      {
       "id": 9,
       "win": false,
-      "t": 47.4,
+      "t": 76.6,
       "stars": 0,
-      "captured": 6,
-      "lost": 8,
+      "captured": 9,
+      "lost": 11,
       "myNodes": 0,
-      "kills": 169,
+      "kills": 135,
       "enemies": [
-       "2:13",
+       "2:19",
+       "2:5",
        "2:1",
-       "2:1",
-       "2:2",
        "2:13",
+       "2:6",
        "2:16",
-       "2:13",
-       "2:14",
        "2:16"
       ]
      }
@@ -1088,7 +1073,7 @@
     "id": 10,
     "wins": 3,
     "n": 3,
-    "avg_t": 13.9,
+    "avg_t": 17.5,
     "stars": [
      3,
      3,
@@ -1098,29 +1083,29 @@
      {
       "id": 10,
       "win": true,
-      "t": 16.9,
+      "t": 16.6,
       "stars": 3,
-      "captured": 9,
-      "lost": 3,
+      "captured": 8,
+      "lost": 2,
       "myNodes": 8,
-      "kills": 142,
+      "kills": 94,
       "enemies": []
      },
      {
       "id": 10,
       "win": true,
-      "t": 13.5,
+      "t": 15.9,
       "stars": 3,
       "captured": 7,
       "lost": 1,
       "myNodes": 8,
-      "kills": 105,
+      "kills": 89,
       "enemies": []
      },
      {
       "id": 10,
       "win": true,
-      "t": 11.4,
+      "t": 20,
       "stars": 3,
       "captured": 6,
       "lost": 0,
@@ -1132,148 +1117,141 @@
    },
    {
     "id": 11,
-    "wins": 1,
+    "wins": 0,
     "n": 3,
-    "avg_t": 53.5,
+    "avg_t": 62.1,
     "stars": [
-     3,
+     0,
      0,
      0
     ],
     "runs": [
      {
       "id": 11,
-      "win": true,
-      "t": 24,
-      "stars": 3,
-      "captured": 11,
-      "lost": 4,
-      "myNodes": 10,
-      "kills": 192,
-      "enemies": []
-     },
-     {
-      "id": 11,
       "win": false,
-      "t": 61,
+      "t": 46.5,
       "stars": 0,
-      "captured": 8,
-      "lost": 11,
+      "captured": 5,
+      "lost": 8,
       "myNodes": 0,
-      "kills": 104,
+      "kills": 39,
       "enemies": [
-       "3:16",
-       "3:1",
-       "3:16",
+       "3:3",
        "3:15",
-       "3:13",
-       "3:13",
-       "3:17",
-       "2:40",
-       "3:16",
-       "3:16"
+       "3:1",
+       "3:14",
+       "3:11",
+       "2:44",
+       "3:15",
+       "3:14"
       ]
      },
      {
       "id": 11,
       "win": false,
-      "t": 75.5,
+      "t": 44.5,
       "stars": 0,
-      "captured": 10,
-      "lost": 13,
+      "captured": 4,
+      "lost": 7,
       "myNodes": 0,
-      "kills": 119,
+      "kills": 48,
       "enemies": [
-       "3:2",
-       "2:7",
-       "3:13",
+       "3:18",
+       "3:16",
+       "3:4",
+       "3:14",
        "3:14",
        "3:15",
+       "2:43",
        "3:13",
-       "3:5",
-       "2:7",
+       "3:18"
+      ]
+     },
+     {
+      "id": 11,
+      "win": false,
+      "t": 95.4,
+      "stars": 0,
+      "captured": 16,
+      "lost": 19,
+      "myNodes": 0,
+      "kills": 175,
+      "enemies": [
+       "3:17",
        "3:15",
-       "3:13"
+       "3:3",
+       "3:23",
+       "3:16",
+       "3:20",
+       "3:14",
+       "3:14",
+       "3:14",
+       "3:20"
       ]
      }
     ]
    },
    {
     "id": 12,
-    "wins": 0,
+    "wins": 1,
     "n": 3,
-    "avg_t": 19.5,
+    "avg_t": 42.3,
     "stars": [
      0,
-     0,
+     3,
      0
     ],
     "runs": [
      {
       "id": 12,
       "win": false,
-      "t": 16.7,
+      "t": 40.9,
       "stars": 0,
-      "captured": 5,
-      "lost": 8,
+      "captured": 7,
+      "lost": 10,
       "myNodes": 0,
-      "kills": 120,
+      "kills": 129,
       "enemies": [
        "2:1",
+       "2:5",
+       "2:9",
+       "2:12",
+       "2:12",
        "2:13",
-       "3:13",
-       "2:8",
-       "2:14",
-       "3:14",
-       "2:11",
-       "2:13",
-       "2:15",
-       "3:11",
-       "3:14"
-      ]
-     },
-     {
-      "id": 12,
-      "win": false,
-      "t": 28.5,
-      "stars": 0,
-      "captured": 5,
-      "lost": 8,
-      "myNodes": 0,
-      "kills": 132,
-      "enemies": [
-       "3:2",
-       "2:14",
-       "3:11",
-       "3:1",
-       "2:14",
-       "3:12",
-       "3:8",
-       "2:11",
-       "2:13",
-       "3:12",
-       "3:13"
-      ]
-     },
-     {
-      "id": 12,
-      "win": false,
-      "t": 13.4,
-      "stars": 0,
-      "captured": 4,
-      "lost": 7,
-      "myNodes": 0,
-      "kills": 132,
-      "enemies": [
-       "3:2",
-       "2:20",
-       "3:11",
-       "3:12",
        "2:10",
-       "3:15",
-       "2:6",
-       "2:17",
-       "3:11",
+       "2:9",
+       "3:24"
+      ]
+     },
+     {
+      "id": 12,
+      "win": true,
+      "t": 36.4,
+      "stars": 3,
+      "captured": 12,
+      "lost": 4,
+      "myNodes": 11,
+      "kills": 209,
+      "enemies": []
+     },
+     {
+      "id": 12,
+      "win": false,
+      "t": 49.7,
+      "stars": 0,
+      "captured": 11,
+      "lost": 14,
+      "myNodes": 0,
+      "kills": 204,
+      "enemies": [
+       "3:16",
+       "2:1",
+       "3:0",
+       "2:16",
+       "3:0",
+       "2:5",
+       "2:10",
+       "3:5",
        "3:14"
       ]
      }
@@ -1284,7 +1262,7 @@
  "free": [
   {
    "win": true,
-   "t": 24,
+   "t": 43,
    "stars": 3,
    "diff": "easy",
    "three": false,
@@ -1292,7 +1270,7 @@
   },
   {
    "win": true,
-   "t": 28,
+   "t": 22,
    "stars": 3,
    "diff": "easy",
    "three": false,
@@ -1300,7 +1278,7 @@
   },
   {
    "win": true,
-   "t": 19,
+   "t": 57,
    "stars": 3,
    "diff": "easy",
    "three": false,
@@ -1316,7 +1294,7 @@
   },
   {
    "win": true,
-   "t": 22,
+   "t": 34,
    "stars": 3,
    "diff": "easy",
    "three": true,
@@ -1324,7 +1302,7 @@
   },
   {
    "win": true,
-   "t": 27,
+   "t": 66,
    "stars": 3,
    "diff": "easy",
    "three": true,
@@ -1332,96 +1310,96 @@
   },
   {
    "win": true,
-   "t": 22,
+   "t": 42,
    "stars": 3,
    "diff": "normal",
    "three": false,
    "seed": 11
   },
   {
+   "win": true,
+   "t": 25,
+   "stars": 3,
+   "diff": "normal",
+   "three": false,
+   "seed": 22
+  },
+  {
+   "win": true,
+   "t": 74,
+   "stars": 3,
+   "diff": "normal",
+   "three": false,
+   "seed": 33
+  },
+  {
    "win": false,
+   "t": 41,
+   "stars": 0,
+   "diff": "normal",
+   "three": true,
+   "seed": 11
+  },
+  {
+   "win": true,
+   "t": 31,
+   "stars": 3,
+   "diff": "normal",
+   "three": true,
+   "seed": 22
+  },
+  {
+   "win": false,
+   "t": 45,
+   "stars": 0,
+   "diff": "normal",
+   "three": true,
+   "seed": 33
+  },
+  {
+   "win": true,
+   "t": 70,
+   "stars": 3,
+   "diff": "hard",
+   "three": false,
+   "seed": 11
+  },
+  {
+   "win": true,
+   "t": 10,
+   "stars": 3,
+   "diff": "hard",
+   "three": false,
+   "seed": 22
+  },
+  {
+   "win": true,
+   "t": 40,
+   "stars": 3,
+   "diff": "hard",
+   "three": false,
+   "seed": 33
+  },
+  {
+   "win": true,
+   "t": 50,
+   "stars": 3,
+   "diff": "hard",
+   "three": true,
+   "seed": 11
+  },
+  {
+   "win": true,
    "t": 35,
-   "stars": 0,
-   "diff": "normal",
-   "three": false,
-   "seed": 22
-  },
-  {
-   "win": true,
-   "t": 14,
-   "stars": 3,
-   "diff": "normal",
-   "three": false,
-   "seed": 33
-  },
-  {
-   "win": true,
-   "t": 39,
-   "stars": 3,
-   "diff": "normal",
-   "three": true,
-   "seed": 11
-  },
-  {
-   "win": false,
-   "t": 36,
-   "stars": 0,
-   "diff": "normal",
-   "three": true,
-   "seed": 22
-  },
-  {
-   "win": true,
-   "t": 28,
-   "stars": 3,
-   "diff": "normal",
-   "three": true,
-   "seed": 33
-  },
-  {
-   "win": true,
-   "t": 22,
    "stars": 3,
    "diff": "hard",
-   "three": false,
-   "seed": 11
-  },
-  {
-   "win": true,
-   "t": 18,
-   "stars": 3,
-   "diff": "hard",
-   "three": false,
+   "three": true,
    "seed": 22
   },
   {
    "win": false,
-   "t": 21,
+   "t": 90,
    "stars": 0,
-   "diff": "hard",
-   "three": false,
-   "seed": 33
-  },
-  {
-   "win": false,
-   "t": 35,
-   "stars": 0,
-   "diff": "hard",
-   "three": true,
-   "seed": 11
-  },
-  {
-   "win": true,
-   "t": 24,
-   "stars": 3,
-   "diff": "hard",
-   "three": true,
-   "seed": 22
-  },
-  {
-   "win": true,
-   "t": 47,
-   "stars": 3,
    "diff": "hard",
    "three": true,
    "seed": 33

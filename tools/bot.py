@@ -35,13 +35,17 @@ window.__bot = function () {
     if (n.level < 3 && n.units >= D.UPCOST[n.level] + 16) { TF.upgrade(n); break; }
   }
   const back = own.slice().sort((a, b) => a.x - b.x)[0];
-  if (back && own.length >= 2 && back.type === 0 && back.units >= D.TYPECOST + 14) TF.setType(back, 1);
+  if (back && own.length >= 2 && back.type === 0 && back.units >= D.TYPECOST + 38) {
+    const threat = G.groups.some(g => g.owner !== 1 && g.target === back);
+    if (!threat) TF.setType(back, 1);
+  }
 
   // 3) mass push: combined force must break the defence
   const availOf = new Map();
   for (const n of own) {
     const frontier = enemyDist(n) < 0.3;
-    const reserve = own.length === 1 ? Math.ceil(n.units * 0.5) : frontier ? Math.ceil(n.units * 0.35) : 4;
+    const reserve = own.length === 1 ? Math.ceil(n.units * 0.55)
+      : frontier ? Math.ceil(n.units * 0.4) : Math.max(10, Math.ceil(n.units * 0.3));
     availOf.set(n, Math.max(0, n.units - reserve));
   }
   const total = [...availOf.values()].reduce((a, b) => a + b, 0);
@@ -53,7 +57,7 @@ window.__bot = function () {
       if (total <= t.units * 1.05 + 2) continue;
       const d = Math.hypot(t.x - cx, (t.y - cy) * 0.8);
       const s = 25 - d * 24 - t.units * 0.6 + (t.owner === 0 ? 12 : 0)
-        + (t.type === 1 ? 7 : 0) + (t.type === 3 ? 7 : 0) + (t.ruin ? 8 : 0);
+        + (t.type === 1 ? 10 : 0) + (t.type === 3 ? 8 : 0) + (t.type >= 4 ? 12 : 0) + (t.ruin ? 8 : 0);
       if (s > bs) { bs = s; best = t; }
     }
     if (best) {
@@ -114,9 +118,12 @@ window.__runFree = function (seed, three, diff, limit) {
 
 
 def main():
+    import os
+    url = os.environ.get("TF_URL") or pw.URL
+    outname = os.environ.get("TF_OUT") or "balance_report.json"
     with sync_playwright() as p:
         b, pg = pw.launch(p, 390, 844, 1)
-        pw.open_game(pg)
+        pw.open_game(pg, url)
         pg.wait_for_timeout(500)
         pg.evaluate(BOT + RUN + "; 0")
         ups = {"none": {}, "mid": {"grow": 3, "march": 2, "start": 2, "def": 2, "bomb": 2}}
@@ -142,7 +149,7 @@ def main():
                     r.update({"diff": diff, "three": three, "seed": seed})
                     free.append(r)
                     print("free", diff, "3way" if three else "1v1", seed, r["win"], r["t"], flush=True)
-        json.dump({"campaign": report, "free": free}, open(os.path.join(pw.ROOT, "balance_report.json"), "w"), ensure_ascii=False, indent=1)
+        json.dump({"campaign": report, "free": free}, open(os.path.join(pw.ROOT, outname), "w"), ensure_ascii=False, indent=1)
         b.close()
 
 

@@ -47,6 +47,7 @@
         <div class="logo-e">TINY FRONT</div>
       </div>
       <div class="stars-line"><span class="star-ico" data-ico="icon_star"></span><span id="starBal">0</span> 별</div>
+      <div class="badge-row hidden" id="titleBadges"></div>
       <nav class="menu">
         <button class="big resume hidden" id="goResume"><b>이어서</b><small id="resumeSub">전선 복원</small></button>
         <button class="big" id="goCampaign"><b>전역 캠페인</b><small>대륙 3 · 스테이지 12</small></button>
@@ -64,7 +65,7 @@
       <div class="foot">
         <button id="tgSfx" class="mini on">소리</button>
         <button id="tgMusic" class="mini on">음악</button>
-        <span class="ver">v1.2.0</span>
+        <span class="ver">v1.3.0</span>
       </div>
     </div>
   </section>
@@ -114,6 +115,7 @@
       <div class="panel">
         <div class="daily-date" id="dailyDate">—</div>
         <div class="map-row" id="dailyMap"></div>
+        <div class="daily-sp" id="dailySpecial"></div>
         <div class="mods" id="dailyMods"></div>
         <p class="hint" id="dailyBest">최고 기록 없음</p>
         <button class="cta" id="startDaily">전장으로</button>
@@ -126,7 +128,9 @@
     <div class="scroll">
       <div class="panel">
         <div class="endless-hero"><span>도달한 최고 라운드</span><b id="endlessBest" class="num">0</b></div>
+        <div class="medals" id="endlessMedals"></div>
         <div class="map-row" id="endlessInfo"></div>
+        <p class="hint" id="endlessStreak"></p>
         <div class="endless-rules">
           <div><b>적 증원 누적</b><span>라운드마다 적 거점 병력이 늘고, 3라운드부터 2단계·7라운드부터 3단계로 승급합니다.</span></div>
           <div><b>변형 누적</b><span>4라운드부터 전장 변형 1종, 8라운드부터 2종이 함께 붙습니다.</span></div>
@@ -165,6 +169,7 @@
       <h2 id="resTitle">전선을 밀어냈습니다</h2>
       <div class="res-stars" id="resStars"><i></i><i></i><i></i></div>
       <div class="res-round hidden" id="resRound"></div>
+      <div class="res-badges hidden" id="resBadges"></div>
       <div class="res-grid" id="resGrid"></div>
       <div class="res-obj" id="resObj"></div>
       <button class="cta" id="btnNext">다음</button>

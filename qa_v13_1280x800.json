@@ -1,0 +1,287 @@
+[
+ {
+  "check": "1280 badge row hidden at start",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 title overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "1280 7 building types",
+  "ok": true,
+  "info": "7"
+ },
+ {
+  "check": "1280 3 special types",
+  "ok": true,
+  "info": "['gun', 'depot', 'watch']"
+ },
+ {
+  "check": "1280 campaign places specials",
+  "ok": true,
+  "info": "{'types': 7, 'specials': ['gun', 'depot', 'watch'], 'stage3': 1, 'stage4': 1, 'stage5': 1, 'stage12': 3, 'free': 1, 'dailySp': 4, 'dailyNodes': 2, 'endless': 2, 'achs': 23}"
+ },
+ {
+  "check": "1280 free map has specials",
+  "ok": true,
+  "info": "1"
+ },
+ {
+  "check": "1280 daily has special condition",
+  "ok": true,
+  "info": "[4, 2]"
+ },
+ {
+  "check": "1280 endless has specials",
+  "ok": true,
+  "info": "2"
+ },
+ {
+  "check": "1280 achievements 23",
+  "ok": true,
+  "info": "23"
+ },
+ {
+  "check": "1280 depot captured",
+  "ok": true,
+  "info": "{'id': 3, 'owner': 1, 'units': 16, 'level': 1, 'type': 5, 'x': 0.52, 'y': 0.5, 'ruin': False}"
+ },
+ {
+  "check": "1280 capture plants a banner",
+  "ok": true,
+  "info": "0"
+ },
+ {
+  "check": "1280 capture throws miniature shards",
+  "ok": true,
+  "info": "True"
+ },
+ {
+  "check": "1280 spCaptures stat",
+  "ok": true,
+  "info": "1"
+ },
+ {
+  "check": "1280 capture coach names the site",
+  "ok": true,
+  "info": "보급 창고 확보 — 주변 거점 생산 +40%"
+ },
+ {
+  "check": "1280 special menu opens",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "1280 special menu marks builds fixed",
+  "ok": true,
+  "info": "[['up', '승급', 662.1176, 288.68, False], ['b', '병영', 569.6968, 396.832, True], ['t', '포탑', 754.5384, 396.832, True], ['f', '대장간', 662.1176, 487.2864, True]]"
+ },
+ {
+  "check": "1280 cannot convert special",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 conversion toast",
+  "ok": true,
+  "info": "보급 창고는 전환할 수 없습니다 — 승급만 됩니다"
+ },
+ {
+  "check": "1280 special upgrades",
+  "ok": true,
+  "info": "2"
+ },
+ {
+  "check": "1280 depot raises supply +40%",
+  "ok": true,
+  "info": "[0.78, 1.0919999999999999]"
+ },
+ {
+  "check": "1280 watch shields nearby +18%",
+  "ok": true,
+  "info": "[1.15, 1.3569999999999998]"
+ },
+ {
+  "check": "1280 watch slows enemy column",
+  "ok": true,
+  "info": "0.15"
+ },
+ {
+  "check": "1280 battery fires shells",
+  "ok": true,
+  "info": "{'seen': 21, 'left': 26}"
+ },
+ {
+  "check": "1280 battery damages column",
+  "ok": true,
+  "info": "{'seen': 21, 'left': 26}"
+ },
+ {
+  "check": "1280 battery holds fire without troops",
+  "ok": true,
+  "info": "0"
+ },
+ {
+  "check": "1280 sweep selects 3 outposts",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "1280 assault launches one column per outpost",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "1280 assault stat",
+  "ok": true,
+  "info": "1"
+ },
+ {
+  "check": "1280 assault coach line",
+  "ok": true,
+  "info": "일제 돌격 — 3거점에서 87명이 함께 밀어냅니다"
+ },
+ {
+  "check": "1280 100% ratio empties sources",
+  "ok": true,
+  "info": "[0, 1, 1]"
+ },
+ {
+  "check": "1280 campaign personas set",
+  "ok": true,
+  "info": "{'s1': 'aggr', 's3': 'turtle', 's6': 'feint', 's9': 'turtle', 's12': 'aggr', 'defTurtle': 1.08, 'defAggr': 1, 'waveTurtle': 0, 'waveAggr': 33, 'seedA': 'feint', 'seedB': 'feint'}"
+ },
+ {
+  "check": "1280 turtle digs in",
+  "ok": true,
+  "info": "[1.08, 1]"
+ },
+ {
+  "check": "1280 attacker keeps a wave, defender does not",
+  "ok": true,
+  "info": "[33, 0]"
+ },
+ {
+  "check": "1280 free-map persona is seeded",
+  "ok": true,
+  "info": "{'s1': 'aggr', 's3': 'turtle', 's6': 'feint', 's9': 'turtle', 's12': 'aggr', 'defTurtle': 1.08, 'defAggr': 1, 'waveTurtle': 0, 'waveAggr': 33, 'seedA': 'feint', 'seedB': 'feint'}"
+ },
+ {
+  "check": "1280 feinter baits then strikes",
+  "ok": true,
+  "info": "[True, True]"
+ },
+ {
+  "check": "1280 attacker throws an all-out wave",
+  "ok": true,
+  "info": "[1, [[47, 46]]]"
+ },
+ {
+  "check": "1280 daily screen names its special site",
+  "ok": true,
+  "info": "오늘의 특수 거점 — 포격 진지주변 적 행군을 큰 포탄으로 자동 포격합니다. 빼앗으면 사격이 내 편이 됩니다."
+ },
+ {
+  "check": "1280 daily keeps 2 modifiers",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 daily overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "1280 four endless medals",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 medals light up with the record",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 endless streak line",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 endless overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "1280 title carries earned badges",
+  "ok": true,
+  "info": "['오늘의 전선 3일 연승', '끝없는 전선 10R 은장', '무손실 연승 4']"
+ },
+ {
+  "check": "1280 title with badges overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "1280 endless round clears",
+  "ok": true,
+  "info": "{'over': True, 'win': True, 'badges': '새 배지 — 5R 청동 훈장무손실 연승 1', 'round': '최고 5라운드 · 연승 1', 'best': 5, 'badge5': True}"
+ },
+ {
+  "check": "1280 new badge recorded",
+  "ok": true,
+  "info": "{'over': True, 'win': True, 'badges': '새 배지 — 5R 청동 훈장무손실 연승 1', 'round': '최고 5라운드 · 연승 1', 'best': 5, 'badge5': True}"
+ },
+ {
+  "check": "1280 result shows the badge",
+  "ok": true,
+  "info": "새 배지 — 5R 청동 훈장무손실 연승 1"
+ },
+ {
+  "check": "1280 result shows best round + streak",
+  "ok": true,
+  "info": "최고 5라운드 · 연승 1"
+ },
+ {
+  "check": "1280 daily streak continues",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "1280 daily result shows the streak",
+  "ok": true,
+  "info": "오늘의 전선 3일 연승특수 거점 — 포격 진지"
+ },
+ {
+  "check": "1280 resume button appears",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 resume restores special site",
+  "ok": true,
+  "info": "{'o': 1, 't': 5}"
+ },
+ {
+  "check": "1280 battle overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "1280 fps>=50",
+  "ok": true,
+  "info": "[60.0, 58.1, 60.0]"
+ },
+ {
+  "check": "1280 canvas transform clean",
+  "ok": true,
+  "info": "none"
+ },
+ {
+  "check": "1280 console errors 0",
+  "ok": true,
+  "info": "[]"
+ }
+]

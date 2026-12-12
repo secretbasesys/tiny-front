@@ -13,7 +13,13 @@
     { key: 'keep', name: '성채', grow: 1, sprite: 'keep', desc: '병력을 꾸준히 모읍니다. 기본 거점.' },
     { key: 'barracks', name: '병영', grow: 1.6, sprite: 'barracks', desc: '생산이 1.6배. 공격의 발판.' },
     { key: 'turret', name: '포탑', grow: 0, sprite: 'turret', desc: '병력은 늘지 않지만 사거리 안 적 행군을 포격합니다.' },
-    { key: 'forge', name: '대장간', grow: 1, sprite: 'forge', desc: '하나당 아군 전체 공격·방어 +15%.' }
+    { key: 'forge', name: '대장간', grow: 1, sprite: 'forge', desc: '하나당 아군 전체 공격·방어 +15%.' },
+    { key: 'gun', name: '포격 진지', grow: 0.55, sprite: 'spgun', special: true, short: '주변 적 행군 자동 포격',
+      desc: '주변 적 행군을 큰 포탄으로 자동 포격합니다. 빼앗으면 사격이 내 편이 됩니다.' },
+    { key: 'depot', name: '보급 창고', grow: 0.9, sprite: 'spdepot', special: true, short: '주변 거점 생산 +40%',
+      desc: '반경 안 아군 거점 생산 +40%. 창고를 겹쳐 두면 더 오릅니다(최대 +80%).' },
+    { key: 'watch', name: '감시탑', grow: 0.7, sprite: 'spwatch', special: true, short: '주변 거점 방어 +18% · 적 행군 감속',
+      desc: '반경 안 아군 거점 방어 +18%, 지나가는 적 행군을 15% 늦춥니다.' }
   ];
 
   var CAPS = [0, 45, 75, 110];
@@ -65,8 +71,15 @@
     return CMDRS[0];
   }
   var FOES = {
-    2: { name: '카를', title: '붉은 장군', img: 'cap_red', line: '숫자로 밀어붙이는 정면 돌파형.' },
-    3: { name: '세이', title: '보랏빛 술사', img: 'cap_purple', line: '남의 싸움에 끼어들어 이득을 봅니다.' }
+    2: { name: '카를', title: '붉은 장군', img: 'cap_red', persona: 'aggr', line: '숫자로 밀어붙이는 정면 돌파형.' },
+    3: { name: '세이', title: '보랏빛 술사', img: 'cap_purple', persona: 'feint', line: '남의 싸움에 끼어들어 이득을 봅니다.' }
+  };
+
+  /* AI commander personalities: they change how the enemy side actually fights. */
+  var PERSONAS = {
+    aggr: { key: 'aggr', name: '공세', desc: '정면으로 크게 밀어붙입니다. 수비는 얇습니다.' },
+    turtle: { key: 'turtle', name: '수성', desc: '거점을 두껍게 지키고 승급합니다. 뚫으려면 화력을 모으세요.' },
+    feint: { key: 'feint', name: '양동', desc: '약한 곳을 찌르는 척하다가 빈 곳을 칩니다.' }
   };
 
   /* ---- map templates (7 shapes, each authored for 7 / 9 / 11 nodes) ---- */
@@ -156,89 +169,89 @@
       id: 1, name: '첫 행군', cont: 0, board: 'board_meadow',
       nodes: [n(.16, .50, 1, 24), n(.40, .28, 0, 10), n(.40, .72, 0, 10), n(.64, .50, 0, 12), n(.86, .50, 2, 14)],
       star2: { type: 'time', v: 80 }, star3: { type: 'hold' },
-      ai: { 2: 'easy' }, ruin: [], runes: [], tip: '내 거점에서 적 거점으로 끌어 보세요.'
+      ai: { 2: 'easy' }, p: { 2: 'aggr' }, ruin: [], runes: [], tip: '내 거점에서 적 거점으로 끌어 보세요.'
     },
     {
       id: 2, name: '두 갈래 길', cont: 0, board: 'board_meadow',
       nodes: [n(.14, .50, 1, 26), n(.30, .22, 1, 10), n(.48, .34, 0, 12), n(.48, .68, 0, 12), n(.66, .50, 0, 16), n(.70, .20, 0, 10), n(.86, .50, 2, 18)],
       star2: { type: 'time', v: 95 }, star3: { type: 'nodes', v: 4 },
-      ai: { 2: 'easy' }, ruin: [], runes: [],
+      ai: { 2: 'easy' }, p: { 2: 'aggr' }, ruin: [], runes: [],
       tip: '스치며 끌면 여러 거점이 한꺼번에 밀어냅니다.'
     },
     {
       id: 3, name: '병영을 세워라', cont: 0, board: 'board_meadow',
-      nodes: [n(.15, .50, 1, 30), n(.34, .26, 0, 12), n(.34, .74, 0, 12), n(.52, .50, 0, 16), n(.68, .28, 0, 14), n(.86, .50, 2, 20, 2, 1)],
+      nodes: [n(.15, .50, 1, 30), n(.34, .26, 0, 12), n(.34, .74, 0, 12), n(.52, .50, 0, 16, 1, 5), n(.68, .28, 0, 14), n(.86, .50, 2, 20, 2, 1)],
       star2: { type: 'time', v: 100 }, star3: { type: 'hold' },
-      ai: { 2: 'easy' }, ruin: [], runes: [],
-      tip: '거점을 톡 누르면 병영으로 바꿔 생산이 1.6배가 됩니다.'
+      ai: { 2: 'easy' }, p: { 2: 'turtle' }, ruin: [], runes: [],
+      tip: '거점을 톡 누르면 병영으로 바꿔 생산이 1.6배가 됩니다. 가운데 보급 창고를 먹으면 주변 생산이 오릅니다.'
     },
     {
       id: 4, name: '구릉의 포탑', cont: 0, board: 'board_meadow',
-      nodes: [n(.14, .28, 1, 27), n(.14, .72, 1, 27), n(.34, .50, 0, 10), n(.52, .18, 0, 8, 1, 2), n(.52, .82, 0, 8, 1, 2), n(.70, .50, 2, 18), n(.88, .50, 2, 15, 2)],
+      nodes: [n(.14, .28, 1, 27), n(.14, .72, 1, 27), n(.34, .50, 0, 14, 1, 4), n(.52, .18, 0, 8, 1, 2), n(.52, .82, 0, 8, 1, 2), n(.70, .50, 2, 18), n(.88, .50, 2, 15, 2)],
       star2: { type: 'time', v: 110 }, star3: { type: 'nodes', v: 4 },
-      ai: { 2: 'normal' }, ruin: [], runes: [],
-      tip: '포탑은 병력이 늘지 않습니다. 대신 지나가는 적을 쏩니다.'
+      ai: { 2: 'normal' }, p: { 2: 'aggr' }, ruin: [], runes: [],
+      tip: '가운데 포격 진지를 먹으면 지나가는 적 행군을 내가 포격합니다.'
     },
     {
       id: 5, name: '설원의 협곡', cont: 1, board: 'board_snow',
-      nodes: [n(.14, .50, 1, 30), n(.32, .24, 0, 12), n(.32, .76, 0, 12), n(.50, .50, 0, 14, 1, 3), n(.68, .24, 0, 14, 1, 2), n(.68, .76, 0, 14), n(.88, .50, 2, 28, 2)],
+      nodes: [n(.14, .50, 1, 30), n(.32, .24, 0, 12), n(.32, .76, 0, 12), n(.50, .50, 0, 14, 1, 3), n(.68, .24, 0, 14, 1, 2), n(.68, .76, 0, 14, 1, 6), n(.88, .50, 2, 28, 2)],
       star2: { type: 'time', v: 115 }, star3: { type: 'hold' },
-      ai: { 2: 'normal' }, ruin: [],
+      ai: { 2: 'normal' }, p: { 2: 'turtle' }, ruin: [],
       runes: [{ x: .50, y: .26, r: .085 }, { x: .50, y: .74, r: .085 }],
-      tip: '빛나는 룬을 지나면 행군이 1.6배 빨라집니다.'
+      tip: '빛나는 룬을 지나면 행군이 1.6배 빨라집니다. 감시탑을 세우면 앞 거점이 단단해집니다.'
     },
     {
       id: 6, name: '얼어붙은 대장간', cont: 1, board: 'board_snow',
-      nodes: [n(.13, .50, 1, 34), n(.27, .16, 1, 20), n(.30, .84, 0, 16), n(.46, .30, 0, 18), n(.46, .70, 0, 18), n(.62, .50, 0, 20, 2, 3), n(.84, .26, 2, 20), n(.84, .74, 2, 20)],
+      nodes: [n(.13, .50, 1, 34), n(.27, .16, 1, 20), n(.30, .84, 0, 14, 1, 4), n(.46, .30, 0, 18), n(.46, .70, 0, 18), n(.62, .50, 0, 20, 2, 3), n(.84, .26, 2, 20), n(.84, .74, 2, 20)],
       star2: { type: 'time', v: 125 }, star3: { type: 'nodes', v: 4 },
-      ai: { 2: 'normal' }, ruin: [{ x: .46, y: .30 }], runes: [],
-      tip: '대장간을 빼앗으면 아군 전체가 강해집니다.'
+      ai: { 2: 'normal' }, p: { 2: 'feint' }, ruin: [{ x: .46, y: .30 }], runes: [],
+      tip: '대장간을 빼앗으면 아군 전체가 강해집니다. 남쪽 포격 진지가 대장간 길목을 지킵니다.'
     },
     {
       id: 7, name: '세 갈래 깃발', cont: 1, board: 'board_snow',
-      nodes: [n(.16, .50, 1, 30), n(.34, .28, 0, 12), n(.34, .72, 0, 12), n(.50, .50, 0, 20, 1, 2), n(.62, .28, 0, 12), n(.62, .72, 0, 12), n(.84, .18, 2, 24), n(.84, .82, 3, 24)],
+      nodes: [n(.16, .50, 1, 30), n(.34, .28, 0, 12), n(.34, .72, 0, 12), n(.50, .50, 0, 20, 1, 2), n(.62, .28, 0, 12), n(.62, .72, 0, 12, 1, 5), n(.84, .18, 2, 24), n(.84, .82, 3, 24)],
       star2: { type: 'time', v: 130 }, star3: { type: 'hold' },
-      ai: { 2: 'normal', 3: 'easy' }, ruin: [], runes: [{ x: .74, y: .50, r: .09 }],
-      tip: '세 번째 세력이 있습니다. 둘이 싸울 때 밀어붙이세요.'
+      ai: { 2: 'normal', 3: 'easy' }, p: { 2: 'aggr', 3: 'feint' }, ruin: [], runes: [{ x: .74, y: .50, r: .09 }],
+      tip: '세 번째 세력이 있습니다. 남쪽 보급 창고를 먹고 생산으로 앞서세요.'
     },
     {
       id: 8, name: '눈보라 전선', cont: 1, board: 'board_snow',
-      nodes: [n(.14, .50, 1, 34), n(.24, .22, 1, 16), n(.40, .50, 0, 20, 1, 2), n(.44, .20, 0, 16), n(.44, .80, 0, 16), n(.60, .34, 0, 18, 1, 1), n(.60, .66, 0, 18, 1, 3), n(.84, .20, 2, 28), n(.84, .80, 3, 28)],
+      nodes: [n(.14, .50, 1, 34), n(.24, .22, 1, 16), n(.40, .50, 0, 20, 1, 2), n(.44, .20, 0, 16), n(.44, .80, 0, 16), n(.60, .34, 0, 18, 1, 6), n(.60, .66, 0, 18, 1, 3), n(.84, .20, 2, 28), n(.84, .80, 3, 28)],
       star2: { type: 'time', v: 140 }, star3: { type: 'nodes', v: 5 },
-      ai: { 2: 'normal', 3: 'normal' }, ruin: [{ x: .44, y: .80 }],
+      ai: { 2: 'normal', 3: 'normal' }, p: { 2: 'turtle', 3: 'aggr' }, ruin: [{ x: .44, y: .80 }],
       runes: [{ x: .30, y: .74, r: .08 }],
-      tip: '유적 거점을 차지하면 병력 25명이 바로 붙습니다.'
+      tip: '유적 거점은 병력 25명이 바로 붙습니다. 감시탑을 먼저 잡으면 대장간을 지킬 수 있습니다.'
     },
     {
       id: 9, name: '화산 요새', cont: 2, board: 'board_volcano',
-      nodes: [n(.14, .46, 1, 34), n(.14, .78, 1, 16), n(.32, .26, 0, 14, 1, 2), n(.32, .72, 0, 14, 1, 2),
-        n(.50, .50, 0, 20, 2, 2, { ruin: true }), n(.66, .28, 0, 16), n(.66, .74, 0, 16),
-        n(.74, .50, 2, 18, 1, 1), n(.88, .50, 2, 30, 3)],
+      nodes: [n(.14, .46, 1, 36), n(.14, .78, 1, 18), n(.32, .26, 0, 12, 1, 2), n(.32, .72, 0, 12, 1, 2),
+        n(.50, .50, 0, 20, 2, 2, { ruin: true }), n(.66, .28, 0, 15, 1, 4), n(.66, .74, 0, 16),
+        n(.74, .50, 2, 16, 1, 1), n(.88, .50, 2, 26, 3)],
       star2: { type: 'time', v: 140 }, star3: { type: 'hold' },
-      ai: { 2: 'normal' }, ruin: [{ x: .50, y: .50 }], runes: [{ x: .50, y: .74, r: .075 }],
+      ai: { 2: 'normal' }, p: { 2: 'turtle' }, ruin: [{ x: .50, y: .50 }], runes: [{ x: .50, y: .74, r: .075 }],
       tip: '요새는 두껍습니다. 여러 거점에서 한꺼번에 보내세요.'
     },
     {
       id: 10, name: '잿빛 성채', cont: 2, board: 'board_volcano',
-      nodes: [n(.12, .50, 1, 40), n(.26, .16, 1, 20), n(.40, .32, 0, 18, 1, 1), n(.40, .68, 0, 18, 1, 3), n(.52, .50, 0, 20, 2, 2), n(.66, .20, 0, 16, 1, 2), n(.66, .80, 0, 16, 1, 2), n(.88, .50, 2, 36, 3)],
+      nodes: [n(.12, .50, 1, 40), n(.26, .16, 1, 20), n(.40, .32, 0, 18, 1, 1), n(.40, .68, 0, 18, 1, 3), n(.52, .50, 0, 20, 2, 2), n(.66, .20, 0, 16, 1, 5), n(.66, .80, 0, 16, 1, 6), n(.88, .50, 2, 36, 3)],
       star2: { type: 'time', v: 150 }, star3: { type: 'nodes', v: 5 },
-      ai: { 2: 'hard' }, ruin: [{ x: .40, y: .32 }, { x: .40, y: .68 }], runes: [],
+      ai: { 2: 'hard' }, p: { 2: 'aggr' }, ruin: [{ x: .40, y: .32 }, { x: .40, y: .68 }], runes: [],
       tip: '성벽 앞에서는 나팔과 포격을 함께 쓰세요.'
     },
     {
       id: 11, name: '세 왕의 회랑', cont: 2, board: 'board_volcano',
-      nodes: [n(.13, .50, 1, 40), n(.22, .20, 1, 18), n(.22, .80, 1, 18), n(.38, .50, 0, 24, 2, 2), n(.46, .22, 0, 18, 1, 1), n(.46, .78, 0, 18, 1, 3), n(.68, .32, 2, 22), n(.84, .16, 2, 34, 2), n(.68, .68, 3, 22), n(.84, .84, 3, 34, 2)],
+      nodes: [n(.13, .50, 1, 40), n(.22, .20, 1, 18), n(.22, .80, 1, 18), n(.38, .50, 0, 24, 2, 2), n(.46, .22, 0, 18, 1, 1), n(.46, .78, 0, 18, 1, 3), n(.68, .32, 2, 22, 1, 4), n(.84, .16, 2, 34, 2), n(.68, .68, 3, 22, 1, 5), n(.84, .84, 3, 34, 2)],
       star2: { type: 'time', v: 160 }, star3: { type: 'nodes', v: 6 },
-      ai: { 2: 'hard', 3: 'normal' }, ruin: [{ x: .38, y: .50 }], runes: [{ x: .56, y: .50, r: .09 }],
-      tip: '세 왕이 서로 견제합니다. 뒤통수를 노리세요.'
+      ai: { 2: 'hard', 3: 'normal' }, p: { 2: 'feint', 3: 'turtle' }, ruin: [{ x: .38, y: .50 }], runes: [{ x: .56, y: .50, r: .09 }],
+      tip: '세 왕이 서로 견제합니다. 적이 쥔 포격 진지와 보급 창고를 빼앗으면 판이 뒤집힙니다.'
     },
     {
       id: 12, name: '마지막 전선', cont: 2, board: 'board_volcano',
-      nodes: [n(.12, .50, 1, 44), n(.20, .22, 1, 20), n(.20, .78, 1, 20), n(.34, .50, 0, 26, 2, 2), n(.38, .20, 0, 20, 1, 1), n(.38, .80, 0, 20, 1, 3), n(.55, .50, 0, 30, 3, 2), n(.70, .28, 2, 24), n(.86, .14, 2, 36, 3), n(.70, .72, 3, 24), n(.86, .86, 3, 36, 3)],
+      nodes: [n(.12, .50, 1, 44), n(.20, .22, 1, 20), n(.20, .78, 1, 20), n(.34, .50, 0, 26, 2, 2), n(.38, .20, 0, 20, 1, 1), n(.38, .80, 0, 20, 1, 3), n(.55, .50, 0, 30, 3, 4), n(.70, .28, 2, 24, 1, 6), n(.86, .14, 2, 36, 3), n(.70, .72, 3, 24, 1, 5), n(.86, .86, 3, 36, 3)],
       star2: { type: 'time', v: 175 }, star3: { type: 'nodes', v: 7 },
-      ai: { 2: 'hard', 3: 'hard' }, ruin: [{ x: .38, y: .20 }, { x: .38, y: .80 }],
+      ai: { 2: 'hard', 3: 'hard' }, p: { 2: 'aggr', 3: 'turtle' }, ruin: [{ x: .38, y: .20 }, { x: .38, y: .80 }],
       runes: [{ x: .58, y: .30, r: .075 }, { x: .58, y: .70, r: .075 }],
-      tip: '모든 것을 걸고 밀어붙이세요. 총력전이 열립니다.'
+      tip: '모든 것을 걸고 밀어붙이세요. 가운데 3단 포격 진지가 전장을 지배합니다.'
     }
   ];
 
@@ -263,7 +276,10 @@
     { id: 'endless5', name: '끝없는 행군', desc: '끝없는 전선 5라운드 도달', stat: 'endlessBest', need: 5 },
     { id: 'endless10', name: '백전노장', desc: '끝없는 전선 10라운드 도달', stat: 'endlessBest', need: 10 },
     { id: 'cmdr3', name: '지휘관의 신뢰', desc: '지휘관 3명으로 각각 승리', stat: 'cmdrWins3', need: 3 },
-    { id: 'tpl5', name: '지도 수집가', desc: '서로 다른 전장 모양 5종에서 승리', stat: 'tplWins5', need: 5 }
+    { id: 'tpl5', name: '지도 수집가', desc: '서로 다른 전장 모양 5종에서 승리', stat: 'tplWins5', need: 5 },
+    { id: 'spcap', name: '거점 사냥꾼', desc: '특수 거점 10번 점령', stat: 'spCaptures', need: 10 },
+    { id: 'assault', name: '일제 돌격', desc: '거점 3개 이상 일제 돌격 15번', stat: 'assaults', need: 15 },
+    { id: 'endless15', name: '철벽 전선', desc: '끝없는 전선 15라운드 도달', stat: 'endlessBest', need: 15 }
   ];
 
   function blankStats() {
@@ -288,6 +304,7 @@
       sec: '지형 기믹', items: [
         { name: '가속 룬 길목', text: '빛나는 룬 원을 지나는 병력은 이동 속도가 1.6배가 됩니다.', img: 'icon_rune' },
         { name: '점령 보너스 유적', text: '유적이 있는 거점을 빼앗으면 병력 25명이 바로 합류합니다.', img: 'ruin' },
+        { name: '특수 거점', text: '포격 진지·보급 창고·감시탑은 전장에만 있고 병영·포탑·대장간으로 바꿀 수 없습니다. 빼앗는 순간 효가 내 편이 됩니다 — 먼저 잡는 쪽이 판을 쥡니다.', img: 'spgun2' },
         { name: '전장 모양 ' + TPL.length + '종', text: TPL.map(function (t) { return t.name; }).join(' · ') + ' — 판마다 다른 모양이 나옵니다.', img: 'board_meadow' }
       ]
     },
@@ -364,6 +381,17 @@
         if (rnd() < 0.22) { o.level = 2; }
       }
     });
+    // special outposts: one or two mid-board sites worth fighting over
+    var mids = nodes.filter(function (o) { return o.owner === 0 && o.x > 0.33 && o.x < 0.67; });
+    mids.sort(function (a, b) { return Math.abs(a.x - 0.5) - Math.abs(b.x - 0.5); });
+    var nsp = Math.min(mids.length, threeWay ? 2 : count >= 9 ? 2 : 1);
+    var specials = [];
+    for (var si = 0; si < nsp; si++) {
+      var so = mids[si];
+      so.type = 4 + Math.floor(rnd() * 3);
+      so.units += 5 + Math.floor(rnd() * 6);
+      specials.push(so.type);
+    }
     var ruins = [];
     nodes.forEach(function (o, i) { if (o.owner === 0 && rnd() < 0.25) ruins.push({ i: i }); });
     var ai = { 2: diff };
@@ -374,7 +402,7 @@
       id: 900, name: '자유 대전', cont: ci, board: boards[ci],
       nodes: nodes, star2: { type: 'time', v: 120 }, star3: { type: 'nodes', v: 3 },
       ai: ai, ruin: ruins, runes: [], free: true, threeWay: threeWay, diff: diff, seed: seed,
-      tpl: tpl.key, tplName: tpl.name, count: count
+      tpl: tpl.key, tplName: tpl.name, count: count, specials: specials
     };
   }
 
@@ -401,6 +429,26 @@
     if (m.mods.indexOf('veteran') >= 0) {
       m.nodes.forEach(function (o) { if (o.owner === 2 || o.owner === 3) o.level = Math.max(o.level, 2); });
     }
+    // today's special condition: one guaranteed special outpost sits on the middle of the board
+    var spType = 4 + Math.floor(rnd() * 3);
+    var spNode = null;
+    m.nodes.forEach(function (o) {
+      if (!spNode && o.owner === 0 && o.type >= 4) spNode = o;
+    });
+    if (!spNode) {
+      var bestD = 9;
+      m.nodes.forEach(function (o) {
+        var d = Math.abs(o.x - 0.5) + Math.abs(o.y - 0.5) * 0.5;
+        if (o.owner === 0 && d < bestD) { bestD = d; spNode = o; }
+      });
+    }
+    if (spNode) {
+      spNode.type = spType;
+      spNode.units = Math.max(spNode.units, 16 + Math.floor(rnd() * 6));
+      if (!m.specials) m.specials = [];
+      if (m.specials.indexOf(spType) < 0) m.specials.push(spType);
+    }
+    m.dailySpecial = spType;
     return m;
   }
 
@@ -431,12 +479,16 @@
     if (mods.indexOf('swarm') >= 0) {
       m.nodes.forEach(function (o) { if (o.owner === 0) o.units = Math.round(o.units * 1.6); });
     }
+    // the special outposts get garrisoned harder as the run goes on
+    m.nodes.forEach(function (o) {
+      if (o.type >= 4 && o.owner === 0) o.units = Math.min(70, (o.units | 0) + Math.round(eu * 0.45));
+    });
     return m;
   }
 
   window.TFDATA = {
     FCOL: FCOL, TYPES: TYPES, CAPS: CAPS, GROW: GROW, UPCOST: UPCOST, TYPECOST: TYPECOST,
-    UPGRADES: UPGRADES, upCost: upCost, CONTS: CONTS, CMDRS: CMDRS, cmdrOf: cmdrOf, FOES: FOES,
+    UPGRADES: UPGRADES, upCost: upCost, CONTS: CONTS, CMDRS: CMDRS, cmdrOf: cmdrOf, FOES: FOES, PERSONAS: PERSONAS,
     SKILLS: SKILLS, MODS: MODS, TPL: TPL, templateOf: templateOf,
     STAGES: STAGES, ACHS: ACHS, blankStats: blankStats, CODEX: CODEX,
     mulberry32: mulberry32, hashStr: hashStr, skirmishMap: skirmishMap, dailyMap: dailyMap,
