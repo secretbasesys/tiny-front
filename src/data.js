@@ -15,17 +15,18 @@
     { key: 'turret', name: '포탑', grow: 0, sprite: 'turret', desc: '병력은 늘지 않지만 사거리 안 적 행군을 포격합니다.' },
     { key: 'forge', name: '대장간', grow: 1, sprite: 'forge', desc: '하나당 아군 전체 공격·방어 +15%.' },
     { key: 'gun', name: '포격 진지', grow: 0.55, sprite: 'spgun', special: true, short: '주변 적 행군 자동 포격',
-      desc: '주변 적 행군을 큰 포탄으로 자동 포격합니다. 빼앗으면 사격이 내 편이 됩니다.' },
+      desc: '주변 적 행군을 큰 포탄으로 자동 포격합니다. 빼앗으면 사격이 내 편이 됩니다. 원하지 않으면 철거해 일반 건물로 바꿀 수 있습니다.' },
     { key: 'depot', name: '보급 창고', grow: 0.9, sprite: 'spdepot', special: true, short: '주변 거점 생산 +40%',
-      desc: '반경 안 아군 거점 생산 +40%. 창고를 겹쳐 두면 더 오릅니다(최대 +80%).' },
+      desc: '반경 안 아군 거점 생산 +40%. 창고를 겹쳐 두면 더 오릅니다(최대 +80%). 철거하면 일반 건물이 됩니다.' },
     { key: 'watch', name: '감시탑', grow: 0.7, sprite: 'spwatch', special: true, short: '주변 거점 방어 +18% · 적 행군 감속',
-      desc: '반경 안 아군 거점 방어 +18%, 지나가는 적 행군을 15% 늦춥니다.' }
+      desc: '반경 안 아군 거점 방어 +18%, 지나가는 적 행군을 15% 늦춥니다. 철거하면 일반 건물이 됩니다.' }
   ];
 
   var CAPS = [0, 45, 75, 110];
   var GROW = [0, 0.78, 1.18, 1.62];
   var UPCOST = [0, 30, 55];   // L1->L2, L2->L3
   var TYPECOST = 20;
+  var DEMOCOST = 30;          // tearing a battlefield-only site down into a normal building
 
   var UPGRADES = [
     { key: 'grow', name: '생산 속도', desc: '모든 내 거점 생산 +8%', max: 5, step: 0.08 },
@@ -224,7 +225,7 @@
     },
     {
       id: 9, name: '화산 요새', cont: 2, board: 'board_volcano',
-      nodes: [n(.14, .46, 1, 36), n(.14, .78, 1, 18), n(.32, .26, 0, 12, 1, 2), n(.32, .72, 0, 12, 1, 2),
+      nodes: [n(.14, .46, 1, 36), n(.14, .80, 1, 18), n(.37, .24, 0, 9), n(.37, .76, 0, 9),
         n(.50, .50, 0, 20, 2, 2, { ruin: true }), n(.66, .28, 0, 15, 1, 4), n(.66, .74, 0, 16),
         n(.74, .50, 2, 16, 1, 1), n(.88, .50, 2, 26, 3)],
       star2: { type: 'time', v: 140 }, star3: { type: 'hold' },
@@ -304,7 +305,7 @@
       sec: '지형 기믹', items: [
         { name: '가속 룬 길목', text: '빛나는 룬 원을 지나는 병력은 이동 속도가 1.6배가 됩니다.', img: 'icon_rune' },
         { name: '점령 보너스 유적', text: '유적이 있는 거점을 빼앗으면 병력 25명이 바로 합류합니다.', img: 'ruin' },
-        { name: '특수 거점', text: '포격 진지·보급 창고·감시탑은 전장에만 있고 병영·포탑·대장간으로 바꿀 수 없습니다. 빼앗는 순간 효가 내 편이 됩니다 — 먼저 잡는 쪽이 판을 쥡니다.', img: 'spgun2' },
+        { name: '특수 거점', text: '포격 진지·보급 창고·감시탑은 전장에만 놓입니다. 빼앗는 순간 효과가 내 편이 되고, 원하지 않으면 병력을 내고 병영·포탑·대장간으로 철거할 수 있습니다(특수 효과는 사라집니다).', img: 'spgun2' },
         { name: '전장 모양 ' + TPL.length + '종', text: TPL.map(function (t) { return t.name; }).join(' · ') + ' — 판마다 다른 모양이 나옵니다.', img: 'board_meadow' }
       ]
     },
@@ -489,6 +490,7 @@
   window.TFDATA = {
     FCOL: FCOL, TYPES: TYPES, CAPS: CAPS, GROW: GROW, UPCOST: UPCOST, TYPECOST: TYPECOST,
     UPGRADES: UPGRADES, upCost: upCost, CONTS: CONTS, CMDRS: CMDRS, cmdrOf: cmdrOf, FOES: FOES, PERSONAS: PERSONAS,
+    DEMOCOST: DEMOCOST,
     SKILLS: SKILLS, MODS: MODS, TPL: TPL, templateOf: templateOf,
     STAGES: STAGES, ACHS: ACHS, blankStats: blankStats, CODEX: CODEX,
     mulberry32: mulberry32, hashStr: hashStr, skirmishMap: skirmishMap, dailyMap: dailyMap,

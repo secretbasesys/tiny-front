@@ -716,8 +716,22 @@
       case 'aiFeint':
         A.sfx.send(20);
         break;
+      case 'slowed':
+        if (!S.seen.slowTip) {
+          S.seen.slowTip = 1; save();
+          coach('감시탑 반경을 지나는 부대는 파란 띠·모래시계가 붙고 15% 느려집니다', 3800);
+        }
+        break;
       case 'upgrade': A.sfx.upgrade(); S.stats.builds = (S.stats.builds || 0) + 1; break;
       case 'build': A.sfx.build(); S.stats.builds = (S.stats.builds || 0) + 1; break;
+      case 'demolish':
+        A.sfx.build();
+        S.stats.builds = (S.stats.builds || 0) + 1;
+        saveRun();
+        setTimeout(function () {
+          if (UI.screen === 'play') coach(D.TYPES[d.prev].name + ' → ' + D.TYPES[d.type].name + ' 철거 — 특수 효과는 사라졌습니다', 3000);
+        }, 320);
+        break;
       case 'horn': A.sfx.horn(); S.stats.hornUses = (S.stats.hornUses || 0) + 1; break;
       case 'bombCall': A.sfx.cannon(); break;
       case 'bombHit': A.sfx.cannon(); break;
@@ -814,6 +828,28 @@
       if (res.mode === 'daily') bh += '<div class="rb dim">특수 거점 — ' + D.TYPES[g.stage.dailySpecial || 4].name + '</div>';
       rb.innerHTML = bh;
       rb.classList.toggle('hidden', !bh);
+    }
+    // battle report: who held the other side, and how they fought
+    var rf = $('resFoe');
+    if (rf) {
+      var me = g.cmdr || D.cmdrOf(S.cmdr);
+      var foes = res.foes || [];
+      var fh = '';
+      if (foes.length) {
+        fh = '<div class="rf-row">' +
+          '<div class="rf me">' + (ASSETS[me.img] ? '<img src="' + ASSETS[me.img] + '" alt="">' : '') +
+          '<b>' + me.name.split(' ').pop() + '</b><span>내 지휘관</span></div>' +
+          '<div class="rf-vs">대</div>' +
+          foes.map(function (f) {
+            var col = (D.FCOL[f.fac] || D.FCOL[2]).main;
+            return '<div class="rf foe">' + (ASSETS[f.img] ? '<img src="' + ASSETS[f.img] + '" alt="" style="border-color:' + col + '">' : '') +
+              '<b>' + f.name + '</b><span style="color:' + col + '">' + f.pName + '</span></div>';
+          }).join('') +
+          '</div>' +
+          '<div class="rf-note">' + foes.map(function (f) { return '적 ' + f.name + ' · ' + f.pName + ' — ' + f.pDesc; }).join('<br>') + '</div>';
+      }
+      rf.innerHTML = fh;
+      rf.classList.toggle('hidden', !fh);
     }
     var st = g.stage;
     var obj2 = st.star2 ? (st.star2.type === 'time' ? fmtTime(st.star2.v) + ' 안에 승리' : '') : '';

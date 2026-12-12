@@ -174,12 +174,40 @@
 
   E.setType = function (n, type) {
     if (!G || !G.running || n.owner !== 1 || n.type === type) return false;
+    if (n.type >= 4) return false;          // battlefield-only sites are torn down, not rebuilt
     if (n.units < typeCostOf()) return false;
     n.units -= typeCostOf();
     n.type = type;
     n.hitT = 0.4;
     E.fx('ring', n.x, n.y, 0.5, { r: 30, col: '#ffe6a3' });
     E.event('build', { node: n, type: type });
+    return true;
+  };
+
+  /* A special outpost can be torn down into a normal building for a price.
+     Its battlefield effect ends for good, but the player is no longer stuck with
+     a watchtower or battery sitting on a spot they need for production. */
+  function demoCostOf() {
+    var c = D.DEMOCOST;
+    if (G.cmdr && G.cmdr.mod.typeCost) c = Math.ceil(c * G.cmdr.mod.typeCost);
+    return c;
+  }
+  E.demoCostOf = demoCostOf;
+
+  E.demolish = function (n, type) {
+    if (!G || !G.running || n.owner !== 1 || n.type < 4) return false;
+    var nt = type == null ? 0 : type | 0;
+    if (nt < 0 || nt > 3) return false;
+    if (n.units < demoCostOf()) return false;
+    var prev = n.type;
+    n.units -= demoCostOf();
+    n.type = nt;
+    n.hitT = 0.5;
+    n.plant = 0;
+    E.fx('puff', n.x, n.y, 0.6, { r: 30, col: '#e6d6bc' });
+    E.fx('shards', n.x, n.y, 0.7, { r: 24, col: '#b98b55', col2: '#efe0c2' });
+    E.fx('text', n.x, n.y - 0.07, 0.9, { text: '철거', col: '#ffe1a0', size: 16 });
+    E.event('demolish', { node: n, prev: prev, type: nt });
     return true;
   };
 
@@ -417,6 +445,14 @@
       kills: G.kills, captured: G.captured, lost: G.lost,
       nodes: G.nodes.filter(function (n) { return n.owner === 1; }).length,
       mode: G.mode, stageId: st.id, stage: st,
+      cmdr: G.cmdr ? G.cmdr.key : '',
+      foes: Object.keys(G.ai).map(function (f) {
+        var fac = +f, pk = G.aiP[fac], pe = D.PERSONAS[pk];
+        return {
+          fac: fac, name: (D.FOES[fac] && D.FOES[fac].name) || '적', img: (D.FOES[fac] && D.FOES[fac].img) || '',
+          persona: pk, pName: pe ? pe.name : '', pDesc: pe ? pe.desc : ''
+        };
+      }),
       obj2: win && st.star2 ? G.t <= st.star2.v : false,
       obj3: win && st.star3 ? (st.star3.type === 'hold' ? G.lost === 0 :
         G.nodes.filter(function (n) { return n.owner === 1; }).length >= st.star3.v) : false
@@ -755,6 +791,7 @@
       if (inRune(g)) spd *= 1.6;
       var wSlow = watchSlow(g);
       if (wSlow) spd *= (1 - wSlow);
+      if (wSlow && !G.slowSeen) { G.slowSeen = true; E.event('slowed', { n: g.n, by: g.owner }); }
       var dxPx = (g.tx - g.x) * L.pw, dyPx = (g.ty - g.y) * L.ph;
       var dist = Math.hypot(dxPx, dyPx);
       if (dist <= spd * dt + 4) {
@@ -873,13 +910,15 @@
         return { id: n.id, owner: n.owner, units: Math.round(n.units), level: n.level, type: n.type, x: n.x, y: n.y, ruin: n.ruin };
       }),
       personas: G.aiP,
-      groups: G.groups.map(function (g) { return { owner: g.owner, n: g.n, x: g.x, y: g.y, tx: g.tx, ty: g.ty }; }),
+      groups: G.groups.map(function (g) { return { owner: g.owner, n: g.n, x: g.x, y: g.y, tx: g.tx, ty: g.ty, slow: watchSlow(g) }; }),
       skills: { horn: G.skills.horn.cd, hornAct: G.skills.horn.act, bomb: G.skills.bomb.cd },
       kills: G.kills, captured: G.captured, lost: G.lost,
       sel: G.sel.length, hover: G.hover ? G.hover.id : null,
       menu: G.menu ? G.menu.node.id : null, armed: G.armed,
       mode: G.mode, stage: G.stage.id, round: G.round || 0,
       cmdr: G.cmdr ? G.cmdr.key : '',
+      demoCost: demoCostOf(),
+      persona: G.aiP || {},
       press: G.press
     };
   };

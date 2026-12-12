@@ -43,12 +43,13 @@
         var n = g.menu.node;
         var ok = false;
         if (it.k === 'up') ok = E.upgrade(n);
-        else if (n.type >= 4) ok = false;
+        else if (n.type >= 4) ok = E.demolish(n, it.k === 'b' ? 1 : it.k === 't' ? 2 : 3);
         else if (it.k === 'b') ok = E.setType(n, 1);
         else if (it.k === 't') ok = E.setType(n, 2);
         else if (it.k === 'f') ok = E.setType(n, 3);
         if (!ok) {
-          if (n.type >= 4) UI.toast(D.TYPES[n.type].name + '는 전환할 수 없습니다 — 승급만 됩니다');
+          if (n.type >= 4) UI.toast((it.k === 'up' && n.level >= 3 ? '이미 최대 레벨입니다' :
+            '병력이 모자랍니다 — 철거에는 ' + E.demoCostOf() + '명이 필요합니다'));
           else UI.toast(it.k === 'up' && n.level >= 3 ? '이미 최대 레벨입니다' : '병력이 모자랍니다');
         }
         R.setMenu(g, null);
@@ -131,7 +132,7 @@
         var tips = [];
         tips.push(D.TYPES[n.type].name + ' · 병력 ' + Math.floor(n.units) + ' · Lv' + n.level);
         UI.coach(tips.join(' · ') + (n.type >= 4
-          ? ' — 승급만 됩니다 (특수 거점)'
+          ? ' — 승급하거나, 병력을 내고 일반 건물로 철거할 수 있습니다.'
           : ' — 승급·건물 전환은 동그라미를 누르세요.'), 3200);
       }
     }

@@ -4,7 +4,8 @@
   var D = window.TFDATA;
   var R = {
     cv: null, ctx: null, w: 0, h: 0, dpr: 1,
-    imgs: {}, tint: {}, t: 0, lay: null, ready: 0
+    imgs: {}, tint: {}, t: 0, lay: null, ready: 0,
+    dbg: { slow: 0, scan: 0, demo: 0 }
   };
   var ASSETS = window.TF_ASSETS || {};
   var NAMES = Object.keys(ASSETS);
@@ -447,6 +448,31 @@
       ctx.restore();
     }
 
+    // a watchtower that has spotted an enemy column sweeps its radius on the board
+    var scanning = false;
+    if (n.type === 6 && n.owner !== 0 && G.groups && G.groups.length) {
+      var reach = R.lay.minDim * 0.34;
+      for (var gi = 0; gi < G.groups.length; gi++) {
+        var gg = G.groups[gi];
+        if (gg.owner === n.owner) continue;
+        var gpz = R.nodePos(gg);
+        if (Math.hypot(gpz.x - p.x, gpz.y - p.y) <= reach) { scanning = true; break; }
+      }
+    }
+    if (scanning) {
+      var mz = R.spZone(6);
+      R.dbg.scan++;
+      ctx.save();
+      var sp2 = 0.55 + 0.25 * Math.sin(t * 3.2);
+      ctx.beginPath(); ctx.ellipse(p.x, p.y, mz.rx, mz.ry, 0, 0, 6.2832);
+      ctx.fillStyle = 'rgba(116,212,242,' + (0.07 + 0.04 * Math.sin(t * 3.2)) + ')'; ctx.fill();
+      ctx.strokeStyle = 'rgba(150,232,250,' + sp2 + ')';
+      ctx.lineWidth = 2.4;
+      ctx.setLineDash([13, 11]); ctx.lineDashOffset = -t * 42;
+      ctx.beginPath(); ctx.ellipse(p.x, p.y, mz.rx, mz.ry, 0, 0, 6.2832); ctx.stroke();
+      ctx.restore();
+    }
+
     // sprite
     if (im && im.complete && im.width) {
       var ih = r * 2.32, iw = ih * (im.width / im.height);
@@ -465,7 +491,17 @@
     }
 
     // special outpost badge
-    if (n.type >= 4) drawSpBadge(ctx, p.x - r * 0.92, p.y - r * 0.95, Math.max(7.5, r * 0.3), n.type);
+    if (n.type >= 4) {
+      drawSpBadge(ctx, p.x - r * 0.92, p.y - r * 0.95, Math.max(7.5, r * 0.3), n.type);
+      if (scanning) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(160,238,255,' + (0.55 + 0.35 * Math.sin(t * 6)) + ')';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(p.x - r * 0.92, p.y - r * 0.95, Math.max(7.5, r * 0.3) + 4 + 2 * Math.sin(t * 6), 0, 6.2832);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
 
     // banner flag
     if (n.owner !== 0) {
@@ -601,6 +637,30 @@
     }
   }
 
+  function drawSlowTag(ctx, x, y, rad, t) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(9,26,40,.8)';
+    ctx.beginPath(); ctx.arc(x, y, rad, 0, 6.2832); ctx.fill();
+    ctx.strokeStyle = 'rgba(130,224,252,' + (0.7 + 0.3 * Math.sin(t * 5)) + ')';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(x, y, rad, 0, 6.2832); ctx.stroke();
+    // hourglass: the column is being dragged down
+    ctx.fillStyle = '#a9ecff';
+    ctx.fillRect(x - rad * 0.46, y - rad * 0.46, rad * 0.92, rad * 0.18);
+    ctx.fillRect(x - rad * 0.46, y + rad * 0.28, rad * 0.92, rad * 0.18);
+    ctx.beginPath();
+    ctx.moveTo(x - rad * 0.4, y - rad * 0.32);
+    ctx.lineTo(x + rad * 0.4, y - rad * 0.32);
+    ctx.lineTo(x, y + rad * 0.02);
+    ctx.closePath(); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(x - rad * 0.4, y + rad * 0.32);
+    ctx.lineTo(x + rad * 0.4, y + rad * 0.32);
+    ctx.lineTo(x, y - rad * 0.02);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
   /* --- marching groups --- */
   function drawGroup(ctx, G, g) {
     var L = R.lay;
@@ -635,6 +695,26 @@
       ctx.ellipse(x - ux * sp * n * 0.6, y - uy * sp * n * 0.6 + L.unitH * 0.3, sp * n * 0.7, L.unitH * 0.18, Math.atan2(uy, ux), 0, 6.2832);
       ctx.fill();
       ctx.globalAlpha = 1;
+    }
+    // spotted by a watchtower: blue band under the column + an eye over the head
+    var slow = (window.TF && window.TF.slowOf) ? window.TF.slowOf(g) : 0;
+    if (slow > 0) {
+      var cxx = x - ux * sp * (n - 1) * 0.5, cyy = y - uy * sp * (n - 1) * 0.5 + L.unitH * 0.34;
+      var cang = Math.atan2(uy, ux);
+      ctx.save();
+      ctx.translate(cxx, cyy);
+      ctx.rotate(cang);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, sp * n * 0.5 + L.unitH * 0.42, L.unitH * 0.27, 0, 0, 6.2832);
+      ctx.fillStyle = 'rgba(110,214,246,' + (0.16 + 0.05 * Math.sin(R.t * 5)) + ')'; ctx.fill();
+      ctx.strokeStyle = 'rgba(132,226,252,' + (0.65 + 0.2 * Math.sin(R.t * 5)) + ')';
+      ctx.lineWidth = 2.8;
+      ctx.setLineDash([9, 7]); ctx.lineDashOffset = -R.t * 26;
+      ctx.stroke();
+      ctx.restore();
+      var er = Math.max(6.5, L.unitH * 0.3);
+      drawSlowTag(ctx, cxx, cyy - L.unitH * 1.05, er, R.t);
+      R.dbg.slow++;
     }
     for (var i = n - 1; i >= 0; i--) {
       var bx = x - ux * sp * i + px * ((i % 2) ? sp * 0.55 : -sp * 0.55) * (i ? 1 : 0);
@@ -858,7 +938,7 @@
   R.menuStyle = {
     fill: '#fff9ec', ink: '#171008', border: '#2b1a0a', ring: 'rgba(22,13,4,.55)',
     offFill: '#d8ccb2', offInk: '#3f362a', offBorder: 'rgba(74,62,44,.9)',
-    cost: '#8a5300', offCost: '#4a4136'
+    cost: '#8a5300', offCost: '#4a4136', demo: '#9c3f16'
   };
   function upCostFor(n) {
     return (window.TF && window.TF.upCostOf) ? window.TF.upCostOf(n) : D.UPCOST[n.level];
@@ -866,19 +946,18 @@
   function typeCostFor() {
     return (window.TF && window.TF.typeCostOf) ? window.TF.typeCostOf() : D.TYPECOST;
   }
+  function demoCostFor() {
+    return (window.TF && window.TF.demoCostOf) ? window.TF.demoCostOf() : D.DEMOCOST;
+  }
   function menuItems(n) {
     var items = [];
     items.push({ k: 'up', label: n.level >= 3 ? '최대' : '승급', cost: n.level >= 3 ? 0 : upCostFor(n) });
-    if (n.type >= 4) {
-      // battlefield-only sites: the building name stays, the price line says it is fixed
-      items.push({ k: 'b', label: '병영', cost: 0, lock: true });
-      items.push({ k: 't', label: '포탑', cost: 0, lock: true });
-      items.push({ k: 'f', label: '대장간', cost: 0, lock: true });
-    } else {
-      items.push({ k: 'b', label: '병영', cost: typeCostFor() });
-      items.push({ k: 't', label: '포탑', cost: typeCostFor() });
-      items.push({ k: 'f', label: '대장간', cost: typeCostFor() });
-    }
+    // Battlefield-only sites keep their name but can be torn down into a normal building.
+    var demo = n.type >= 4;
+    var bc = demo ? demoCostFor() : typeCostFor();
+    items.push({ k: 'b', label: '병영', cost: bc, demo: demo });
+    items.push({ k: 't', label: '포탑', cost: bc, demo: demo });
+    items.push({ k: 'f', label: '대장간', cost: bc, demo: demo });
     return items;
   }
   R.menuLayout = function (n) {
@@ -955,9 +1034,9 @@
       ctx.font = '700 ' + fs + 'px ' + FONT;
       ctx.fillText(it.item.label, 0, -fs * 0.66);
       if (it.item.cost) {
-        ctx.font = '800 ' + (fs * 0.9) + 'px ' + NUM.replace('{S}', fs * 0.9);
-        ctx.fillStyle = on ? S.cost : S.offCost;
-        ctx.fillText(it.item.cost + '', 0, fs * 0.82);
+        ctx.font = '800 ' + (fs * (it.item.demo ? 0.72 : 0.9)) + 'px ' + NUM.replace('{S}', fs * (it.item.demo ? 0.72 : 0.9));
+        ctx.fillStyle = on ? (it.item.demo ? S.demo : S.cost) : S.offCost;
+        ctx.fillText(it.item.demo ? '철거 ' + it.item.cost : it.item.cost + '', 0, fs * 0.82);
       } else if (it.item.lock) {
         ctx.font = '700 ' + (fs * 0.72) + 'px ' + FONT;
         ctx.fillStyle = S.offCost;
@@ -980,7 +1059,7 @@
   }
   function canDo(n, it) {
     if (it.k === 'up') return n.level < 3 && n.units >= (upCostFor(n) || 999);
-    if (n.type >= 4) return false;
+    if (n.type >= 4) return n.units >= demoCostFor();
     if (it.k === 'b' && n.type === 1) return false;
     if (it.k === 't' && n.type === 2) return false;
     if (it.k === 'f' && n.type === 3) return false;
@@ -992,6 +1071,7 @@
   R.draw = function (G, dt) {
     var ctx = R.ctx;
     R.t += dt;
+    R.dbg.slow = 0; R.dbg.scan = 0;
     var L = R.lay;
     var bg = R.buildBg(G);
     var sx = 0, sy = 0;

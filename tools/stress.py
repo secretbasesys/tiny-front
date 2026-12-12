@@ -79,6 +79,23 @@ window.__stress = function () {
       ck('special not convertible', TF.setType(sp, 1) === false, sp.type);
     }
     clean('special');
+    // tearing a battlefield site down into a building is a separate, priced action
+    // (fresh game: the battle above may already be over, and demolish only runs in a live one)
+    TFUI.startCampaign(3);
+    {
+      const Gd = TF.raw();
+      const sp = Gd.nodes.find(x => x.type >= 4);
+      ck('demolition target exists', !!sp, sp && sp.type);
+      if (sp) {
+        sp.owner = 1; sp.units = 90;
+        const lv0 = sp.level;
+        ck('special demolition works', TF.demolish(sp, 1) === true && sp.type === 1, sp.type);
+        ck('demolition keeps level', sp.level === lv0, sp.level);
+        ck('demolition priced', Math.abs(sp.units - (90 - TF.demoCostOf())) < 0.01, sp.units);
+        for (let k = 0; k < 10; k++) { TF.update(0.05); TFR.draw(Gd, 0.016); out.frames++; }
+        clean('demolition');
+      }
+    }
   }
   TFUI.startCampaign(3);
   {
@@ -114,6 +131,11 @@ window.__stress = function () {
       const col = { owner: 2, n: 20, x: watch.x, y: watch.y, tx: watch.x + 0.02, ty: watch.y,
         target: G5.nodes[0], horn: false, seed: 1, alive: true };
       ck('watch slows enemy column', TF.slowOf(col) > 0.1, TF.slowOf(col));
+      // the spotted column draws its blue band + hourglass, and the tower sweeps its zone
+      G5.groups.push(col);
+      TFR.draw(G5, 0.016);
+      ck('slow marker drawn', TFR.dbg.slow >= 1, TFR.dbg.slow);
+      ck('watch zone sweep drawn', TFR.dbg.scan >= 1, TFR.dbg.scan);
     }
   }
   // upgrade / build / turret / bombard on a real stage

@@ -1,0 +1,1782 @@
+[
+ {
+  "check": "360 badge row hidden at start",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 title overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "360 7 building types",
+  "ok": true,
+  "info": "7"
+ },
+ {
+  "check": "360 3 special types",
+  "ok": true,
+  "info": "['gun', 'depot', 'watch']"
+ },
+ {
+  "check": "360 campaign places specials",
+  "ok": true,
+  "info": "{'types': 7, 'specials': ['gun', 'depot', 'watch'], 'stage3': 1, 'stage4': 1, 'stage5': 1, 'stage12': 3, 'free': 1, 'dailySp': 4, 'dailyNodes': 2, 'endless': 2, 'achs': 23}"
+ },
+ {
+  "check": "360 free map has specials",
+  "ok": true,
+  "info": "1"
+ },
+ {
+  "check": "360 daily has special condition",
+  "ok": true,
+  "info": "[4, 2]"
+ },
+ {
+  "check": "360 endless has specials",
+  "ok": true,
+  "info": "2"
+ },
+ {
+  "check": "360 achievements 23",
+  "ok": true,
+  "info": "23"
+ },
+ {
+  "check": "360 depot captured",
+  "ok": true,
+  "info": "{'id': 3, 'owner': 1, 'units': 17, 'level': 1, 'type': 5, 'x': 0.52, 'y': 0.5, 'ruin': False}"
+ },
+ {
+  "check": "360 capture plants a banner",
+  "ok": true,
+  "info": "0"
+ },
+ {
+  "check": "360 capture throws miniature shards",
+  "ok": true,
+  "info": "False"
+ },
+ {
+  "check": "360 spCaptures stat",
+  "ok": true,
+  "info": "1"
+ },
+ {
+  "check": "360 capture coach names the site",
+  "ok": true,
+  "info": "보급 창고 확보 — 주변 거점 생산 +40%"
+ },
+ {
+  "check": "360 special menu opens",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "360 special menu offers 3 demolitions",
+  "ok": true,
+  "info": "[['b', '병영', 30, True, 118.19392287999999, 319.1752848], ['t', '포탑', 30, True, 253.08927711999996, 319.1752848], ['f', '대장간', 30, True, 185.64159999999998, 385.18790495999997]]"
+ },
+ {
+  "check": "360 demolition priced above a normal build",
+  "ok": true,
+  "info": "[30, 30, 30]"
+ },
+ {
+  "check": "360 demolition blocked without troops",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 demolition toast names the price",
+  "ok": true,
+  "info": "병력이 모자랍니다 — 철거에는 30명이 필요합니다"
+ },
+ {
+  "check": "360 demolition turns the site into a barracks",
+  "ok": true,
+  "info": "{'t': 1, 'u': 61, 'l': 2}"
+ },
+ {
+  "check": "360 demolition takes its price in troops",
+  "ok": true,
+  "info": "[61, 30]"
+ },
+ {
+  "check": "360 demolition keeps the level",
+  "ok": true,
+  "info": "{'t': 1, 'u': 61, 'l': 2}"
+ },
+ {
+  "check": "360 demolition counted as a build",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 demolition coach explains the lost effect",
+  "ok": true,
+  "info": "보급 창고 → 병영 철거 — 특수 효과는 사라졌습니다"
+ },
+ {
+  "check": "360 demolished outpost upgrades",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "360 9 special>building demolitions work",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "360 enemy site untouched",
+  "ok": true,
+  "info": "False"
+ },
+ {
+  "check": "360 normal outpost cannot be demolished",
+  "ok": true,
+  "info": "False"
+ },
+ {
+  "check": "360 bram discounts demolition",
+  "ok": true,
+  "info": "[30, 24]"
+ },
+ {
+  "check": "360 normal build price unchanged",
+  "ok": true,
+  "info": "20"
+ },
+ {
+  "check": "360 depot raises supply +40%",
+  "ok": true,
+  "info": "[0.78, 1.0919999999999999]"
+ },
+ {
+  "check": "360 watch shields nearby +18%",
+  "ok": true,
+  "info": "[1.15, 1.3569999999999998]"
+ },
+ {
+  "check": "360 watch slows enemy column",
+  "ok": true,
+  "info": "0.15"
+ },
+ {
+  "check": "360 battery fires shells",
+  "ok": true,
+  "info": "{'seen': 36, 'left': 10}"
+ },
+ {
+  "check": "360 battery damages column",
+  "ok": true,
+  "info": "{'seen': 36, 'left': 10}"
+ },
+ {
+  "check": "360 battery holds fire without troops",
+  "ok": true,
+  "info": "0"
+ },
+ {
+  "check": "360 sweep selects 3 outposts",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "360 assault launches one column per outpost",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "360 assault stat",
+  "ok": true,
+  "info": "1"
+ },
+ {
+  "check": "360 assault coach line",
+  "ok": true,
+  "info": "일제 돌격 — 3거점에서 87명이 함께 밀어냅니다"
+ },
+ {
+  "check": "360 100% ratio empties sources",
+  "ok": true,
+  "info": "[0, 0, 0]"
+ },
+ {
+  "check": "360 campaign personas set",
+  "ok": true,
+  "info": "{'s1': 'aggr', 's3': 'turtle', 's6': 'feint', 's9': 'turtle', 's12': 'aggr', 'defTurtle': 1.08, 'defAggr': 1, 'waveTurtle': 0, 'waveAggr': 33, 'seedA': 'feint', 'seedB': 'feint'}"
+ },
+ {
+  "check": "360 turtle digs in",
+  "ok": true,
+  "info": "[1.08, 1]"
+ },
+ {
+  "check": "360 attacker keeps a wave, defender does not",
+  "ok": true,
+  "info": "[33, 0]"
+ },
+ {
+  "check": "360 free-map persona is seeded",
+  "ok": true,
+  "info": "{'s1': 'aggr', 's3': 'turtle', 's6': 'feint', 's9': 'turtle', 's12': 'aggr', 'defTurtle': 1.08, 'defAggr': 1, 'waveTurtle': 0, 'waveAggr': 33, 'seedA': 'feint', 'seedB': 'feint'}"
+ },
+ {
+  "check": "360 feinter baits then strikes",
+  "ok": true,
+  "info": "[True, True]"
+ },
+ {
+  "check": "360 attacker throws an all-out wave",
+  "ok": true,
+  "info": "[1, [[47, 46]]]"
+ },
+ {
+  "check": "360 report win stage 1",
+  "ok": true,
+  "info": "True"
+ },
+ {
+  "check": "360 report carries the rival",
+  "ok": true,
+  "info": "[{'fac': 2, 'name': '카를', 'img': 'cap_red', 'persona': 'aggr', 'pName': '공세', 'pDesc': '정면으로 크게 밀어붙입니다. 수비는 얇습니다.'}]"
+ },
+ {
+  "check": "360 report row shows both commanders",
+  "ok": true,
+  "info": "[2, False]"
+ },
+ {
+  "check": "360 report names rival + persona + line",
+  "ok": true,
+  "info": "레오내 지휘관대카를공세적 카를 · 공세 — 정면으로 크게 밀어붙입니다. 수비는 얇습니다."
+ },
+ {
+  "check": "360 report keeps my commander",
+  "ok": true,
+  "info": "레오내 지휘관대카를공세적 카를 · 공세 — 정면으로 크게 밀어붙입니다. 수비는 얇습니다."
+ },
+ {
+  "check": "360 3-way report lists both rivals",
+  "ok": true,
+  "info": "[{'fac': 2, 'name': '카를', 'img': 'cap_red', 'persona': 'aggr', 'pName': '공세', 'pDesc': '정면으로 크게 밀어붙입니다. 수비는 얇습니다.'}, {'fac': 3, 'name': '세이', 'img': 'cap_purple', 'persona': 'feint', 'pName': '양동', 'pDesc': '약한 곳을 찌르는 척하다가 빈 곳을 칩니다.'}]"
+ },
+ {
+  "check": "360 3-way report row fits 3 portraits",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "360 3-way report describes each persona",
+  "ok": true,
+  "info": "레오내 지휘관대카를공세세이양동적 카를 · 공세 — 정면으로 크게 밀어붙입니다. 수비는 얇습니다.적 세이 · 양동 — 약한 곳을 찌르는 척하다가 빈 곳을 칩니다."
+ },
+ {
+  "check": "360 finale report lists two rivals",
+  "ok": true,
+  "info": "[{'fac': 2, 'name': '카를', 'img': 'cap_red', 'persona': 'feint', 'pName': '양동', 'pDesc': '약한 곳을 찌르는 척하다가 빈 곳을 칩니다.'}, {'fac': 3, 'name': '세이', 'img': 'cap_purple', 'persona': 'turtle', 'pName': '수성', 'pDesc': '거점을 두껍게 지키고 승급합니다. 뚫으려면 화력을 모으세요.'}]"
+ },
+ {
+  "check": "360 endless report carries the rival",
+  "ok": true,
+  "info": "[[{'fac': 2, 'name': '카를', 'img': 'cap_red', 'persona': 'aggr', 'pName': '공세', 'pDesc': '정면으로 크게 밀어붙입니다. 수비는 얇습니다.'}], 2]"
+ },
+ {
+  "check": "360 defeat keeps the report",
+  "ok": true,
+  "info": "[True, '패배', '레오내 지휘관대카를수성세이공세적 카를 · 수성 — 거점을 두껍게 지키고 승급합니다. 뚫으려면 화력을 모으세요.적 세이 · 공세 — 정면으로 크게 밀어붙입니다. 수비는 얇습니다.']"
+ },
+ {
+  "check": "360 result card overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "360 watch slows an enemy column inside",
+  "ok": true,
+  "info": "0.15"
+ },
+ {
+  "check": "360 column outside stays at full speed",
+  "ok": true,
+  "info": "0"
+ },
+ {
+  "check": "360 state exposes the slow",
+  "ok": true,
+  "info": "[0.15, 0]"
+ },
+ {
+  "check": "360 spotted column draws a marker",
+  "ok": true,
+  "info": "{'slow': 1, 'scan': 1, 'demo': 0}"
+ },
+ {
+  "check": "360 active tower sweeps its zone",
+  "ok": true,
+  "info": "{'slow': 1, 'scan': 1, 'demo': 0}"
+ },
+ {
+  "check": "360 scan ring is visible on the board",
+  "ok": true,
+  "info": "{'hits': 20, 'n': 40}"
+ },
+ {
+  "check": "360 no column, no scan/band",
+  "ok": true,
+  "info": "{'slow': 0, 'scan': 0, 'demo': 0}"
+ },
+ {
+  "check": "360 daily screen names its special site",
+  "ok": true,
+  "info": "오늘의 특수 거점 — 포격 진지주변 적 행군을 큰 포탄으로 자동 포격합니다. 빼앗으면 사격이 내 편이 됩니다. 원하지 않으면 철거해 일반 건물로 바꿀 수 있습니다."
+ },
+ {
+  "check": "360 daily keeps 2 modifiers",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 daily overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "360 four endless medals",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 medals light up with the record",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 endless streak line",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 endless overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "360 title carries earned badges",
+  "ok": true,
+  "info": "['오늘의 전선 3일 연승', '끝없는 전선 10R 은장', '무손실 연승 4']"
+ },
+ {
+  "check": "360 title with badges overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "360 endless round clears",
+  "ok": true,
+  "info": "{'over': True, 'win': True, 'badges': '새 배지 — 5R 청동 훈장무손실 연승 1', 'round': '최고 5라운드 · 연승 1', 'best': 5, 'badge5': True}"
+ },
+ {
+  "check": "360 new badge recorded",
+  "ok": true,
+  "info": "{'over': True, 'win': True, 'badges': '새 배지 — 5R 청동 훈장무손실 연승 1', 'round': '최고 5라운드 · 연승 1', 'best': 5, 'badge5': True}"
+ },
+ {
+  "check": "360 result shows the badge",
+  "ok": true,
+  "info": "새 배지 — 5R 청동 훈장무손실 연승 1"
+ },
+ {
+  "check": "360 result shows best round + streak",
+  "ok": true,
+  "info": "최고 5라운드 · 연승 1"
+ },
+ {
+  "check": "360 daily streak continues",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "360 daily result shows the streak",
+  "ok": true,
+  "info": "오늘의 전선 3일 연승특수 거점 — 포격 진지"
+ },
+ {
+  "check": "360 resume button appears",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "360 resume restores special site",
+  "ok": true,
+  "info": "{'o': 1, 't': 5}"
+ },
+ {
+  "check": "360 demolition applied before save",
+  "ok": true,
+  "info": "{'ok': True, 't': 3}"
+ },
+ {
+  "check": "360 resume restores the demolished building",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "360 battle overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "360 fps>=50",
+  "ok": true,
+  "info": "[60.0, 60.0, 60.0]"
+ },
+ {
+  "check": "360 canvas transform clean",
+  "ok": true,
+  "info": "none"
+ },
+ {
+  "check": "360 console errors 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "390 badge row hidden at start",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "390 title overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "390 7 building types",
+  "ok": true,
+  "info": "7"
+ },
+ {
+  "check": "390 3 special types",
+  "ok": true,
+  "info": "['gun', 'depot', 'watch']"
+ },
+ {
+  "check": "390 campaign places specials",
+  "ok": true,
+  "info": "{'types': 7, 'specials': ['gun', 'depot', 'watch'], 'stage3': 1, 'stage4': 1, 'stage5': 1, 'stage12': 3, 'free': 1, 'dailySp': 4, 'dailyNodes': 2, 'endless': 2, 'achs': 23}"
+ },
+ {
+  "check": "390 free map has specials",
+  "ok": true,
+  "info": "1"
+ },
+ {
+  "check": "390 daily has special condition",
+  "ok": true,
+  "info": "[4, 2]"
+ },
+ {
+  "check": "390 endless has specials",
+  "ok": true,
+  "info": "2"
+ },
+ {
+  "check": "390 achievements 23",
+  "ok": true,
+  "info": "23"
+ },
+ {
+  "check": "390 depot captured",
+  "ok": true,
+  "info": "{'id': 3, 'owner': 1, 'units': 17, 'level': 1, 'type': 5, 'x': 0.52, 'y': 0.5, 'ruin': False}"
+ },
+ {
+  "check": "390 capture plants a banner",
+  "ok": true,
+  "info": "0"
+ },
+ {
+  "check": "390 capture throws miniature shards",
+  "ok": true,
+  "info": "False"
+ },
+ {
+  "check": "390 spCaptures stat",
+  "ok": true,
+  "info": "1"
+ },
+ {
+  "check": "390 capture coach names the site",
+  "ok": true,
+  "info": "보급 창고 확보 — 주변 거점 생산 +40%"
+ },
+ {
+  "check": "390 special menu opens",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "390 special menu offers 3 demolitions",
+  "ok": true,
+  "info": "[['b', '병영', 30, True, 128.29571848, 410.2487108], ['t', '포탑', 30, True, 273.97148152, 410.2487108], ['f', '대장간', 30, True, 201.1336, 481.53685016]]"
+ },
+ {
+  "check": "390 demolition priced above a normal build",
+  "ok": true,
+  "info": "[30, 30, 30]"
+ },
+ {
+  "check": "390 demolition blocked without troops",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "390 demolition toast names the price",
+  "ok": true,
+  "info": "병력이 모자랍니다 — 철거에는 30명이 필요합니다"
+ },
+ {
+  "check": "390 demolition turns the site into a barracks",
+  "ok": true,
+  "info": "{'t': 1, 'u': 61, 'l': 2}"
+ },
+ {
+  "check": "390 demolition takes its price in troops",
+  "ok": true,
+  "info": "[61, 30]"
+ },
+ {
+  "check": "390 demolition keeps the level",
+  "ok": true,
+  "info": "{'t': 1, 'u': 61, 'l': 2}"
+ },
+ {
+  "check": "390 demolition counted as a build",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "390 demolition coach explains the lost effect",
+  "ok": true,
+  "info": "보급 창고 → 병영 철거 — 특수 효과는 사라졌습니다"
+ },
+ {
+  "check": "390 demolished outpost upgrades",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "390 9 special>building demolitions work",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "390 enemy site untouched",
+  "ok": true,
+  "info": "False"
+ },
+ {
+  "check": "390 normal outpost cannot be demolished",
+  "ok": true,
+  "info": "False"
+ },
+ {
+  "check": "390 bram discounts demolition",
+  "ok": true,
+  "info": "[30, 24]"
+ },
+ {
+  "check": "390 normal build price unchanged",
+  "ok": true,
+  "info": "20"
+ },
+ {
+  "check": "390 depot raises supply +40%",
+  "ok": true,
+  "info": "[0.78, 1.0919999999999999]"
+ },
+ {
+  "check": "390 watch shields nearby +18%",
+  "ok": true,
+  "info": "[1.15, 1.3569999999999998]"
+ },
+ {
+  "check": "390 watch slows enemy column",
+  "ok": true,
+  "info": "0.15"
+ },
+ {
+  "check": "390 battery fires shells",
+  "ok": true,
+  "info": "{'seen': 21, 'left': 21}"
+ },
+ {
+  "check": "390 battery damages column",
+  "ok": true,
+  "info": "{'seen': 21, 'left': 21}"
+ },
+ {
+  "check": "390 battery holds fire without troops",
+  "ok": true,
+  "info": "0"
+ },
+ {
+  "check": "390 sweep selects 3 outposts",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "390 assault launches one column per outpost",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "390 assault stat",
+  "ok": true,
+  "info": "1"
+ },
+ {
+  "check": "390 assault coach line",
+  "ok": true,
+  "info": "일제 돌격 — 3거점에서 87명이 함께 밀어냅니다"
+ },
+ {
+  "check": "390 100% ratio empties sources",
+  "ok": true,
+  "info": "[0, 0, 0]"
+ },
+ {
+  "check": "390 campaign personas set",
+  "ok": true,
+  "info": "{'s1': 'aggr', 's3': 'turtle', 's6': 'feint', 's9': 'turtle', 's12': 'aggr', 'defTurtle': 1.08, 'defAggr': 1, 'waveTurtle': 0, 'waveAggr': 33, 'seedA': 'feint', 'seedB': 'feint'}"
+ },
+ {
+  "check": "390 turtle digs in",
+  "ok": true,
+  "info": "[1.08, 1]"
+ },
+ {
+  "check": "390 attacker keeps a wave, defender does not",
+  "ok": true,
+  "info": "[33, 0]"
+ },
+ {
+  "check": "390 free-map persona is seeded",
+  "ok": true,
+  "info": "{'s1': 'aggr', 's3': 'turtle', 's6': 'feint', 's9': 'turtle', 's12': 'aggr', 'defTurtle': 1.08, 'defAggr': 1, 'waveTurtle': 0, 'waveAggr': 33, 'seedA': 'feint', 'seedB': 'feint'}"
+ },
+ {
+  "check": "390 feinter baits then strikes",
+  "ok": true,
+  "info": "[True, True]"
+ },
+ {
+  "check": "390 attacker throws an all-out wave",
+  "ok": true,
+  "info": "[1, [[46, 46]]]"
+ },
+ {
+  "check": "390 report win stage 1",
+  "ok": true,
+  "info": "True"
+ },
+ {
+  "check": "390 report carries the rival",
+  "ok": true,
+  "info": "[{'fac': 2, 'name': '카를', 'img': 'cap_red', 'persona': 'aggr', 'pName': '공세', 'pDesc': '정면으로 크게 밀어붙입니다. 수비는 얇습니다.'}]"
+ },
+ {
+  "check": "390 report row shows both commanders",
+  "ok": true,
+  "info": "[2, False]"
+ },
+ {
+  "check": "390 report names rival + persona + line",
+  "ok": true,
+  "info": "레오내 지휘관대카를공세적 카를 · 공세 — 정면으로 크게 밀어붙입니다. 수비는 얇습니다."
+ },
+ {
+  "check": "390 report keeps my commander",
+  "ok": true,
+  "info": "레오내 지휘관대카를공세적 카를 · 공세 — 정면으로 크게 밀어붙입니다. 수비는 얇습니다."
+ },
+ {
+  "check": "390 3-way report lists both rivals",
+  "ok": true,
+  "info": "[{'fac': 2, 'name': '카를', 'img': 'cap_red', 'persona': 'aggr', 'pName': '공세', 'pDesc': '정면으로 크게 밀어붙입니다. 수비는 얇습니다.'}, {'fac': 3, 'name': '세이', 'img': 'cap_purple', 'persona': 'feint', 'pName': '양동', 'pDesc': '약한 곳을 찌르는 척하다가 빈 곳을 칩니다.'}]"
+ },
+ {
+  "check": "390 3-way report row fits 3 portraits",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "390 3-way report describes each persona",
+  "ok": true,
+  "info": "레오내 지휘관대카를공세세이양동적 카를 · 공세 — 정면으로 크게 밀어붙입니다. 수비는 얇습니다.적 세이 · 양동 — 약한 곳을 찌르는 척하다가 빈 곳을 칩니다."
+ },
+ {
+  "check": "390 finale report lists two rivals",
+  "ok": true,
+  "info": "[{'fac': 2, 'name': '카를', 'img': 'cap_red', 'persona': 'feint', 'pName': '양동', 'pDesc': '약한 곳을 찌르는 척하다가 빈 곳을 칩니다.'}, {'fac': 3, 'name': '세이', 'img': 'cap_purple', 'persona': 'turtle', 'pName': '수성', 'pDesc': '거점을 두껍게 지키고 승급합니다. 뚫으려면 화력을 모으세요.'}]"
+ },
+ {
+  "check": "390 endless report carries the rival",
+  "ok": true,
+  "info": "[[{'fac': 2, 'name': '카를', 'img': 'cap_red', 'persona': 'aggr', 'pName': '공세', 'pDesc': '정면으로 크게 밀어붙입니다. 수비는 얇습니다.'}], 2]"
+ },
+ {
+  "check": "390 defeat keeps the report",
+  "ok": true,
+  "info": "[True, '패배', '레오내 지휘관대카를수성세이공세적 카를 · 수성 — 거점을 두껍게 지키고 승급합니다. 뚫으려면 화력을 모으세요.적 세이 · 공세 — 정면으로 크게 밀어붙입니다. 수비는 얇습니다.']"
+ },
+ {
+  "check": "390 result card overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "390 watch slows an enemy column inside",
+  "ok": true,
+  "info": "0.15"
+ },
+ {
+  "check": "390 column outside stays at full speed",
+  "ok": true,
+  "info": "0"
+ },
+ {
+  "check": "390 state exposes the slow",
+  "ok": true,
+  "info": "[0.15, 0]"
+ },
+ {
+  "check": "390 spotted column draws a marker",
+  "ok": true,
+  "info": "{'slow': 1, 'scan': 1, 'demo': 0}"
+ },
+ {
+  "check": "390 active tower sweeps its zone",
+  "ok": true,
+  "info": "{'slow': 1, 'scan': 1, 'demo': 0}"
+ },
+ {
+  "check": "390 scan ring is visible on the board",
+  "ok": true,
+  "info": "{'hits': 23, 'n': 40}"
+ },
+ {
+  "check": "390 no column, no scan/band",
+  "ok": true,
+  "info": "{'slow': 0, 'scan': 0, 'demo': 0}"
+ },
+ {
+  "check": "390 daily screen names its special site",
+  "ok": true,
+  "info": "오늘의 특수 거점 — 포격 진지주변 적 행군을 큰 포탄으로 자동 포격합니다. 빼앗으면 사격이 내 편이 됩니다. 원하지 않으면 철거해 일반 건물로 바꿀 수 있습니다."
+ },
+ {
+  "check": "390 daily keeps 2 modifiers",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "390 daily overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "390 four endless medals",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "390 medals light up with the record",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "390 endless streak line",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "390 endless overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "390 title carries earned badges",
+  "ok": true,
+  "info": "['오늘의 전선 3일 연승', '끝없는 전선 10R 은장', '무손실 연승 4']"
+ },
+ {
+  "check": "390 title with badges overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "390 endless round clears",
+  "ok": true,
+  "info": "{'over': True, 'win': True, 'badges': '새 배지 — 5R 청동 훈장무손실 연승 1', 'round': '최고 5라운드 · 연승 1', 'best': 5, 'badge5': True}"
+ },
+ {
+  "check": "390 new badge recorded",
+  "ok": true,
+  "info": "{'over': True, 'win': True, 'badges': '새 배지 — 5R 청동 훈장무손실 연승 1', 'round': '최고 5라운드 · 연승 1', 'best': 5, 'badge5': True}"
+ },
+ {
+  "check": "390 result shows the badge",
+  "ok": true,
+  "info": "새 배지 — 5R 청동 훈장무손실 연승 1"
+ },
+ {
+  "check": "390 result shows best round + streak",
+  "ok": true,
+  "info": "최고 5라운드 · 연승 1"
+ },
+ {
+  "check": "390 daily streak continues",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "390 daily result shows the streak",
+  "ok": true,
+  "info": "오늘의 전선 3일 연승특수 거점 — 포격 진지"
+ },
+ {
+  "check": "390 resume button appears",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "390 resume restores special site",
+  "ok": true,
+  "info": "{'o': 1, 't': 5}"
+ },
+ {
+  "check": "390 demolition applied before save",
+  "ok": true,
+  "info": "{'ok': True, 't': 3}"
+ },
+ {
+  "check": "390 resume restores the demolished building",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "390 battle overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "390 fps>=50",
+  "ok": true,
+  "info": "[60.0, 60.0, 60.0]"
+ },
+ {
+  "check": "390 canvas transform clean",
+  "ok": true,
+  "info": "none"
+ },
+ {
+  "check": "390 console errors 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "1280 badge row hidden at start",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 title overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "1280 7 building types",
+  "ok": true,
+  "info": "7"
+ },
+ {
+  "check": "1280 3 special types",
+  "ok": true,
+  "info": "['gun', 'depot', 'watch']"
+ },
+ {
+  "check": "1280 campaign places specials",
+  "ok": true,
+  "info": "{'types': 7, 'specials': ['gun', 'depot', 'watch'], 'stage3': 1, 'stage4': 1, 'stage5': 1, 'stage12': 3, 'free': 1, 'dailySp': 4, 'dailyNodes': 2, 'endless': 2, 'achs': 23}"
+ },
+ {
+  "check": "1280 free map has specials",
+  "ok": true,
+  "info": "1"
+ },
+ {
+  "check": "1280 daily has special condition",
+  "ok": true,
+  "info": "[4, 2]"
+ },
+ {
+  "check": "1280 endless has specials",
+  "ok": true,
+  "info": "2"
+ },
+ {
+  "check": "1280 achievements 23",
+  "ok": true,
+  "info": "23"
+ },
+ {
+  "check": "1280 depot captured",
+  "ok": true,
+  "info": "{'id': 3, 'owner': 1, 'units': 16, 'level': 1, 'type': 5, 'x': 0.52, 'y': 0.5, 'ruin': False}"
+ },
+ {
+  "check": "1280 capture plants a banner",
+  "ok": true,
+  "info": "0"
+ },
+ {
+  "check": "1280 capture throws miniature shards",
+  "ok": true,
+  "info": "True"
+ },
+ {
+  "check": "1280 spCaptures stat",
+  "ok": true,
+  "info": "1"
+ },
+ {
+  "check": "1280 capture coach names the site",
+  "ok": true,
+  "info": "보급 창고 확보 — 주변 거점 생산 +40%"
+ },
+ {
+  "check": "1280 special menu opens",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "1280 special menu offers 3 demolitions",
+  "ok": true,
+  "info": "[['b', '병영', 30, True, 569.6968, 396.832], ['t', '포탑', 30, True, 754.5384, 396.832], ['f', '대장간', 30, True, 662.1176, 487.2864]]"
+ },
+ {
+  "check": "1280 demolition priced above a normal build",
+  "ok": true,
+  "info": "[30, 30, 30]"
+ },
+ {
+  "check": "1280 demolition blocked without troops",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 demolition toast names the price",
+  "ok": true,
+  "info": "병력이 모자랍니다 — 철거에는 30명이 필요합니다"
+ },
+ {
+  "check": "1280 demolition turns the site into a barracks",
+  "ok": true,
+  "info": "{'t': 1, 'u': 61, 'l': 2}"
+ },
+ {
+  "check": "1280 demolition takes its price in troops",
+  "ok": true,
+  "info": "[61, 30]"
+ },
+ {
+  "check": "1280 demolition keeps the level",
+  "ok": true,
+  "info": "{'t': 1, 'u': 61, 'l': 2}"
+ },
+ {
+  "check": "1280 demolition counted as a build",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 demolition coach explains the lost effect",
+  "ok": true,
+  "info": "보급 창고 → 병영 철거 — 특수 효과는 사라졌습니다"
+ },
+ {
+  "check": "1280 demolished outpost upgrades",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "1280 9 special>building demolitions work",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "1280 enemy site untouched",
+  "ok": true,
+  "info": "False"
+ },
+ {
+  "check": "1280 normal outpost cannot be demolished",
+  "ok": true,
+  "info": "False"
+ },
+ {
+  "check": "1280 bram discounts demolition",
+  "ok": true,
+  "info": "[30, 24]"
+ },
+ {
+  "check": "1280 normal build price unchanged",
+  "ok": true,
+  "info": "20"
+ },
+ {
+  "check": "1280 depot raises supply +40%",
+  "ok": true,
+  "info": "[0.78, 1.0919999999999999]"
+ },
+ {
+  "check": "1280 watch shields nearby +18%",
+  "ok": true,
+  "info": "[1.15, 1.3569999999999998]"
+ },
+ {
+  "check": "1280 watch slows enemy column",
+  "ok": true,
+  "info": "0.15"
+ },
+ {
+  "check": "1280 battery fires shells",
+  "ok": true,
+  "info": "{'seen': 21, 'left': 26}"
+ },
+ {
+  "check": "1280 battery damages column",
+  "ok": true,
+  "info": "{'seen': 21, 'left': 26}"
+ },
+ {
+  "check": "1280 battery holds fire without troops",
+  "ok": true,
+  "info": "0"
+ },
+ {
+  "check": "1280 sweep selects 3 outposts",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "1280 assault launches one column per outpost",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "1280 assault stat",
+  "ok": true,
+  "info": "1"
+ },
+ {
+  "check": "1280 assault coach line",
+  "ok": true,
+  "info": "일제 돌격 — 3거점에서 87명이 함께 밀어냅니다"
+ },
+ {
+  "check": "1280 100% ratio empties sources",
+  "ok": true,
+  "info": "[0, 1, 1]"
+ },
+ {
+  "check": "1280 campaign personas set",
+  "ok": true,
+  "info": "{'s1': 'aggr', 's3': 'turtle', 's6': 'feint', 's9': 'turtle', 's12': 'aggr', 'defTurtle': 1.08, 'defAggr': 1, 'waveTurtle': 0, 'waveAggr': 33, 'seedA': 'feint', 'seedB': 'feint'}"
+ },
+ {
+  "check": "1280 turtle digs in",
+  "ok": true,
+  "info": "[1.08, 1]"
+ },
+ {
+  "check": "1280 attacker keeps a wave, defender does not",
+  "ok": true,
+  "info": "[33, 0]"
+ },
+ {
+  "check": "1280 free-map persona is seeded",
+  "ok": true,
+  "info": "{'s1': 'aggr', 's3': 'turtle', 's6': 'feint', 's9': 'turtle', 's12': 'aggr', 'defTurtle': 1.08, 'defAggr': 1, 'waveTurtle': 0, 'waveAggr': 33, 'seedA': 'feint', 'seedB': 'feint'}"
+ },
+ {
+  "check": "1280 feinter baits then strikes",
+  "ok": true,
+  "info": "[True, True]"
+ },
+ {
+  "check": "1280 attacker throws an all-out wave",
+  "ok": true,
+  "info": "[1, [[47, 46]]]"
+ },
+ {
+  "check": "1280 report win stage 1",
+  "ok": true,
+  "info": "True"
+ },
+ {
+  "check": "1280 report carries the rival",
+  "ok": true,
+  "info": "[{'fac': 2, 'name': '카를', 'img': 'cap_red', 'persona': 'aggr', 'pName': '공세', 'pDesc': '정면으로 크게 밀어붙입니다. 수비는 얇습니다.'}]"
+ },
+ {
+  "check": "1280 report row shows both commanders",
+  "ok": true,
+  "info": "[2, False]"
+ },
+ {
+  "check": "1280 report names rival + persona + line",
+  "ok": true,
+  "info": "레오내 지휘관대카를공세적 카를 · 공세 — 정면으로 크게 밀어붙입니다. 수비는 얇습니다."
+ },
+ {
+  "check": "1280 report keeps my commander",
+  "ok": true,
+  "info": "레오내 지휘관대카를공세적 카를 · 공세 — 정면으로 크게 밀어붙입니다. 수비는 얇습니다."
+ },
+ {
+  "check": "1280 3-way report lists both rivals",
+  "ok": true,
+  "info": "[{'fac': 2, 'name': '카를', 'img': 'cap_red', 'persona': 'aggr', 'pName': '공세', 'pDesc': '정면으로 크게 밀어붙입니다. 수비는 얇습니다.'}, {'fac': 3, 'name': '세이', 'img': 'cap_purple', 'persona': 'feint', 'pName': '양동', 'pDesc': '약한 곳을 찌르는 척하다가 빈 곳을 칩니다.'}]"
+ },
+ {
+  "check": "1280 3-way report row fits 3 portraits",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "1280 3-way report describes each persona",
+  "ok": true,
+  "info": "레오내 지휘관대카를공세세이양동적 카를 · 공세 — 정면으로 크게 밀어붙입니다. 수비는 얇습니다.적 세이 · 양동 — 약한 곳을 찌르는 척하다가 빈 곳을 칩니다."
+ },
+ {
+  "check": "1280 finale report lists two rivals",
+  "ok": true,
+  "info": "[{'fac': 2, 'name': '카를', 'img': 'cap_red', 'persona': 'feint', 'pName': '양동', 'pDesc': '약한 곳을 찌르는 척하다가 빈 곳을 칩니다.'}, {'fac': 3, 'name': '세이', 'img': 'cap_purple', 'persona': 'turtle', 'pName': '수성', 'pDesc': '거점을 두껍게 지키고 승급합니다. 뚫으려면 화력을 모으세요.'}]"
+ },
+ {
+  "check": "1280 endless report carries the rival",
+  "ok": true,
+  "info": "[[{'fac': 2, 'name': '카를', 'img': 'cap_red', 'persona': 'aggr', 'pName': '공세', 'pDesc': '정면으로 크게 밀어붙입니다. 수비는 얇습니다.'}], 2]"
+ },
+ {
+  "check": "1280 defeat keeps the report",
+  "ok": true,
+  "info": "[True, '패배', '레오내 지휘관대카를수성세이공세적 카를 · 수성 — 거점을 두껍게 지키고 승급합니다. 뚫으려면 화력을 모으세요.적 세이 · 공세 — 정면으로 크게 밀어붙입니다. 수비는 얇습니다.']"
+ },
+ {
+  "check": "1280 result card overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "1280 watch slows an enemy column inside",
+  "ok": true,
+  "info": "0.15"
+ },
+ {
+  "check": "1280 column outside stays at full speed",
+  "ok": true,
+  "info": "0"
+ },
+ {
+  "check": "1280 state exposes the slow",
+  "ok": true,
+  "info": "[0.15, 0]"
+ },
+ {
+  "check": "1280 spotted column draws a marker",
+  "ok": true,
+  "info": "{'slow': 1, 'scan': 1, 'demo': 0}"
+ },
+ {
+  "check": "1280 active tower sweeps its zone",
+  "ok": true,
+  "info": "{'slow': 1, 'scan': 1, 'demo': 0}"
+ },
+ {
+  "check": "1280 scan ring is visible on the board",
+  "ok": true,
+  "info": "{'hits': 24, 'n': 40}"
+ },
+ {
+  "check": "1280 no column, no scan/band",
+  "ok": true,
+  "info": "{'slow': 0, 'scan': 0, 'demo': 0}"
+ },
+ {
+  "check": "1280 daily screen names its special site",
+  "ok": true,
+  "info": "오늘의 특수 거점 — 포격 진지주변 적 행군을 큰 포탄으로 자동 포격합니다. 빼앗으면 사격이 내 편이 됩니다. 원하지 않으면 철거해 일반 건물로 바꿀 수 있습니다."
+ },
+ {
+  "check": "1280 daily keeps 2 modifiers",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 daily overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "1280 four endless medals",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 medals light up with the record",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 endless streak line",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 endless overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "1280 title carries earned badges",
+  "ok": true,
+  "info": "['오늘의 전선 3일 연승', '끝없는 전선 10R 은장', '무손실 연승 4']"
+ },
+ {
+  "check": "1280 title with badges overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "1280 endless round clears",
+  "ok": true,
+  "info": "{'over': True, 'win': True, 'badges': '새 배지 — 5R 청동 훈장무손실 연승 1', 'round': '최고 5라운드 · 연승 1', 'best': 5, 'badge5': True}"
+ },
+ {
+  "check": "1280 new badge recorded",
+  "ok": true,
+  "info": "{'over': True, 'win': True, 'badges': '새 배지 — 5R 청동 훈장무손실 연승 1', 'round': '최고 5라운드 · 연승 1', 'best': 5, 'badge5': True}"
+ },
+ {
+  "check": "1280 result shows the badge",
+  "ok": true,
+  "info": "새 배지 — 5R 청동 훈장무손실 연승 1"
+ },
+ {
+  "check": "1280 result shows best round + streak",
+  "ok": true,
+  "info": "최고 5라운드 · 연승 1"
+ },
+ {
+  "check": "1280 daily streak continues",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "1280 daily result shows the streak",
+  "ok": true,
+  "info": "오늘의 전선 3일 연승특수 거점 — 포격 진지"
+ },
+ {
+  "check": "1280 resume button appears",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "1280 resume restores special site",
+  "ok": true,
+  "info": "{'o': 1, 't': 5}"
+ },
+ {
+  "check": "1280 demolition applied before save",
+  "ok": true,
+  "info": "{'ok': True, 't': 3}"
+ },
+ {
+  "check": "1280 resume restores the demolished building",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "1280 battle overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "1280 fps>=50",
+  "ok": true,
+  "info": "[60.0, 60.0, 60.0]"
+ },
+ {
+  "check": "1280 canvas transform clean",
+  "ok": true,
+  "info": "none"
+ },
+ {
+  "check": "1280 console errors 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "844 badge row hidden at start",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "844 title overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "844 7 building types",
+  "ok": true,
+  "info": "7"
+ },
+ {
+  "check": "844 3 special types",
+  "ok": true,
+  "info": "['gun', 'depot', 'watch']"
+ },
+ {
+  "check": "844 campaign places specials",
+  "ok": true,
+  "info": "{'types': 7, 'specials': ['gun', 'depot', 'watch'], 'stage3': 1, 'stage4': 1, 'stage5': 1, 'stage12': 3, 'free': 1, 'dailySp': 4, 'dailyNodes': 2, 'endless': 2, 'achs': 23}"
+ },
+ {
+  "check": "844 free map has specials",
+  "ok": true,
+  "info": "1"
+ },
+ {
+  "check": "844 daily has special condition",
+  "ok": true,
+  "info": "[4, 2]"
+ },
+ {
+  "check": "844 endless has specials",
+  "ok": true,
+  "info": "2"
+ },
+ {
+  "check": "844 achievements 23",
+  "ok": true,
+  "info": "23"
+ },
+ {
+  "check": "844 depot captured",
+  "ok": true,
+  "info": "{'id': 3, 'owner': 1, 'units': 16, 'level': 1, 'type': 5, 'x': 0.52, 'y': 0.5, 'ruin': False}"
+ },
+ {
+  "check": "844 capture plants a banner",
+  "ok": true,
+  "info": "0"
+ },
+ {
+  "check": "844 capture throws miniature shards",
+  "ok": true,
+  "info": "True"
+ },
+ {
+  "check": "844 spCaptures stat",
+  "ok": true,
+  "info": "1"
+ },
+ {
+  "check": "844 capture coach names the site",
+  "ok": true,
+  "info": "보급 창고 확보 — 주변 거점 생산 +40%"
+ },
+ {
+  "check": "844 special menu opens",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "844 special menu offers 3 demolitions",
+  "ok": true,
+  "info": "[['b', '병영', 30, True, 387.30320000000006, 185.34], ['t', '포탑', 30, True, 487.6952, 185.34], ['f', '대장간', 30, True, 437.49920000000003, 234.468]]"
+ },
+ {
+  "check": "844 demolition priced above a normal build",
+  "ok": true,
+  "info": "[30, 30, 30]"
+ },
+ {
+  "check": "844 demolition blocked without troops",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "844 demolition toast names the price",
+  "ok": true,
+  "info": "병력이 모자랍니다 — 철거에는 30명이 필요합니다"
+ },
+ {
+  "check": "844 demolition turns the site into a barracks",
+  "ok": true,
+  "info": "{'t': 1, 'u': 61, 'l': 2}"
+ },
+ {
+  "check": "844 demolition takes its price in troops",
+  "ok": true,
+  "info": "[61, 30]"
+ },
+ {
+  "check": "844 demolition keeps the level",
+  "ok": true,
+  "info": "{'t': 1, 'u': 61, 'l': 2}"
+ },
+ {
+  "check": "844 demolition counted as a build",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "844 demolition coach explains the lost effect",
+  "ok": true,
+  "info": "보급 창고 → 병영 철거 — 특수 효과는 사라졌습니다"
+ },
+ {
+  "check": "844 demolished outpost upgrades",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "844 9 special>building demolitions work",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "844 enemy site untouched",
+  "ok": true,
+  "info": "False"
+ },
+ {
+  "check": "844 normal outpost cannot be demolished",
+  "ok": true,
+  "info": "False"
+ },
+ {
+  "check": "844 bram discounts demolition",
+  "ok": true,
+  "info": "[30, 24]"
+ },
+ {
+  "check": "844 normal build price unchanged",
+  "ok": true,
+  "info": "20"
+ },
+ {
+  "check": "844 depot raises supply +40%",
+  "ok": true,
+  "info": "[0.78, 1.0919999999999999]"
+ },
+ {
+  "check": "844 watch shields nearby +18%",
+  "ok": true,
+  "info": "[1.15, 1.3569999999999998]"
+ },
+ {
+  "check": "844 watch slows enemy column",
+  "ok": true,
+  "info": "0.15"
+ },
+ {
+  "check": "844 battery fires shells",
+  "ok": true,
+  "info": "{'seen': 21, 'left': 21}"
+ },
+ {
+  "check": "844 battery damages column",
+  "ok": true,
+  "info": "{'seen': 21, 'left': 21}"
+ },
+ {
+  "check": "844 battery holds fire without troops",
+  "ok": true,
+  "info": "0"
+ },
+ {
+  "check": "844 sweep selects 3 outposts",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "844 assault launches one column per outpost",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "844 assault stat",
+  "ok": true,
+  "info": "1"
+ },
+ {
+  "check": "844 assault coach line",
+  "ok": true,
+  "info": "일제 돌격 — 3거점에서 87명이 함께 밀어냅니다"
+ },
+ {
+  "check": "844 100% ratio empties sources",
+  "ok": true,
+  "info": "[0, 0, 0]"
+ },
+ {
+  "check": "844 campaign personas set",
+  "ok": true,
+  "info": "{'s1': 'aggr', 's3': 'turtle', 's6': 'feint', 's9': 'turtle', 's12': 'aggr', 'defTurtle': 1.08, 'defAggr': 1, 'waveTurtle': 0, 'waveAggr': 33, 'seedA': 'feint', 'seedB': 'feint'}"
+ },
+ {
+  "check": "844 turtle digs in",
+  "ok": true,
+  "info": "[1.08, 1]"
+ },
+ {
+  "check": "844 attacker keeps a wave, defender does not",
+  "ok": true,
+  "info": "[33, 0]"
+ },
+ {
+  "check": "844 free-map persona is seeded",
+  "ok": true,
+  "info": "{'s1': 'aggr', 's3': 'turtle', 's6': 'feint', 's9': 'turtle', 's12': 'aggr', 'defTurtle': 1.08, 'defAggr': 1, 'waveTurtle': 0, 'waveAggr': 33, 'seedA': 'feint', 'seedB': 'feint'}"
+ },
+ {
+  "check": "844 feinter baits then strikes",
+  "ok": true,
+  "info": "[True, True]"
+ },
+ {
+  "check": "844 attacker throws an all-out wave",
+  "ok": true,
+  "info": "[1, [[46, 46]]]"
+ },
+ {
+  "check": "844 report win stage 1",
+  "ok": true,
+  "info": "True"
+ },
+ {
+  "check": "844 report carries the rival",
+  "ok": true,
+  "info": "[{'fac': 2, 'name': '카를', 'img': 'cap_red', 'persona': 'aggr', 'pName': '공세', 'pDesc': '정면으로 크게 밀어붙입니다. 수비는 얇습니다.'}]"
+ },
+ {
+  "check": "844 report row shows both commanders",
+  "ok": true,
+  "info": "[2, False]"
+ },
+ {
+  "check": "844 report names rival + persona + line",
+  "ok": true,
+  "info": "레오내 지휘관대카를공세적 카를 · 공세 — 정면으로 크게 밀어붙입니다. 수비는 얇습니다."
+ },
+ {
+  "check": "844 report keeps my commander",
+  "ok": true,
+  "info": "레오내 지휘관대카를공세적 카를 · 공세 — 정면으로 크게 밀어붙입니다. 수비는 얇습니다."
+ },
+ {
+  "check": "844 3-way report lists both rivals",
+  "ok": true,
+  "info": "[{'fac': 2, 'name': '카를', 'img': 'cap_red', 'persona': 'aggr', 'pName': '공세', 'pDesc': '정면으로 크게 밀어붙입니다. 수비는 얇습니다.'}, {'fac': 3, 'name': '세이', 'img': 'cap_purple', 'persona': 'feint', 'pName': '양동', 'pDesc': '약한 곳을 찌르는 척하다가 빈 곳을 칩니다.'}]"
+ },
+ {
+  "check": "844 3-way report row fits 3 portraits",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "844 3-way report describes each persona",
+  "ok": true,
+  "info": "레오내 지휘관대카를공세세이양동적 카를 · 공세 — 정면으로 크게 밀어붙입니다. 수비는 얇습니다.적 세이 · 양동 — 약한 곳을 찌르는 척하다가 빈 곳을 칩니다."
+ },
+ {
+  "check": "844 finale report lists two rivals",
+  "ok": true,
+  "info": "[{'fac': 2, 'name': '카를', 'img': 'cap_red', 'persona': 'feint', 'pName': '양동', 'pDesc': '약한 곳을 찌르는 척하다가 빈 곳을 칩니다.'}, {'fac': 3, 'name': '세이', 'img': 'cap_purple', 'persona': 'turtle', 'pName': '수성', 'pDesc': '거점을 두껍게 지키고 승급합니다. 뚫으려면 화력을 모으세요.'}]"
+ },
+ {
+  "check": "844 endless report carries the rival",
+  "ok": true,
+  "info": "[[{'fac': 2, 'name': '카를', 'img': 'cap_red', 'persona': 'aggr', 'pName': '공세', 'pDesc': '정면으로 크게 밀어붙입니다. 수비는 얇습니다.'}], 2]"
+ },
+ {
+  "check": "844 defeat keeps the report",
+  "ok": true,
+  "info": "[True, '패배', '레오내 지휘관대카를수성세이공세적 카를 · 수성 — 거점을 두껍게 지키고 승급합니다. 뚫으려면 화력을 모으세요.적 세이 · 공세 — 정면으로 크게 밀어붙입니다. 수비는 얇습니다.']"
+ },
+ {
+  "check": "844 result card overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "844 watch slows an enemy column inside",
+  "ok": true,
+  "info": "0.15"
+ },
+ {
+  "check": "844 column outside stays at full speed",
+  "ok": true,
+  "info": "0"
+ },
+ {
+  "check": "844 state exposes the slow",
+  "ok": true,
+  "info": "[0.15, 0]"
+ },
+ {
+  "check": "844 spotted column draws a marker",
+  "ok": true,
+  "info": "{'slow': 1, 'scan': 1, 'demo': 0}"
+ },
+ {
+  "check": "844 active tower sweeps its zone",
+  "ok": true,
+  "info": "{'slow': 1, 'scan': 1, 'demo': 0}"
+ },
+ {
+  "check": "844 scan ring is visible on the board",
+  "ok": true,
+  "info": "{'hits': 19, 'n': 40}"
+ },
+ {
+  "check": "844 no column, no scan/band",
+  "ok": true,
+  "info": "{'slow': 0, 'scan': 0, 'demo': 0}"
+ },
+ {
+  "check": "844 daily screen names its special site",
+  "ok": true,
+  "info": "오늘의 특수 거점 — 포격 진지주변 적 행군을 큰 포탄으로 자동 포격합니다. 빼앗으면 사격이 내 편이 됩니다. 원하지 않으면 철거해 일반 건물로 바꿀 수 있습니다."
+ },
+ {
+  "check": "844 daily keeps 2 modifiers",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "844 daily overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "844 four endless medals",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "844 medals light up with the record",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "844 endless streak line",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "844 endless overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "844 title carries earned badges",
+  "ok": true,
+  "info": "['오늘의 전선 3일 연승', '끝없는 전선 10R 은장', '무손실 연승 4']"
+ },
+ {
+  "check": "844 title with badges overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "844 endless round clears",
+  "ok": true,
+  "info": "{'over': True, 'win': True, 'badges': '새 배지 — 5R 청동 훈장무손실 연승 1', 'round': '최고 5라운드 · 연승 1', 'best': 5, 'badge5': True}"
+ },
+ {
+  "check": "844 new badge recorded",
+  "ok": true,
+  "info": "{'over': True, 'win': True, 'badges': '새 배지 — 5R 청동 훈장무손실 연승 1', 'round': '최고 5라운드 · 연승 1', 'best': 5, 'badge5': True}"
+ },
+ {
+  "check": "844 result shows the badge",
+  "ok": true,
+  "info": "새 배지 — 5R 청동 훈장무손실 연승 1"
+ },
+ {
+  "check": "844 result shows best round + streak",
+  "ok": true,
+  "info": "최고 5라운드 · 연승 1"
+ },
+ {
+  "check": "844 daily streak continues",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "844 daily result shows the streak",
+  "ok": true,
+  "info": "오늘의 전선 3일 연승특수 거점 — 포격 진지"
+ },
+ {
+  "check": "844 resume button appears",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "844 resume restores special site",
+  "ok": true,
+  "info": "{'o': 1, 't': 5}"
+ },
+ {
+  "check": "844 demolition applied before save",
+  "ok": true,
+  "info": "{'ok': True, 't': 3}"
+ },
+ {
+  "check": "844 resume restores the demolished building",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "check": "844 battle overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "844 fps>=50",
+  "ok": true,
+  "info": "[60.0, 60.0, 60.0]"
+ },
+ {
+  "check": "844 canvas transform clean",
+  "ok": true,
+  "info": "none"
+ },
+ {
+  "check": "844 console errors 0",
+  "ok": true,
+  "info": "[]"
+ }
+]

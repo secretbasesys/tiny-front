@@ -53,8 +53,9 @@ with sync_playwright() as p:
     pg.wait_for_timeout(250)
     print("type after tap build", pg.evaluate("i=>TFDBG.game().nodes[i].type", idx), "toast", pg.evaluate("document.getElementById('toast').textContent"))
 
-    # capture a special node by hand and check the plant / shards
-    pg.evaluate("""() => { const G=TFDBG.game(); const n=G.nodes.find(x=>x.type>=4); n.owner=1; n.plant=0.5; TF.fx('shards', n.x, n.y, 0.75, {r:26, col:'#2f6feb', col2:'#9dc0ff'}); }""")
+    # capture a special node by hand and check the plant / shards (the tap above
+    # demolished the only special site on stage 3 in v1.4, so put it back)
+    pg.evaluate("""(i) => { const n=TFDBG.game().nodes[i]; n.type=5; n.owner=1; n.plant=0.5; TF.fx('shards', n.x, n.y, 0.75, {r:26, col:'#2f6feb', col2:'#9dc0ff'}); }""", idx)
     pg.wait_for_timeout(120)
     pg.screenshot(path=f"{OUT}/s_plant_{W}.png")
 
