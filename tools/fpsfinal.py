@@ -9,7 +9,7 @@ MEAS = """() => new Promise(res => {
     else { gaps.sort((a,b)=>a-b); res({fps: +(frames*1000/(t-t0)).toFixed(1), p95: +gaps[Math.floor(gaps.length*0.95)].toFixed(1)}); } }
   requestAnimationFrame(tick);
 })"""
-res = [(360, 640)]
+res = [(360, 640), (390, 844), (1280, 800), (844, 390)]
 with sync_playwright() as p:
     for (W, H) in res:
         b, pg = pw.launch(p, W, H, 2)
