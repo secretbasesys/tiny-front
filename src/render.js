@@ -5,7 +5,7 @@
   var R = {
     cv: null, ctx: null, w: 0, h: 0, dpr: 1,
     imgs: {}, tint: {}, t: 0, lay: null, ready: 0,
-    dbg: { slow: 0, scan: 0, demo: 0 }
+    dbg: { slow: 0, scan: 0, demo: 0, impact: 0 }
   };
   var ASSETS = window.TF_ASSETS || {};
   var NAMES = Object.keys(ASSETS);
@@ -554,12 +554,12 @@
       ctx.beginPath(); ctx.arc(p.x, p.y + r * 0.2, r * 1.34, 0, 6.2832); ctx.stroke();
       ctx.restore();
     }
-    // capture flash: a quick bright rim, no white disc over the miniature
+    // capture / hammering: a warm rim, so the hit reads as a strike, not a blue wash
     if (n.hitT > 0) {
       ctx.save();
-      ctx.globalAlpha = Math.min(0.75, n.hitT * 2.6);
-      ctx.strokeStyle = R.fcolOf(G, n.owner).light;
-      ctx.lineWidth = 3;
+      ctx.globalAlpha = Math.min(0.6, n.hitT * 2.2);
+      ctx.strokeStyle = '#ffe6a3';
+      ctx.lineWidth = 2.4;
       ctx.beginPath(); ctx.arc(p.x, p.y + r * 0.12, r * 1.02, 0, 6.2832); ctx.stroke();
       ctx.restore();
     }
@@ -670,8 +670,8 @@
     var ux = dx / len, uy = dy / len;
     var px = -uy, py = ux;
     var n = Math.max(3, Math.min(18, Math.ceil(g.n / 3.2)));
-    var sp = L.unitH * 0.6;
-    var bob = Math.sin(R.t * 9 + g.seed) * L.unitH * 0.06;
+    var sp = L.unitH * (g.engaged ? 0.46 : 0.6);
+    var bob = Math.sin(R.t * (g.engaged ? 13 : 9) + g.seed) * L.unitH * (g.engaged ? 0.09 : 0.06);
     var imgA = R.tinted('unit_inf', g.owner, G.board);
     var imgB = R.tinted('unit_banner', g.owner, G.board);
     var snowBlue = G.board === 'board_snow' && g.owner === 1;
@@ -693,6 +693,15 @@
       ctx.fillStyle = '#fff0d0';
       ctx.beginPath();
       ctx.ellipse(x - ux * sp * n * 0.6, y - uy * sp * n * 0.6 + L.unitH * 0.3, sp * n * 0.7, L.unitH * 0.18, Math.atan2(uy, ux), 0, 6.2832);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    // a column locked in a clash kicks up dust where it stands
+    if (g.engaged) {
+      ctx.globalAlpha = 0.15 + 0.05 * Math.sin(R.t * 14 + g.seed);
+      ctx.fillStyle = snowBlue ? '#dfe9ff' : '#fff0d0';
+      ctx.beginPath();
+      ctx.ellipse(x, y + L.unitH * 0.3, sp * n * 0.5, L.unitH * 0.22, 0, 0, 6.2832);
       ctx.fill();
       ctx.globalAlpha = 1;
     }
@@ -741,14 +750,21 @@
         ctx.beginPath(); ctx.arc(bx, by, L.unitH * 0.22, 0, 6.2832); ctx.fill();
       }
     }
-    // group size chip for real armies
+    // group size chip for real armies; in a clash it steps aside so both counts read
     if (g.n >= 14) {
-      ctx.font = '800 ' + Math.max(10, Math.min(13, L.unitH * 0.5)) + 'px ' + NUM.replace('{S}', Math.max(10, Math.min(13, L.unitH * 0.5)));
+      var cfs = Math.max(10, Math.min(13, L.unitH * 0.5));
+      var cx2 = x, cy2 = y - L.unitH * 0.95;
+      if (g.engaged) {
+        var side = g.owner === 1 ? -1 : 1;
+        cx2 += px * side * L.unitH * 0.55;
+        cy2 += py * side * L.unitH * 0.55 + 2;
+      }
+      ctx.font = '800 ' + cfs + 'px ' + NUM.replace('{S}', cfs);
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(30,18,6,.75)';
-      ctx.strokeText(Math.round(g.n), x, y - L.unitH * 0.95);
+      ctx.lineWidth = 3.4; ctx.strokeStyle = 'rgba(24,14,4,.82)';
+      ctx.strokeText(Math.round(g.n), cx2, cy2);
       ctx.fillStyle = R.fcolOf(G, g.owner).light;
-      ctx.fillText(Math.round(g.n), x, y - L.unitH * 0.95);
+      ctx.fillText(Math.round(g.n), cx2, cy2);
     }
     // rally glow
     if (g.horn) {
@@ -815,10 +831,10 @@
       var x = R.mapX(f.x), y = R.mapY(f.y);
       ctx.save();
       if (f.type === 'ring') {
-        ctx.globalAlpha = Math.max(0, k * 0.85);
+        ctx.globalAlpha = Math.max(0, k * 0.62);
         ctx.strokeStyle = f.col;
-        ctx.lineWidth = 3 + 4 * k;
-        ctx.beginPath(); ctx.arc(x, y, (1 - k) * f.r + 8, 0, 6.2832); ctx.stroke();
+        ctx.lineWidth = 1.2 + 3 * k;
+        ctx.beginPath(); ctx.arc(x, y, 12 + (1 - k) * f.r, 0, 6.2832); ctx.stroke();
       } else if (f.type === 'puff') {
         ctx.fillStyle = f.col || '#efe2c8';
         for (var j = 0; j < 5; j++) {
@@ -857,6 +873,48 @@
           ctx.fillRect(-sz / 2, -sz / 3, sz, sz * 0.62);
           ctx.restore();
         }
+      } else if (f.type === 'impact') {
+        R.dbg.impact++;
+        // two columns meeting, a shell landing, a banner going in: white core, rings, debris
+        ctx.globalAlpha = Math.max(0, k * k * 0.42);
+        var icr = f.r * (0.45 + (1 - k) * 0.6);
+        var ig = ctx.createRadialGradient(x, y, 0, x, y, icr);
+        ig.addColorStop(0, f.col || '#fff1cc');
+        ig.addColorStop(0.45, 'rgba(255,226,170,0.2)');
+        ig.addColorStop(1, 'rgba(255,210,140,0)');
+        ctx.fillStyle = ig;
+        ctx.beginPath(); ctx.arc(x, y, icr, 0, 6.2832); ctx.fill();
+        ctx.globalAlpha = Math.max(0, k * 0.9);
+        ctx.strokeStyle = f.col2 || f.col || '#ffe6a3';
+        ctx.lineWidth = 2 + 3 * k;
+        ctx.beginPath(); ctx.arc(x, y, (1 - k) * f.r * 0.9 + 6, 0, 6.2832); ctx.stroke();
+        ctx.globalAlpha = Math.max(0, k * 0.45);
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.ellipse(x, y + 2, (1 - k) * f.r * 1.15 + 10, (1 - k) * f.r * 0.7 + 6, 0, 0, 6.2832); ctx.stroke();
+        var deb = 8 + Math.min(6, (f.size || 10) / 4);
+        for (var d3 = 0; d3 < deb; d3++) {
+          var aa3 = d3 * 2.399 + f.seed;
+          var sp3 = (0.4 + ((d3 * 11) % 7) / 7) * f.r * 1.5;
+          var dst3 = (1 - k) * sp3;
+          var dr3 = (1 - k) * (1 - k) * 14;
+          ctx.globalAlpha = Math.max(0, k * 1.1);
+          ctx.fillStyle = d3 % 3 === 0 ? '#c79a5e' : d3 % 3 === 1 ? (f.col2 || '#ffe6a3') : (f.col || '#fff1cc');
+          var sz3 = 2 + ((d3 * 5) % 4) * 0.8;
+          ctx.save();
+          ctx.translate(x + Math.cos(aa3) * dst3, y + Math.sin(aa3) * dst3 * 0.5 + dr3 - 4);
+          ctx.rotate(aa3 + (1 - k) * 4);
+          ctx.fillRect(-sz3 / 2, -sz3 / 3, sz3, sz3 * 0.6);
+          ctx.restore();
+        }
+      } else if (f.type === 'flash') {
+        ctx.globalAlpha = Math.max(0, k * k * 0.3);
+        var fr = f.r * (0.62 + (1 - k) * 0.35);
+        var fg = ctx.createRadialGradient(x, y, 0, x, y, fr);
+        fg.addColorStop(0, f.col || '#fff6dc');
+        fg.addColorStop(0.4, 'rgba(255,240,200,0.22)');
+        fg.addColorStop(1, 'rgba(255,235,190,0)');
+        ctx.fillStyle = fg;
+        ctx.beginPath(); ctx.arc(x, y, fr, 0, 6.2832); ctx.fill();
       } else if (f.type === 'text') {
         ctx.globalAlpha = Math.min(1, k * 1.6);
         ctx.font = '700 ' + (f.size || 16) + 'px ' + FONT;
@@ -1071,7 +1129,7 @@
   R.draw = function (G, dt) {
     var ctx = R.ctx;
     R.t += dt;
-    R.dbg.slow = 0; R.dbg.scan = 0;
+    R.dbg.slow = 0; R.dbg.scan = 0; R.dbg.impact = 0;
     var L = R.lay;
     var bg = R.buildBg(G);
     var sx = 0, sy = 0;

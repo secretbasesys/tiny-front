@@ -5,17 +5,17 @@
   var R = window.TFR;
 
   var AIP = {
-    easy: { tick: 2.1, sendAt: 30, ratio: 0.45, growth: 0.85, upg: false, focus: false, keep: 0.62, maxSend: 1 },
-    normal: { tick: 1.25, sendAt: 16, ratio: 0.55, growth: 1.0, upg: true, focus: false, keep: 0.44, maxSend: 1 },
-    hard: { tick: 0.95, sendAt: 11, ratio: 0.6, growth: 1.1, upg: true, focus: true, keep: 0.36, maxSend: 2 }
+    easy: { tick: 2.1, sendAt: 30, ratio: 0.45, growth: 0.85, upg: false, focus: false, keep: 0.62, maxSend: 1, split: 0 },
+    normal: { tick: 1.25, sendAt: 16, ratio: 0.55, growth: 1.0, upg: true, focus: false, keep: 0.44, maxSend: 1, split: 0.45 },
+    hard: { tick: 0.95, sendAt: 11, ratio: 0.6, growth: 1.1, upg: true, focus: true, keep: 0.36, maxSend: 2, split: 1 }
   };
 
   /* Commander personalities. Each one bends the difficulty preset into a different
      opponent you can read and counter: all-out attacker, dug-in defender, or feinter. */
   var PERS = {
-    aggr: { tick: 0.86, ratio: 1.08, keep: 0.58, upg: 0.6, focus: true, march: 1.08, wave: 33, need: 1.0, flank: 0.30 },
-    turtle: { tick: 1.16, ratio: 0.94, keep: 1.26, upg: 1.8, focus: false, march: 1.0, wave: 0, need: 1.14, flank: 0.18, def: 1.08 },
-    feint: { tick: 0.96, ratio: 1.0, keep: 0.92, upg: 1.4, focus: false, march: 1.02, wave: 46, need: 1.02, flank: 1.0, feint: true }
+    aggr: { tick: 0.86, ratio: 1.08, keep: 0.58, upg: 0.6, focus: true, march: 1.08, wave: 33, need: 1.0, flank: 0.30, split: 1.0 },
+    turtle: { tick: 1.16, ratio: 0.94, keep: 1.26, upg: 1.8, focus: false, march: 1.0, wave: 0, need: 1.14, flank: 0.18, def: 1.08, split: 0.55 },
+    feint: { tick: 0.96, ratio: 1.0, keep: 0.92, upg: 1.4, focus: false, march: 1.02, wave: 46, need: 1.02, flank: 1.0, feint: true, split: 1.15 }
   };
   var PKEYS = ['aggr', 'turtle', 'feint'];
   function mkAI(diffKey, pKey) {
@@ -25,7 +25,8 @@
       growth: b.growth, upg: p.upg > 1 ? true : p.upg < 1 ? false : b.upg,
       focus: p.focus || b.focus, keep: Math.min(0.66, b.keep * p.keep), maxSend: b.maxSend,
       march: p.march || 1, wave: p.wave || 0, need: p.need || 1, flank: p.flank || 0,
-      feint: !!p.feint, def: p.def || 1, upgRate: 0.35 * (p.upg || 1)
+      feint: !!p.feint, def: p.def || 1, upgRate: 0.35 * (p.upg || 1),
+      split: Math.min(1.2, (b.split || 0) * (p.split == null ? 1 : p.split))
     };
   }
   function pickPersona(seed, fac) {
@@ -61,7 +62,7 @@
       runes: stage.runes || [], kills: 0, lost: 0, captured: 0,
       shake: 0, battleT: 0, clickT: 0, seed: (stage.seed || stage.id || 1) >>> 0, press: 1, pressStage: 0,
       inspect: null, inspectT: 0,
-      ai: {}, aiP: {}, aiT: {}, aiWaveT: {}, feintAt: {}, aiLastHit: {},
+      ai: {}, aiP: {}, aiT: {}, aiWaveT: {}, feintAt: {}, aiLastHit: {}, aiSplitT: {},
       stats: opts.stats || null, threeWay: false, coach: null
     };
     var ruins = stage.ruin || [];
@@ -136,7 +137,9 @@
         E.event(count >= 3 ? 'assault' : 'multi', { count: count, n: sent });
         if (count >= 3) {
           E.fx('text', target.x, target.y - 0.07, 0.95, { text: count + '거점 일제 돌격', col: '#ffe1a0', size: 18 });
+          E.fx('impact', target.x, target.y, 0.6, { r: 26, col: '#ffe1a0', col2: '#ffe9b8', size: sent });
           target.hitT = Math.max(target.hitT, 0.18);
+          E.shake(1.3);
         }
       }
     }
@@ -257,7 +260,7 @@
     o = o || {};
     G.fx.push({
       type: type, x: x, y: y, t: 0, dur: dur || 0.5,
-      r: o.r || 26, col: o.col || '#ffe6a3', text: o.text || '', size: o.size || 16,
+      r: o.r || 26, col: o.col || '#ffe6a3', col2: o.col2 || '', text: o.text || '', size: o.size || 16,
       seed: Math.random() * 6.283
     });
     if (G.fx.length > 90) G.fx.splice(0, G.fx.length - 90);
@@ -381,13 +384,16 @@
       }
       n.hitT = 0.5;
       n.plant = 0.5;
-      E.fx('ring', n.x, n.y, 0.5, { r: 40, col: D.FCOL[g.owner].light });
+      E.fx('flash', n.x, n.y, 0.42, { r: 42, col: '#fff6dc' });
+      E.fx('impact', n.x, n.y, 0.62, { r: 32, col: '#fff1cc',
+        col2: D.FCOL[g.owner] ? D.FCOL[g.owner].main : '#c79a5e', size: 22 });
+      E.fx('ring', n.x, n.y, 0.72, { r: 54, col: D.FCOL[g.owner].main });
       E.fx('puff', n.x, n.y, 0.5, { r: 26, col: '#eadcc0' });
-      E.fx('shards', n.x, n.y, 0.8, { r: 30, col: D.FCOL[g.owner].main, col2: D.FCOL[g.owner].light });
+      E.fx('shards', n.x, n.y, 0.8, { r: 34, col: D.FCOL[g.owner].main, col2: D.FCOL[g.owner].light });
       if (g.owner === 1) {
         G.captured++;
         E.shake(2.4);
-        E.fx('text', n.x, n.y - 0.115, 1.0, { text: '점령', col: '#ffe1a0', size: 19 });
+        E.fx('text', n.x, n.y - 0.135, 1.05, { text: '점령', col: '#fff0c4', size: 20 });
         E.event('capture', { node: n, prev: prev, type: n.type, special: n.type >= 4 });
         if (n.type === 3 && G.stats) G.stats.forgeCaptures = (G.stats.forgeCaptures || 0) + 1;
         if (n.type >= 4 && G.stats) G.stats.spCaptures = (G.stats.spCaptures || 0) + 1;
@@ -569,6 +575,7 @@
       if (s > bestS) { bestS = s; best = t; }
     }
     var pushed = false;
+    var usedSrc = {};
     if (best) {
       var need = Math.ceil(best.units * defMult(best) * 1.12 * P.need) + 3;
       var donors = own.slice().sort(function (a, b) { return availOf[b.id] - availOf[a.id]; });
@@ -578,10 +585,42 @@
         var send = Math.min(availOf[src.id], need - launched);
         if (send < 4) continue;
         src.units -= send;
+        usedSrc[src.id] = 1;
         G.groups.push(mkGroup(fac, send, src, best));
         launched += send;
       }
       pushed = launched > 0;
+    }
+
+    /* --- 3b. second front: while the main body is pinned on one axis, a column from
+       a garrison that stayed home opens the flank or takes a special site. Two columns
+       marching on different lanes is what makes the front read as several fights. --- */
+    if (pushed && P.split > 0 && G.t > (G.aiSplitT[fac] || 0) && Math.random() < Math.min(0.92, 0.85 * P.split)) {
+      var side = null, sideFrom = null, sideSend = 0, sideS = -1e9;
+      own.forEach(function (s3) {
+        if (usedSrc[s3.id]) return;
+        var spare3 = Math.floor(s3.units - Math.max(8, s3.units * 0.42));
+        if (spare3 < (own.length >= 3 ? 6 : 20)) return;   // a lone pair needs a real reserve to split
+        targets.forEach(function (t6) {
+          if (t6 === best) return;
+          var d6 = Math.hypot(t6.x - s3.x, (t6.y - s3.y) * (R.lay.ph / R.lay.pw));
+          if (d6 > 0.62) return;                       // has to land before the main fight ends
+          var need6 = Math.ceil(t6.units * defMult(t6) * 1.05) + 2;
+          if (need6 > spare3 * 0.92) return;
+          var lane = Math.abs(t6.y - best.y);          // a different lane is a real second front
+          var s6 = 20 - d6 * 22 - need6 * 0.4 + lane * 34 +
+            (t6.owner === 0 ? 8 : 0) + (t6.type >= 4 ? 14 : 0) + (t6.ruin ? 6 : 0) + (t6.owner === 1 ? 4 : 0);
+          if (s6 > sideS) { sideS = s6; side = t6; sideFrom = s3; sideSend = Math.min(spare3, need6 + 3); }
+        });
+      });
+      if (side && sideFrom) {
+        sideFrom.units -= sideSend;
+        G.groups.push(mkGroup(fac, sideSend, sideFrom, side));
+        G.aiSplit = (G.aiSplit || 0) + 1;
+        G.aiSplitT[fac] = G.t + 3.5;
+        G.aiFronts = { main: best.id, side: side.id, sideN: sideSend };
+        E.event('aiSplit', { by: fac, main: best.id, side: side.id, n: sideSend });
+      }
     }
 
     /* --- 4. relief: a garrison answers an incoming army that would break it --- */
@@ -644,27 +683,37 @@
       }
     }
 
-    /* --- 6. harass: pester weakly held / empty / ruin nodes so the front never idles --- */
-    if (!pushed && (P.tick < 1.2 || Math.random() < 0.55)) {
-      var raid = null, raidS = -1e9, raidFrom = null, raidSend = 0;
+    /* --- 6. harass: pester weakly held / empty / ruin nodes so the front never idles.
+       When the main push is stuck, two columns go at once on different lanes. --- */
+    function pickRaid(raided, raidedT) {
+      var pick = null, pickS = -1e9;
       own.forEach(function (src2) {
+        if (raided[src2.id]) return;
         var keep2 = Math.max(8, Math.ceil(src2.units * 0.5));
         var spare = Math.floor(src2.units - keep2);
         if (spare < 6) return;
         targets.forEach(function (t3) {
-          if (t3.owner === fac) return;
+          if (raidedT[t3.id]) return;
           var need2 = Math.ceil(t3.units * defMult(t3) * 1.05) + 2;
           if (need2 > spare) return;
           var d3 = Math.hypot(t3.x - src2.x, (t3.y - src2.y) * (R.lay.ph / R.lay.pw));
           var sc = 18 - d3 * 26 - need2 * 0.3 + (t3.owner === 0 ? 10 : 0) + (t3.ruin ? 12 : 0) +
             (t3.units < 8 ? 8 : 0) + (t3.type === 1 || t3.type === 3 ? 5 : 0) +
             (t3.type >= 4 ? 8 : 0);
-          if (sc > raidS) { raidS = sc; raid = t3; raidFrom = src2; raidSend = Math.min(spare, need2 + 3); }
+          if (sc > pickS) { pickS = sc; pick = { src: src2, tgt: t3, send: Math.min(spare, need2 + 3) }; }
         });
       });
-      if (raid && raidFrom && raidSend >= 5) {
-        raidFrom.units -= raidSend;
-        G.groups.push(mkGroup(fac, raidSend, raidFrom, raid));
+      return pick;
+    }
+    if (!pushed && (P.tick < 1.2 || Math.random() < 0.55)) {
+      var raided = {}, raidedT = {};
+      var raids = (P.split > 0 && own.length >= 3 && Math.random() < 0.75 * P.split) ? 2 : 1;
+      for (var ri = 0; ri < raids; ri++) {
+        var pick = pickRaid(raided, raidedT);
+        if (!pick) break;
+        pick.src.units -= pick.send;
+        G.groups.push(mkGroup(fac, pick.send, pick.src, pick.tgt));
+        raided[pick.src.id] = 1; raidedT[pick.tgt.id] = 1;
       }
     }
 
@@ -780,6 +829,7 @@
     // groups
     var speedBase = L.speed * (1 + (G.up.march || 0) * D.UPGRADES[1].step) *
       (G.cmdr && G.cmdr.mod.march ? 1 + G.cmdr.mod.march : 1);
+    var clashR = Math.max(13, L.unitH * 0.85);
     for (var i = 0; i < G.groups.length; i++) {
       var g = G.groups[i];
       if (!g.alive) continue;
@@ -792,14 +842,39 @@
       var wSlow = watchSlow(g);
       if (wSlow) spd *= (1 - wSlow);
       if (wSlow && !G.slowSeen) { G.slowSeen = true; E.event('slowed', { n: g.n, by: g.owner }); }
+      // A column that has met an enemy column fights where it stands instead of
+      // sliding through it: the front line holds and grinds, then breaks.
+      var engaged = false;
+      var gp0 = groupPx(g);
+      for (var ei = 0; ei < G.groups.length; ei++) {
+        var en = G.groups[ei];
+        if (en === g || !en.alive || en.owner === g.owner) continue;
+        var ep = groupPx(en);
+        if (Math.hypot(gp0.x - ep.x, gp0.y - ep.y) <= clashR) { engaged = true; break; }
+      }
+      // Melee holds the line: both columns slow to a grind and keep arm's length
+      // (the positional hold below), so they push and shove instead of walking through.
+      if (engaged) spd *= 0.55;
+      g.engaged = engaged;
       var dxPx = (g.tx - g.x) * L.pw, dyPx = (g.ty - g.y) * L.ph;
       var dist = Math.hypot(dxPx, dyPx);
       if (dist <= spd * dt + 4) {
         g.x = g.tx; g.y = g.ty;
         arrive(g);
       } else {
-        g.x += (g.tx - g.x) * (spd * dt / dist);
-        g.y += (g.ty - g.y) * (spd * dt / dist);
+        var nxp = g.x + (g.tx - g.x) * (spd * dt / dist);
+        var nyp = g.y + (g.ty - g.y) * (spd * dt / dist);
+        if (engaged) {
+          var holdPx = clashR * 1.05;
+          var nxpx = L.px + nxp * L.pw, nypx = L.py + nyp * L.ph;
+          for (var hi = 0; hi < G.groups.length; hi++) {
+            var hn = G.groups[hi];
+            if (hn === g || !hn.alive || hn.owner === g.owner) continue;
+            var hp2 = groupPx(hn);
+            if (Math.hypot(nxpx - hp2.x, nypx - hp2.y) < holdPx) { nxp = g.x; nyp = g.y; break; }
+          }
+        }
+        g.x = nxp; g.y = nyp;
       }
     }
 
@@ -807,7 +882,6 @@
     G.battleT += dt;
     if (G.battleT >= 0.12) {
       G.battleT -= 0.12;
-      var clashR = Math.max(13, L.unitH * 0.85);
       for (var a = 0; a < G.groups.length; a++) {
         var ga = G.groups[a];
         if (!ga.alive) continue;
@@ -815,14 +889,39 @@
           var gb = G.groups[b];
           if (!gb.alive || gb.owner === ga.owner) continue;
           var pa = groupPx(ga), pb = groupPx(gb);
-          if (Math.hypot(pa.x - pb.x, pa.y - pb.y) > clashR) continue;
+          var pdist = Math.hypot(pa.x - pb.x, pa.y - pb.y);
+          if (pdist > clashR) continue;
           var dA = Math.max(1, Math.round(gb.n * 0.085 * atk(gb)));
           var dB = Math.max(1, Math.round(ga.n * 0.085 * atk(ga)));
           damageGroup(ga, dA, gb.owner);
           damageGroup(gb, dB, ga.owner);
           var mx = (ga.x + gb.x) / 2, my = (ga.y + gb.y) / 2;
-          E.fx('spark', mx, my, 0.3, { r: 5, col: '#ffe9b8' });
-          if (G.clickT <= 0) { E.event('clash', {}); G.clickT = 0.26; }
+          // the weaker column gives ground: the clash visibly pushes toward one side
+          if (pdist > 0.5 && pdist <= clashR * 1.25) {
+            var ux = (pb.x - pa.x) / pdist, uy = (pb.y - pa.y) / pdist;
+            var shove = Math.min(2.2, 1.4 * Math.abs(ga.n - gb.n) / Math.max(6, Math.min(ga.n, gb.n) + 6) + 0.5);
+            if (ga.n < gb.n) { ga.x -= ux * shove / L.pw; ga.y -= uy * shove / L.ph; }
+            else if (gb.n < ga.n) { gb.x += ux * shove / L.pw; gb.y += uy * shove / L.ph; }
+          }
+          var heavy = Math.min(ga.n, gb.n);
+          var sparkling = (ga.fxT || 0) <= G.t;
+          if (sparkling) {
+            ga.fxT = G.t + 0.26;
+            E.fx('impact', mx, my, heavy >= 14 ? 0.5 : 0.36, {
+              r: heavy >= 14 ? 22 : 14,
+              col: D.FCOL[gb.owner] ? D.FCOL[gb.owner].light : '#ffe9b8',
+              col2: D.FCOL[ga.owner] ? D.FCOL[ga.owner].light : '#f2e2bc',
+              size: heavy
+            });
+            E.fx('spark', mx, my, 0.3, { r: 6 + Math.min(10, heavy * 0.25), col: '#ffe9b8' });
+          }
+          // a big head-on collision thumps the table once in a while, not every tick
+          if (heavy >= 18 && G.t > ((G.clashShakeT) || 0)) {
+            G.clashShakeT = G.t + 1.7;
+            E.shake(1.15);
+            E.event('clashBig', { n: heavy });
+          }
+          if (G.clickT <= 0) { E.event('clash', { n: heavy }); G.clickT = 0.26; }
         }
       }
       if (G.clickT > 0) G.clickT -= 1;
@@ -874,9 +973,12 @@
           var np = R.nodePos(n);
           if (Math.hypot(np.x - cx, np.y - cy) < rad + np.r * 0.6) { damageNode(n, nodeDmg); hitAny = true; }
         });
+        E.fx('impact', shl.x, shl.y, 0.55, { r: rad * 1.1, col: '#ffd9a0', col2: '#ffb15e', size: 18 });
+        E.fx('flash', shl.x, shl.y, 0.34, { r: rad * 1.35, col: '#ffe7b8' });
         E.fx('ring', shl.x, shl.y, 0.55, { r: rad * 0.9, col: '#ffb15e' });
         E.fx('puff', shl.x, shl.y, 0.6, { r: rad * 0.6, col: '#cbb89a' });
-        E.shake(2.2);
+        E.fx('shards', shl.x, shl.y, 0.55, { r: rad * 0.7, col: '#ffb15e', col2: '#8a6039' });
+        E.shake(hitAny ? 2.6 : 1.5);
         E.event('bombHit', { hit: hitAny });
         G.shells.splice(q--, 1);
         checkEnd();
@@ -919,7 +1021,22 @@
       cmdr: G.cmdr ? G.cmdr.key : '',
       demoCost: demoCostOf(),
       persona: G.aiP || {},
-      press: G.press
+      press: G.press,
+      aiSplit: G.aiSplit || 0,
+      aiFronts: G.aiFronts || null,
+      fronts: (function () {
+        var o = {};
+        G.groups.forEach(function (g) {
+          var t = g.target && g.target.id;
+          if (t == null) return;
+          o[g.owner] = o[g.owner] || {};
+          o[g.owner][t] = (o[g.owner][t] || 0) + g.n;
+        });
+        var c = {};
+        Object.keys(o).forEach(function (k) { c[k] = Object.keys(o[k]).length; });
+        return c;
+      })(),
+      engaged: G.groups.filter(function (g) { return g.engaged; }).length
     };
   };
   E.raw = function () { return G; };

@@ -2,8 +2,8 @@
  "stage1": {
   "win": true,
   "stars": 3,
-  "time": 17.999199999999817,
-  "kills": 50,
+  "time": 17.715899999999856,
+  "kills": 53,
   "captured": 4,
   "lost": 0,
   "nodes": 5,
@@ -66,21 +66,35 @@
    "ai": {
     "2": "easy"
    },
+   "p": {
+    "2": "aggr"
+   },
    "ruin": [],
    "runes": [],
    "tip": "내 거점에서 적 거점으로 끌어 보세요."
   },
+  "cmdr": "leo",
+  "foes": [
+   {
+    "fac": 2,
+    "name": "카를",
+    "img": "cap_red",
+    "persona": "aggr",
+    "pName": "공세",
+    "pDesc": "정면으로 크게 밀어붙입니다. 수비는 얇습니다."
+   }
+  ],
   "obj2": true,
   "obj3": true
  },
  "stage6": {
-  "win": true,
-  "stars": 3,
-  "time": 34.315399999999435,
-  "kills": 170,
-  "captured": 12,
-  "lost": 6,
-  "nodes": 8,
+  "win": false,
+  "stars": 0,
+  "time": 23.54899999999959,
+  "kills": 82,
+  "captured": 6,
+  "lost": 8,
+  "nodes": 0,
   "mode": "campaign",
   "stageId": 6,
   "stage": {
@@ -109,9 +123,9 @@
      "x": 0.3,
      "y": 0.84,
      "owner": 0,
-     "units": 16,
+     "units": 14,
      "level": 1,
-     "type": 0
+     "type": 4
     },
     {
      "x": 0.46,
@@ -165,6 +179,9 @@
    "ai": {
     "2": "normal"
    },
+   "p": {
+    "2": "feint"
+   },
    "ruin": [
     {
      "x": 0.46,
@@ -172,9 +189,20 @@
     }
    ],
    "runes": [],
-   "tip": "대장간을 빼앗으면 아군 전체가 강해집니다."
+   "tip": "대장간을 빼앗으면 아군 전체가 강해집니다. 남쪽 포격 진지가 대장간 길목을 지킵니다."
   },
-  "obj2": true,
-  "obj3": true
+  "cmdr": "leo",
+  "foes": [
+   {
+    "fac": 2,
+    "name": "카를",
+    "img": "cap_red",
+    "persona": "feint",
+    "pName": "양동",
+    "pDesc": "약한 곳을 찌르는 척하다가 빈 곳을 칩니다."
+   }
+  ],
+  "obj2": false,
+  "obj3": false
  }
 }

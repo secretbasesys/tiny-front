@@ -692,7 +692,14 @@
         A.sfx.assault();
         coach('일제 돌격 — ' + d.count + '거점에서 ' + d.n + '명이 함께 밀어냅니다', 2400);
         break;
-      case 'clash': A.sfx.clash(); break;
+      case 'clash': A.sfx.clash(d.n); break;
+      case 'clashBig': A.sfx.clashBig(); break;
+      case 'aiSplit':
+        if (UI.game && !UI.game.splitTip) {
+          UI.game.splitTip = 1;
+          coach('적이 두 갈래로 나눠 밀어옵니다 — 빈 옆구리를 지키세요', 3200);
+        }
+        break;
       case 'capture':
         A.sfx.capture();
         if (d.special && D.TYPES[d.type]) {
@@ -865,7 +872,11 @@
       (gained ? '<div class="wide"><span>별</span><b class="num">+' + gained + '</b></div>' : '');
     $('btnNext').textContent = endl ? (res.win ? '다음 라운드' : '확인') : '다음';
     $('btnAgain').classList.toggle('hidden', endl && res.win);
-    $('resAch').innerHTML = newAch.map(function (a) { return '<div class="ach-toast">업적 — ' + a.name + '</div>'; }).join('');
+    // a big win can unlock many at once: show the first three and count the rest,
+    // so the settlement card always stays one screen tall
+    var achHtml = newAch.slice(0, 3).map(function (a) { return '<div class="ach-toast">업적 — ' + a.name + '</div>'; }).join('');
+    if (newAch.length > 3) achHtml += '<div class="ach-toast">업적 ' + (newAch.length - 3) + '개 더</div>';
+    $('resAch').innerHTML = achHtml;
     UI.show('result');
     if (res.win) { A.sfx.win(); } else { A.sfx.fail(); }
     if (newAch.length) setTimeout(function () { A.sfx.ach(); }, 500);

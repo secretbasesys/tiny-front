@@ -19,6 +19,7 @@ UPS = {
     "none": {},
     "mid": {"grow": 3, "march": 2, "start": 2, "def": 2, "bomb": 2},
     "max": {"grow": 5, "march": 5, "start": 5, "def": 5, "bomb": 5},
+    "high": {"grow": 5, "march": 4, "start": 4, "def": 3, "bomb": 3},
 }
 OUT = os.path.join(pw.ROOT, "balance_v14_%s.json" % "-".join(str(s) for s in STAGES))
 with sync_playwright() as p:

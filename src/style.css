@@ -203,7 +203,9 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .card .menu-row{margin-top:6px}
 .card .menu-row button{background:rgba(120,90,55,.1);border:1px solid #b79a72;color:#5a4530;text-align:center;align-items:center}
 .card .menu-row button.on{background:#3a2a16;color:#ffe9c2;border-color:#3a2a16}
-.result{max-width:380px}
+.result{max-width:380px;overflow-y:auto}
+/* the card is one flow in portrait; res-l/res-r are only split by the landscape rule below */
+.res-l,.res-r,.res-acts{display:contents}
 .res-k{text-align:center;font-size:11.5px;letter-spacing:.3em;color:#8a6a3c;margin-bottom:2px}
 .res-k.win{color:#b07514}.res-k.lose{color:#a03830}
 .res-stars{display:flex;justify-content:center;gap:10px;margin:10px 0 14px}
@@ -358,4 +360,59 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   .sk{width:54px;height:54px}
   .stage-grid{gap:6px}
   .stage b{font-size:13px}
+}
+
+/* ---------- v1.5 result card: one screen, no scroll ---------- */
+/* Landscape phones (844x390, 740x360, 667x375): two columns, numbers and buttons on
+   the right, the battle report on the left. Everything stays above the fold. */
+@media (max-height:460px){
+  .card.result{max-width:780px;display:grid;grid-template-columns:1.04fr .96fr;column-gap:16px;
+    align-items:start;padding:11px 15px;overflow:hidden}
+  .card.result .res-l,.card.result .res-r{display:flex;flex-direction:column;min-width:0}
+  .card.result .res-l{align-self:center}
+  .card.result .res-k{font-size:9.5px;text-align:left;letter-spacing:.26em;margin-bottom:1px}
+  .card.result h2{font-size:17.5px;text-align:left;margin:0 0 4px;line-height:1.15}
+  .card.result .res-stars{justify-content:flex-start;margin:1px 0 5px;gap:6px}
+  .card.result .res-stars i{width:23px;height:23px}
+  .card.result .res-round{margin:0 0 4px;font-size:10.5px;text-align:left}
+  .card.result .res-round b{font-size:15px}
+  .card.result .res-badges{align-items:flex-start;margin:0 0 4px;gap:3px}
+  .card.result .rb{padding:2px 8px;font-size:10px}
+  .card.result .res-foe{margin:0 0 3px}
+  .card.result .rf-row{justify-content:flex-start;gap:8px}
+  .card.result .rf{min-width:0;max-width:84px}
+  .card.result .rf img{width:22px;height:22px;margin-bottom:1px}
+  .card.result .rf b{font-size:10.5px}
+  .card.result .rf span{display:none}
+  .card.result .rf-vs{margin-top:3px;font-size:9px}
+  .card.result .rf-note{font-size:9.5px;line-height:1.32;margin-top:3px;padding-top:3px;text-align:left}
+  .card.result .res-ach{margin-top:3px;display:grid;grid-template-columns:1fr 1fr;gap:3px}
+  .card.result .ach-toast{font-size:10px;padding:3px 7px}
+  .card.result .res-grid{grid-template-columns:1fr 1fr;gap:4px;margin-bottom:5px}
+  .card.result .res-grid>div{padding:3px 8px;font-size:10.5px;border-radius:8px}
+  .card.result .res-grid b{font-size:12.5px}
+  .card.result .res-obj{font-size:10.5px;margin-bottom:5px;gap:2px;line-height:1.3}
+  .card.result .res-acts{display:flex;flex-direction:column}
+  .card.result .cta{padding:8px;font-size:13.5px;margin-bottom:4px;border-radius:10px}
+  .card.result .big{padding:6px;font-size:12px;margin-bottom:4px;border-radius:9px}
+  .card.result .big:last-child{margin-bottom:0}
+}
+/* small portrait phones: trim the report so the card still ends above the fold */
+@media (max-height:700px) and (max-width:420px){
+  .card.result{padding:14px 15px}
+  .card.result h2{font-size:20px;margin-bottom:8px}
+  .card.result .res-stars{margin:6px 0 10px;gap:8px}
+  .card.result .res-stars i{width:34px;height:34px}
+  .card.result .res-foe{margin:0 0 7px}
+  .card.result .rf img{width:28px;height:28px}
+  .card.result .rf b{font-size:11.5px}
+  .card.result .rf-note{font-size:10px;line-height:1.35;margin-top:4px;padding-top:4px}
+  .card.result .res-grid{gap:5px;margin-bottom:7px}
+  .card.result .res-grid>div{padding:6px 9px;font-size:11.5px}
+  .card.result .res-grid b{font-size:13.5px}
+  .card.result .res-obj{font-size:11px;margin-bottom:8px}
+  .card.result .cta{padding:11px;font-size:15px}
+  .card.result .big{padding:9px;font-size:13.5px;margin-bottom:6px}
+  .card.result .ach-toast{font-size:11px;padding:5px 8px}
+  .card.result .res-ach{display:grid;grid-template-columns:1fr 1fr;gap:4px}
 }

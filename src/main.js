@@ -208,6 +208,7 @@
       return G.nodes.length - 1;
     },
     fps: function () { return fpsVal; },
+    dbg: function () { return R.dbg; },
     ready: function () { return R.ready; },
     start: function (id) { UI.startCampaign(id); },
     endless: function (r, seed) { UI.startEndless(r || 1, seed || 12345); },

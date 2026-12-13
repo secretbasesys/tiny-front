@@ -124,9 +124,15 @@
       noise({ freq: 900, dur: 0.12, vol: 0.07 + k * 0.06 });
       tone({ f: 200 + k * 60, f2: 140, dur: 0.12, vol: 0.1, type: 'triangle' });
     },
-    clash: function () {
-      noise({ freq: 3200, hp: true, dur: 0.07, vol: 0.09 });
-      tone({ f: 320, f2: 180, dur: 0.06, vol: 0.07, type: 'square', filter: 2400 });
+    clash: function (n) {
+      var k = Math.min(1, (n || 8) / 24);
+      noise({ freq: 3200, hp: true, dur: 0.07, vol: 0.06 + k * 0.07 });
+      tone({ f: 300 + k * 80, f2: 160, dur: 0.07, vol: 0.06 + k * 0.06, type: 'square', filter: 2400 });
+    },
+    clashBig: function () {
+      tone({ f: 118, f2: 50, dur: 0.28, vol: 0.3, type: 'sine' });
+      noise({ freq: 900, dur: 0.22, vol: 0.16 });
+      noise({ freq: 4200, hp: true, dur: 0.09, vol: 0.07 });
     },
     upgrade: function () {
       tone({ f: 523, dur: 0.1, vol: 0.16, type: 'triangle' });
@@ -162,6 +168,9 @@
         tone({ f: freq(60 + s), dur: 0.22, vol: 0.13, type: 'triangle', delay: i * 0.055 });
       });
       noise({ freq: 500, dur: 0.2, vol: 0.1 });
+      // the pole slamming into the base
+      tone({ f: 140, f2: 58, dur: 0.2, vol: 0.22, type: 'triangle', delay: 0.05 });
+      noise({ freq: 700, dur: 0.12, vol: 0.12, delay: 0.05 });
     },
     captured: function () {
       [0, -3, -7].forEach(function (s, i) {
