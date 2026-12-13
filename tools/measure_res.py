@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 
 URL = sys.argv[1] if len(sys.argv) > 1 else pw.URL
 with sync_playwright() as p:
-    for W, H in [(844, 390), (667, 375), (740, 360), (390, 844), (360, 640), (1280, 800)]:
+    for W, H in [(844, 390), (667, 375), (740, 360), (390, 844), (360, 640), (1280, 800), (320, 568), (412, 915)]:
         b, pg = pw.launch(p, W, H, 2)
         pw.open_game(pg, URL)
         pg.evaluate("localStorage.clear()")
