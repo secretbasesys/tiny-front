@@ -1,0 +1,217 @@
+[
+ {
+  "check": "740 campaign-win card no scroll",
+  "ok": true,
+  "info": "{'scroll': 0, 'iw': 740, 'ih': 360, 'card': [240], 'bad': [], 'kids': [['res-l', 124], ['res-r', 216]], 'next': {'box': [391, 179, 712, 213], 'hit': 'btnNext'}}"
+ },
+ {
+  "check": "740 campaign-win inside viewport",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "740 campaign-win next button reachable",
+  "ok": true,
+  "info": "{'box': [391, 179, 712, 213], 'hit': 'btnNext'}"
+ },
+ {
+  "check": "740 threeway-win card no scroll",
+  "ok": true,
+  "info": "{'scroll': 0, 'iw': 740, 'ih': 360, 'card': [240], 'bad': [], 'kids': [['res-l', 149], ['res-r', 216]], 'next': {'box': [391, 179, 712, 213], 'hit': 'btnNext'}}"
+ },
+ {
+  "check": "740 threeway-win inside viewport",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "740 threeway-win next button reachable",
+  "ok": true,
+  "info": "{'box': [391, 179, 712, 213], 'hit': 'btnNext'}"
+ },
+ {
+  "check": "740 endless-badge card no scroll",
+  "ok": true,
+  "info": "{'scroll': 0, 'iw': 740, 'ih': 360, 'card': [197], 'bad': [], 'kids': [['res-l', 173], ['res-r', 163]], 'next': {'box': [391, 147, 712, 181], 'hit': 'btnNext'}}"
+ },
+ {
+  "check": "740 endless-badge inside viewport",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "740 endless-badge next button reachable",
+  "ok": true,
+  "info": "{'box': [391, 147, 712, 181], 'hit': 'btnNext'}"
+ },
+ {
+  "check": "740 defeat card no scroll",
+  "ok": true,
+  "info": "{'scroll': 0, 'iw': 740, 'ih': 360, 'card': [195], 'bad': [], 'kids': [['res-l', 124], ['res-r', 171]], 'next': {'box': [391, 178, 712, 212], 'hit': 'btnNext'}}"
+ },
+ {
+  "check": "740 defeat inside viewport",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "740 defeat next button reachable",
+  "ok": true,
+  "info": "{'box': [391, 178, 712, 212], 'hit': 'btnNext'}"
+ },
+ {
+  "check": "740 many-ach card no scroll",
+  "ok": true,
+  "info": "{'scroll': 0, 'iw': 740, 'ih': 360, 'card': [216], 'bad': [], 'kids': [['res-l', 124], ['res-r', 192]], 'next': {'box': [391, 167, 712, 201], 'hit': 'btnNext'}}"
+ },
+ {
+  "check": "740 many-ach inside viewport",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "740 many-ach next button reachable",
+  "ok": true,
+  "info": "{'box': [391, 167, 712, 201], 'hit': 'btnNext'}"
+ },
+ {
+  "check": "740 stage10 four player keeps",
+  "ok": true,
+  "info": "{'played': 4, 'mine': 11, 'enemy': 4, 'battery': 1, 'depot': 1, 'barracks': 1, 'persona': 'turtle', 'star2': 75, 'specials': 2}"
+ },
+ {
+  "check": "740 stage10 enemy holds a battery and a depot",
+  "ok": true,
+  "info": "{'played': 4, 'mine': 11, 'enemy': 4, 'battery': 1, 'depot': 1, 'barracks': 1, 'persona': 'turtle', 'star2': 75, 'specials': 2}"
+ },
+ {
+  "check": "740 stage10 turtle wall",
+  "ok": true,
+  "info": "{'played': 4, 'mine': 11, 'enemy': 4, 'battery': 1, 'depot': 1, 'barracks': 1, 'persona': 'turtle', 'star2': 75, 'specials': 2}"
+ },
+ {
+  "check": "740 stage10 time star is a real target",
+  "ok": true,
+  "info": "{'played': 4, 'mine': 11, 'enemy': 4, 'battery': 1, 'depot': 1, 'barracks': 1, 'persona': 'turtle', 'star2': 75, 'specials': 2}"
+ },
+ {
+  "check": "740 easy AI stays single-front",
+  "ok": true,
+  "info": "{'easy': {'split': 0, 'tick': 1.81}, 'normal': {'split': 0.45, 'tick': 1.08}, 'hard': {'split': 1, 'tick': 0.82}, 'wall': {'split': 0.55, 'tick': 1.1}}"
+ },
+ {
+  "check": "740 normal AI splits sometimes",
+  "ok": true,
+  "info": "{'easy': {'split': 0, 'tick': 1.81}, 'normal': {'split': 0.45, 'tick': 1.08}, 'hard': {'split': 1, 'tick': 0.82}, 'wall': {'split': 0.55, 'tick': 1.1}}"
+ },
+ {
+  "check": "740 hard attacker splits",
+  "ok": true,
+  "info": "{'easy': {'split': 0, 'tick': 1.81}, 'normal': {'split': 0.45, 'tick': 1.08}, 'hard': {'split': 1, 'tick': 0.82}, 'wall': {'split': 0.55, 'tick': 1.1}}"
+ },
+ {
+  "check": "740 turtle wall splits less than attacker",
+  "ok": true,
+  "info": "{'easy': {'split': 0, 'tick': 1.81}, 'normal': {'split': 0.45, 'tick': 1.08}, 'hard': {'split': 1, 'tick': 0.82}, 'wall': {'split': 0.55, 'tick': 1.1}}"
+ },
+ {
+  "check": "740 AI opens a second front",
+  "ok": true,
+  "info": "{'splits': 1, 'maxFronts': 2, 'sideSeen': True, 't': 26}"
+ },
+ {
+  "check": "740 enemy columns hit 2+ nodes at once",
+  "ok": true,
+  "info": "{'splits': 1, 'maxFronts': 2, 'sideSeen': True, 't': 26}"
+ },
+ {
+  "check": "740 clash locks both columns",
+  "ok": true,
+  "info": "{'engaged': 2, 'impact': 31, 'big': 1, 'gap0': 0.06, 'gapMin': 0.012, 'crossed': False, 'back': 31, 'back0': 30, 'nA': 12, 'nB': 1}"
+ },
+ {
+  "check": "740 columns do not slide through each other",
+  "ok": true,
+  "info": "{'engaged': 2, 'impact': 31, 'big': 1, 'gap0': 0.06, 'gapMin': 0.012, 'crossed': False, 'back': 31, 'back0': 30, 'nA': 12, 'nB': 1}"
+ },
+ {
+  "check": "740 the weaker column is held and pushed back",
+  "ok": true,
+  "info": "{'engaged': 2, 'impact': 31, 'big': 1, 'gap0': 0.06, 'gapMin': 0.012, 'crossed': False, 'back': 31, 'back0': 30, 'nA': 12, 'nB': 1}"
+ },
+ {
+  "check": "740 clash throws impact fx",
+  "ok": true,
+  "info": "{'engaged': 2, 'impact': 31, 'big': 1, 'gap0': 0.06, 'gapMin': 0.012, 'crossed': False, 'back': 31, 'back0': 30, 'nA': 12, 'nB': 1}"
+ },
+ {
+  "check": "740 big head-on collision thumps once",
+  "ok": true,
+  "info": "{'engaged': 2, 'impact': 31, 'big': 1, 'gap0': 0.06, 'gapMin': 0.012, 'crossed': False, 'back': 31, 'back0': 30, 'nA': 12, 'nB': 1}"
+ },
+ {
+  "check": "740 capture flips the node",
+  "ok": true,
+  "info": "{'owner': 1, 'plant': 0.5, 'special': False, 'impact': 1, 'flash': 1, 'rings': 1, 'shards': 1, 'shake': 1.0999999999999999}"
+ },
+ {
+  "check": "740 capture plants the banner",
+  "ok": true,
+  "info": "{'owner': 1, 'plant': 0.5, 'special': False, 'impact': 1, 'flash': 1, 'rings': 1, 'shards': 1, 'shake': 1.0999999999999999}"
+ },
+ {
+  "check": "740 capture punches (impact+flash+ring+shards)",
+  "ok": true,
+  "info": "{'owner': 1, 'plant': 0.5, 'special': False, 'impact': 1, 'flash': 1, 'rings': 1, 'shards': 1, 'shake': 1.0999999999999999}"
+ },
+ {
+  "check": "740 capture shakes the table (bounded)",
+  "ok": true,
+  "info": "{'owner': 1, 'plant': 0.5, 'special': False, 'impact': 1, 'flash': 1, 'rings': 1, 'shards': 1, 'shake': 1.0999999999999999}"
+ },
+ {
+  "check": "740 tap opens the ring menu",
+  "ok": true,
+  "info": "0"
+ },
+ {
+  "check": "740 ring menu upgrade works",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "check": "740 drag sends a column",
+  "ok": true,
+  "info": "[{'owner': 1, 'n': 22, 'x': 0.25828929893491115, 'y': 0.5, 'tx': 0.86, 'ty': 0.5, 'slow': 0}]"
+ },
+ {
+  "check": "740 three-keep assault fires",
+  "ok": true,
+  "info": "{'sent': 60, 'ev': {'count': 3, 'n': 60}, 'impact': 1, 'shake': 1.3, 'groups': 3}"
+ },
+ {
+  "check": "740 assault punches the target",
+  "ok": true,
+  "info": "{'sent': 60, 'ev': {'count': 3, 'n': 60}, 'impact': 1, 'shake': 1.3, 'groups': 3}"
+ },
+ {
+  "check": "740 battle overflow 0",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "check": "740 fps>=50",
+  "ok": true,
+  "info": "[60.0, 60.0, 60.0]"
+ },
+ {
+  "check": "740 canvas transform clean",
+  "ok": true,
+  "info": "none"
+ },
+ {
+  "check": "740 console errors 0",
+  "ok": true,
+  "info": "[]"
+ }
+]

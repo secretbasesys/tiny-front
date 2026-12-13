@@ -182,7 +182,7 @@
  {
   "check": "390 drag sends a column",
   "ok": true,
-  "info": "[{'owner': 1, 'n': 22, 'x': 0.3821799999999998, 'y': 0.5, 'tx': 0.86, 'ty': 0.5, 'slow': 0}]"
+  "info": "[{'owner': 1, 'n': 22, 'x': 0.38214807999999995, 'y': 0.5, 'tx': 0.86, 'ty': 0.5, 'slow': 0}]"
  },
  {
   "check": "390 three-keep assault fires",

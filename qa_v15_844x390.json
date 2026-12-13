@@ -2,7 +2,7 @@
  {
   "check": "844 campaign-win card no scroll",
   "ok": true,
-  "info": "{'scroll': 0, 'iw': 844, 'ih': 390, 'card': [271], 'bad': [], 'kids': [['res-l', 124], ['res-r', 247]], 'next': {'box': [445, 179, 796, 213], 'hit': 'btnNext'}}"
+  "info": "{'scroll': 0, 'iw': 844, 'ih': 390, 'card': [240], 'bad': [], 'kids': [['res-l', 124], ['res-r', 216]], 'next': {'box': [445, 194, 796, 228], 'hit': 'btnNext'}}"
  },
  {
   "check": "844 campaign-win inside viewport",
@@ -12,12 +12,12 @@
  {
   "check": "844 campaign-win next button reachable",
   "ok": true,
-  "info": "{'box': [445, 179, 796, 213], 'hit': 'btnNext'}"
+  "info": "{'box': [445, 194, 796, 228], 'hit': 'btnNext'}"
  },
  {
   "check": "844 threeway-win card no scroll",
   "ok": true,
-  "info": "{'scroll': 0, 'iw': 844, 'ih': 390, 'card': [271], 'bad': [], 'kids': [['res-l', 136], ['res-r', 247]], 'next': {'box': [445, 179, 796, 213], 'hit': 'btnNext'}}"
+  "info": "{'scroll': 0, 'iw': 844, 'ih': 390, 'card': [240], 'bad': [], 'kids': [['res-l', 136], ['res-r', 216]], 'next': {'box': [445, 194, 796, 228], 'hit': 'btnNext'}}"
  },
  {
   "check": "844 threeway-win inside viewport",
@@ -27,12 +27,12 @@
  {
   "check": "844 threeway-win next button reachable",
   "ok": true,
-  "info": "{'box': [445, 179, 796, 213], 'hit': 'btnNext'}"
+  "info": "{'box': [445, 194, 796, 228], 'hit': 'btnNext'}"
  },
  {
   "check": "844 endless-badge card no scroll",
   "ok": true,
-  "info": "{'scroll': 0, 'iw': 844, 'ih': 390, 'card': [197], 'bad': [], 'kids': [['res-l', 173], ['res-r', 162]], 'next': {'box': [445, 162, 796, 196], 'hit': 'btnNext'}}"
+  "info": "{'scroll': 0, 'iw': 844, 'ih': 390, 'card': [197], 'bad': [], 'kids': [['res-l', 173], ['res-r', 163]], 'next': {'box': [445, 162, 796, 196], 'hit': 'btnNext'}}"
  },
  {
   "check": "844 endless-badge inside viewport",
@@ -47,7 +47,7 @@
  {
   "check": "844 defeat card no scroll",
   "ok": true,
-  "info": "{'scroll': 0, 'iw': 844, 'ih': 390, 'card': [226], 'bad': [], 'kids': [['res-l', 124], ['res-r', 202]], 'next': {'box': [445, 177, 796, 211], 'hit': 'btnNext'}}"
+  "info": "{'scroll': 0, 'iw': 844, 'ih': 390, 'card': [195], 'bad': [], 'kids': [['res-l', 124], ['res-r', 171]], 'next': {'box': [445, 193, 796, 227], 'hit': 'btnNext'}}"
  },
  {
   "check": "844 defeat inside viewport",
@@ -57,12 +57,12 @@
  {
   "check": "844 defeat next button reachable",
   "ok": true,
-  "info": "{'box': [445, 177, 796, 211], 'hit': 'btnNext'}"
+  "info": "{'box': [445, 193, 796, 227], 'hit': 'btnNext'}"
  },
  {
   "check": "844 many-ach card no scroll",
   "ok": true,
-  "info": "{'scroll': 0, 'iw': 844, 'ih': 390, 'card': [247], 'bad': [], 'kids': [['res-l', 124], ['res-r', 223]], 'next': {'box': [445, 167, 796, 201], 'hit': 'btnNext'}}"
+  "info": "{'scroll': 0, 'iw': 844, 'ih': 390, 'card': [216], 'bad': [], 'kids': [['res-l', 124], ['res-r', 192]], 'next': {'box': [445, 182, 796, 216], 'hit': 'btnNext'}}"
  },
  {
   "check": "844 many-ach inside viewport",
@@ -72,7 +72,7 @@
  {
   "check": "844 many-ach next button reachable",
   "ok": true,
-  "info": "{'box': [445, 167, 796, 201], 'hit': 'btnNext'}"
+  "info": "{'box': [445, 182, 796, 216], 'hit': 'btnNext'}"
  },
  {
   "check": "844 stage10 four player keeps",
@@ -182,7 +182,7 @@
  {
   "check": "844 drag sends a column",
   "ok": true,
-  "info": "[{'owner': 1, 'n': 22, 'x': 0.2549070052647879, 'y': 0.5, 'tx': 0.86, 'ty': 0.5, 'slow': 0}]"
+  "info": "[{'owner': 1, 'n': 22, 'x': 0.2549070052647878, 'y': 0.5, 'tx': 0.86, 'ty': 0.5, 'slow': 0}]"
  },
  {
   "check": "844 three-keep assault fires",

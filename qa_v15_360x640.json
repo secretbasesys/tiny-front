@@ -117,12 +117,12 @@
  {
   "check": "360 AI opens a second front",
   "ok": true,
-  "info": "{'splits': 1, 'maxFronts': 2, 'sideSeen': True, 't': 26}"
+  "info": "{'splits': 1, 'maxFronts': 3, 'sideSeen': True, 't': 26}"
  },
  {
   "check": "360 enemy columns hit 2+ nodes at once",
   "ok": true,
-  "info": "{'splits': 1, 'maxFronts': 2, 'sideSeen': True, 't': 26}"
+  "info": "{'splits': 1, 'maxFronts': 3, 'sideSeen': True, 't': 26}"
  },
  {
   "check": "360 clash locks both columns",
@@ -182,7 +182,7 @@
  {
   "check": "360 drag sends a column",
   "ok": true,
-  "info": "[{'owner': 1, 'n': 22, 'x': 0.3821799999999998, 'y': 0.5, 'tx': 0.86, 'ty': 0.5, 'slow': 0}]"
+  "info": "[{'owner': 1, 'n': 22, 'x': 0.3821480799999997, 'y': 0.5, 'tx': 0.86, 'ty': 0.5, 'slow': 0}]"
  },
  {
   "check": "360 three-keep assault fires",
